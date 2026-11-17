@@ -1,0 +1,23 @@
+
+# Entorno virtual de Python
+.venv/
+
+# Datos originales y procesados
+datos/originales/
+datos/procesados/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Archivos temporales de Jupyter
+.ipynb_checkpoints/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Resultados geográficos pesados
+resultados/mapas/*.html
+resultados/mapas/*.gpkg
+resultados/tablas/*.gpkg
