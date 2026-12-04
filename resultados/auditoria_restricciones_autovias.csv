@@ -1,0 +1,13 @@
+﻿ESCENARIO,ALTERNATIVA,ESTADO,COMPROBACION,DETALLE
+E1-C,BASE,Optimal,CORRECTO,Solucion factible y coherente
+E1-C,SIN_P03,Infeasible,CORRECTO,Inviabilidad reportada por CBC; no es una prueba estructural
+E1-C,SIN_P01_P02,Optimal,CORRECTO,Solucion factible y coherente
+E2-C,BASE,Optimal,CORRECTO,Solucion factible y coherente
+E2-C,SIN_P03,Optimal,CORRECTO,Solucion factible y coherente
+E2-C,SIN_P01_P02,Optimal,CORRECTO,Solucion factible y coherente
+E3-C,BASE,Optimal,CORRECTO,Solucion factible y coherente
+E3-C,SIN_P03,Optimal,CORRECTO,Solucion factible y coherente
+E3-C,SIN_P01_P02,Infeasible_estructural,CORRECTO,Insuficiencia estructural verificada
+E4-C,BASE,Optimal,CORRECTO,Solucion factible y coherente
+E4-C,SIN_P03,Optimal,CORRECTO,Solucion factible y coherente
+E4-C,SIN_P01_P02,Infeasible_estructural,CORRECTO,Insuficiencia estructural verificada
