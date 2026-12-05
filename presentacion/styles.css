@@ -1,0 +1,776 @@
+
+/* =========================================
+   PALETA DE COLORES
+   ========================================= */
+
+:root {
+    --bosque: #193D30;
+    --verde: #527B60;
+    --salvia: #A7BCA8;
+    --crema: #F5F2E9;
+    --grafito: #29322F;
+    --lavanda: #B3A1D4;
+    --borde: #D8DED3;
+}
+
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+
+body {
+    margin: 0;
+    background: var(--crema);
+}
+
+.reveal {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    color: var(--grafito);
+}
+
+.reveal .slides {
+    text-align: left;
+}
+
+.reveal .slides section {
+    box-sizing: border-box;
+    padding: 45px 65px;
+}
+
+.reveal h1,
+.reveal h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+    letter-spacing: -1.5px;
+}
+
+.reveal h2 {
+    color: var(--bosque);
+    font-size: 1.9em;
+    margin-bottom: 30px;
+}
+
+.reveal h3 {
+    font-size: 1.05em;
+    font-weight: 500;
+}
+
+.reveal p {
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   01. PORTADA
+   ========================================= */
+
+.reveal .slides section.portada {
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    color: var(--crema);
+    text-align: left;
+}
+
+#network-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.portada-contenido {
+    position: relative;
+    z-index: 2;
+    padding: 80px 85px;
+}
+
+.etiqueta {
+    font-size: 0.45em;
+    letter-spacing: 5px;
+    color: var(--salvia);
+}
+
+.linea-decorativa {
+    width: 75px;
+    height: 3px;
+    background: var(--salvia);
+    margin: 30px 0;
+}
+
+.reveal .portada h1 {
+    font-size: 2.65em;
+    line-height: 1.13;
+    color: var(--crema);
+    margin: 35px 0 25px;
+}
+
+.reveal .subtitulo {
+    max-width: 700px;
+    font-size: 0.9em;
+    color: var(--salvia);
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.autor {
+    margin-top: 65px;
+    font-size: 0.8em;
+    color: var(--crema);
+}
+
+.asignatura {
+    font-size: 0.5em;
+    color: var(--salvia);
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.portada-pie {
+    position: absolute;
+    bottom: 35px;
+    right: 60px;
+    font-size: 0.42em;
+    letter-spacing: 5px;
+    color: var(--salvia);
+}
+
+
+/* =========================================
+   DIAPOSITIVAS INTERIORES
+   ========================================= */
+
+.numero-seccion {
+    font-size: 0.45em;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--verde);
+    margin-bottom: 25px;
+}
+
+.entradilla {
+    font-size: 0.9em;
+    color: #64736B;
+    max-width: 950px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   ESPACIOS PARA MAPAS Y GRAFOS
+   ========================================= */
+
+.espacio-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+
+    background: #E8ECE3;
+    border: 1px dashed #A7BCA8;
+    border-radius: 12px;
+
+    font-size: 0.65em;
+    color: var(--verde);
+    text-align: center;
+}
+
+
+/* =========================================
+   TARJETAS GENERALES
+   ========================================= */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.tarjeta {
+    padding: 30px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    min-height: 235px;
+}
+
+.tarjeta span {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 2em;
+    color: var(--salvia);
+    margin-bottom: 25px;
+}
+
+.tarjeta h3 {
+    color: var(--bosque);
+}
+
+.tarjeta p {
+    font-size: 0.65em;
+    color: #64736B;
+}
+
+
+/* =========================================
+   DIAPOSITIVAS OSCURAS
+   ========================================= */
+
+.diapositiva-oscura {
+    color: var(--crema);
+}
+
+.reveal .diapositiva-oscura h2 {
+    color: var(--crema);
+    font-size: 2.4em;
+}
+
+.diapositiva-oscura .numero-seccion {
+    color: var(--salvia);
+}
+
+.frase-destacada {
+    font-family: Georgia, serif;
+    font-size: 1.4em;
+    line-height: 1.5;
+    max-width: 950px;
+    color: var(--salvia);
+}
+
+.formula-grande {
+    font-family: Georgia, serif;
+    font-size: 3em;
+    color: var(--crema);
+    margin-top: 55px;
+}
+
+.agradecimiento {
+    font-size: 0.75em;
+    color: var(--salvia);
+}
+
+
+/* =========================================
+   ARTÍCULO CIENTÍFICO
+   ========================================= */
+
+.referencia-articulo {
+    border-left: 5px solid var(--verde);
+    padding: 40px;
+    margin-top: 70px;
+    background: #E8ECE3;
+}
+
+.referencia-articulo h3 {
+    font-family: Georgia, serif;
+    font-size: 1.55em;
+    color: var(--bosque);
+    font-style: italic;
+}
+
+.referencia-articulo p {
+    font-size: 0.8em;
+    color: #64736B;
+}
+
+
+/* =========================================
+   CONTROLES DE NAVEGACIÓN
+   ========================================= */
+
+.reveal .controls {
+    color: var(--verde);
+}
+
+.reveal .progress {
+    color: var(--salvia);
+    height: 4px;
+}
+
+.reveal .slide-number {
+    background: transparent;
+    color: #809182;
+    font-size: 14px;
+    right: 25px;
+    bottom: 20px;
+}
+
+.reveal .slide-number a {
+    color: inherit;
+}
+
+
+/* =========================================
+   02. TERRITORIO SELECCIONADO
+   ========================================= */
+
+.reveal .layout-mapa {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.columna-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.texto-secundario {
+    font-size: 0.68em;
+    line-height: 1.7;
+    color: #64736B;
+    margin-top: 18px;
+    max-width: 420px;
+}
+
+.reveal .columna-texto .entradilla {
+    font-size: 0.78em;
+    margin-bottom: 12px;
+}
+
+.reveal .columna-texto .texto-secundario {
+    font-size: 0.60em;
+    margin-top: 8px;
+}
+
+
+/* BOTONES DEL MAPA */
+
+.reveal .panel-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    margin-bottom: 14px;
+}
+
+.boton-vista {
+    border: 1px solid #C9D3C7;
+    background: #FFFFFF;
+    color: var(--bosque);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.56em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.boton-vista:hover {
+    background: #EEF2EC;
+}
+
+.boton-vista.activo {
+    background: var(--bosque);
+    color: var(--crema);
+    border-color: var(--bosque);
+}
+
+.boton-vista:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* LEYENDA DEL MAPA */
+
+.leyenda-nodos {
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #D8DED3;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.60em;
+    color: var(--grafito);
+    margin-bottom: 10px;
+}
+
+.punto-leyenda,
+.leyenda-poligono,
+.leyenda-ambito {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.punto-leyenda {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bosque);
+    box-shadow: 0 0 0 4px rgba(25, 61, 48, 0.12);
+}
+
+.leyenda-poligono {
+    width: 18px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(82, 123, 96, 0.35);
+    border: 2px solid #355746;
+}
+
+.leyenda-ambito {
+    width: 18px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(167, 188, 168, 0.18);
+    border: 2px dashed #7C9A80;
+}
+
+
+/* CONTENEDOR DEL MAPA */
+
+.columna-mapa {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.reveal .mapa-lince {
+    width: 100%;
+    height: 465px;
+    min-height: 465px;
+
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #D8DED3;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.06);
+
+    background: #EEF2EC;
+}
+
+
+/* ESTILOS DE LEAFLET */
+
+.leaflet-container {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #EEF2EC;
+}
+
+.leaflet-control-attribution {
+    font-size: 10px;
+}
+
+.custom-node-popup {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.custom-node-popup p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 7px 0;
+}
+
+
+/* ETIQUETAS DE LOS NODOS */
+
+.etiqueta-nodo-mapa {
+    background: transparent;
+    border: none;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #193D30;
+
+    text-align: center;
+    white-space: nowrap;
+
+    text-shadow:
+        1px 1px 0 #FFFFFF,
+        -1px -1px 0 #FFFFFF,
+        1px -1px 0 #FFFFFF,
+        -1px 1px 0 #FFFFFF;
+}
+
+
+/* FONDO CARTOGRÁFICO EN GRIS */
+
+#mapa-nodos .leaflet-tile-pane {
+    filter: grayscale(85%) saturate(35%);
+}
+
+
+/* =========================================
+   03. EL LINCE IBÉRICO
+   DISEÑO DEFINITIVO
+   ========================================= */
+
+.reveal .slides section.diapositiva-lince {
+    box-sizing: border-box;
+    height: 720px;
+    padding: 40px 65px;
+}
+
+
+/* =========================================
+   PARTE SUPERIOR: TÍTULO Y FOTOGRAFÍA
+   ========================================= */
+
+.lince-superior {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 45px;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.lince-introduccion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.reveal .diapositiva-lince .numero-seccion {
+    margin-bottom: 20px;
+}
+
+.reveal .diapositiva-lince h2 {
+    font-size: 2.2em;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.nombre-cientifico {
+    font-family: Georgia, serif;
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--verde);
+    margin-bottom: 14px;
+}
+
+.linea-lince {
+    width: 65px;
+    height: 2px;
+    background: var(--salvia);
+    margin: 5px 0 20px;
+}
+
+.reveal .diapositiva-lince .lince-titulo {
+    font-family: Georgia, serif;
+    font-size: 1.25em;
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--bosque);
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================
+   FOTOGRAFÍA
+   ========================================= */
+
+.lince-fotografia {
+    position: relative;
+    height: 280px;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    background: #E8ECE3;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.reveal .lince-fotografia img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: cover;
+    object-position: center 15%;
+
+    margin: 0;
+}
+
+.lince-fotografia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(15, 30, 20, 0.75),
+        transparent 35%
+    );
+
+    pointer-events: none;
+}
+
+
+/* LOCALIZACIÓN Y CRÉDITOS */
+
+.foto-localizacion {
+    position: absolute;
+
+    bottom: 30px;
+    left: 20px;
+
+    z-index: 2;
+
+    color: #FFFFFF;
+    font-size: 0.48em;
+    letter-spacing: 1px;
+}
+
+.foto-credito {
+    position: absolute;
+
+    bottom: 12px;
+    left: 20px;
+
+    z-index: 2;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.32em;
+}
+
+
+/* =========================================
+   PARTE INFERIOR: TRES RECUADROS
+   ========================================= */
+
+.lince-recuadros {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+    align-items: stretch;
+}
+
+.lince-recuadro {
+    box-sizing: border-box;
+
+    min-height: 190px;
+
+    padding: 18px 22px;
+
+    background: #F1F4EE;
+
+    border: 1px solid #D8DED3;
+    border-top: 3px solid #729477;
+    border-radius: 9px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.lince-recuadro:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 20px rgba(25, 61, 48, 0.08);
+}
+
+
+/* NÚMERO E ICONO */
+
+.recuadro-cabecera {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.recuadro-numero {
+    font-family: Georgia, serif;
+    font-size: 1.6em;
+    line-height: 1;
+
+    color: #729477;
+}
+
+.icono-lince {
+    width: 34px;
+    height: 34px;
+
+    fill: none;
+    stroke: #527B60;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icono-lince circle {
+    fill: #F1F4EE;
+}
+
+
+/* TÍTULO DE CADA RECUADRO */
+
+.reveal .lince-recuadro h4 {
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 0.70em;
+    font-weight: 600;
+
+    color: var(--bosque);
+
+    line-height: 1.3;
+
+    min-height: 2.6em;
+
+    margin: 0 0 8px;
+}
+
+
+/* TEXTO DE CADA RECUADRO */
+
+.reveal .lince-recuadro p {
+    font-size: 0.60em;
+
+    color: #64736B;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   PREGUNTA FINAL
+   ========================================= */
+
+.reveal .diapositiva-lince .pregunta-lince {
+    margin-top: 22px;
+
+    padding: 15px 20px;
+
+    border-radius: 7px;
+
+    background: var(--bosque);
+    color: var(--crema);
+
+    font-family: Georgia, serif;
+    font-size: 0.83em;
+
+    text-align: center;
+    line-height: 1.4;
+}

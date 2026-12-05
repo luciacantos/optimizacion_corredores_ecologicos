@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Optimización de corredores ecológicos</title>
+
+    <!-- Reveal.js -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+
+    <!-- =========================================
+         01. PORTADA
+         ========================================= -->
+
+    <section class="portada" data-background-color="#193D30">
+
+        <canvas id="network-background"></canvas>
+
+        <div class="portada-contenido">
+
+            <div class="etiqueta">
+                UNIVERSIDAD COMPLUTENSE DE MADRID
+            </div>
+
+            <div class="linea-decorativa"></div>
+
+            <h1>
+                Optimización de<br>
+                corredores ecológicos
+            </h1>
+
+            <p class="subtitulo">
+                Un enfoque basado en la teoría de grafos
+                y la optimización matemática
+            </p>
+
+            <div class="autor">
+                Lucía Cantos Burgos
+            </div>
+
+            <div class="asignatura">
+                Optimización en Redes · 2026
+            </div>
+
+        </div>
+
+        <div class="portada-pie">
+            PROYECTO FINAL
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         02. TERRITORIO SELECCIONADO
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            01 / CONTEXTO TERRITORIAL
+        </div>
+
+        <h2>Un territorio fragmentado</h2>
+
+        <div class="layout-mapa">
+
+            <div class="columna-texto">
+
+                <p class="entradilla">
+                    La fragmentación del territorio dificulta
+                    la conectividad entre las poblaciones
+                    de fauna silvestre.
+                </p>
+
+                <p class="texto-secundario">
+                    Nuestro caso de estudio parte de la
+                    cartografía de áreas críticas del lince
+                    ibérico en Andalucía y Castilla-La Mancha.
+                </p>
+
+                <p class="texto-secundario">
+                    Las áreas en contacto espacial se agrupan
+                    para construir los nodos territoriales
+                    del problema.
+                </p>
+
+                <div class="panel-controles">
+
+                    <button id="btn-poligonos"
+                            class="boton-vista activo">
+
+                        Ver áreas críticas
+
+                    </button>
+
+                    <button id="btn-puntos"
+                            class="boton-vista">
+
+                        Ver nodos del grafo
+
+                    </button>
+
+                </div>
+
+                <div class="leyenda-nodos">
+
+                    <div class="leyenda-item">
+                        <span class="leyenda-poligono"></span>
+                        Nodos territoriales
+                    </div>
+
+                    <div class="leyenda-item">
+                        <span class="punto-leyenda"></span>
+                        Representación puntual
+                    </div>
+
+                    <div class="leyenda-item">
+                        <span class="leyenda-ambito"></span>
+                        Ámbito de estudio
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="columna-mapa">
+
+                <div id="mapa-nodos"
+                     class="mapa-lince">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         03. CASO DE ESTUDIO
+         EL LINCE IBÉRICO
+         ========================================= -->
+
+    <section class="diapositiva-lince">
+
+        <!-- PARTE SUPERIOR -->
+
+        <div class="lince-superior">
+
+            <div class="lince-introduccion">
+
+                <div class="numero-seccion">
+                    02 / CASO DE ESTUDIO
+                </div>
+
+                <h2>El lince ibérico</h2>
+
+                <div class="nombre-cientifico">
+                    Lynx pardinus
+                </div>
+
+                <div class="linea-lince"></div>
+
+                <h3 class="lince-titulo">
+                    La importancia de<br>
+                    conectar poblaciones
+                </h3>
+
+            </div>
+
+
+            <!-- FOTOGRAFÍA -->
+
+            <div class="lince-fotografia">
+
+                <img
+                    src="assets/lince_iberico.jpg"
+                    alt="Lince ibérico en su entorno natural"
+                >
+
+                <div class="foto-localizacion">
+                    Almuradiel · Ciudad Real
+                </div>
+
+                <div class="foto-credito">
+                    Diego Delso · Wikimedia Commons · CC BY-SA
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TRES RECUADROS INFERIORES -->
+
+        <div class="lince-recuadros">
+
+            <!-- FACTOR 01 -->
+
+            <div class="lince-recuadro">
+
+                <div class="recuadro-cabecera">
+
+                    <span class="recuadro-numero">01</span>
+
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M12 5 L2 24 H8 L2 34 H22
+                                 L16 24 H22 Z"/>
+
+                        <path d="M35 10 L25 28 H30 L25 38
+                                 H45 L40 28 H45 Z"/>
+
+                        <path d="M12 34 V43 M35 38 V46"/>
+
+                    </svg>
+
+                </div>
+
+                <h4>Fragmentación del hábitat</h4>
+
+                <p>
+                    Separación y aislamiento de las
+                    áreas naturales.
+                </p>
+
+            </div>
+
+
+            <!-- FACTOR 02 -->
+
+            <div class="lince-recuadro">
+
+                <div class="recuadro-cabecera">
+
+                    <span class="recuadro-numero">02</span>
+
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M10 10 L37 13 L25 38
+                                 L10 10 M10 10 L8 35
+                                 L25 38 M8 35 L37 13"/>
+
+                        <circle cx="10" cy="10" r="5"/>
+                        <circle cx="37" cy="13" r="5"/>
+                        <circle cx="25" cy="38" r="5"/>
+                        <circle cx="8" cy="35" r="5"/>
+
+                    </svg>
+
+                </div>
+
+                <h4>Dispersión e intercambio genético</h4>
+
+                <p>
+                    Necesidad de mantener conexiones
+                    entre poblaciones.
+                </p>
+
+            </div>
+
+
+            <!-- FACTOR 03 -->
+
+            <div class="lince-recuadro">
+
+                <div class="recuadro-cabecera">
+
+                    <span class="recuadro-numero">03</span>
+
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M12 3 L5 45 M36 3 L43 45"/>
+
+                        <path d="M24 3 V12 M24 19 V29
+                                 M24 36 V45"/>
+
+                    </svg>
+
+                </div>
+
+                <h4>Infraestructuras viarias</h4>
+
+                <p>
+                    Barreras al desplazamiento
+                    y riesgo de atropello.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA FINAL -->
+
+        <div class="pregunta-lince">
+
+            ¿Qué conexiones debemos priorizar
+            para mejorar la conectividad?
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         04. MAPA GEOGRÁFICO
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            03 / TERRITORIO
+        </div>
+
+        <h2>Explorando el territorio de estudio</h2>
+
+        <div class="espacio-visual">
+            Mapa interactivo en 3D
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         05. DATOS
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            04 / METODOLOGÍA
+        </div>
+
+        <h2>Construcción de la base geográfica</h2>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta fragment">
+
+                <span>01</span>
+
+                <h3>Hábitats</h3>
+
+                <p>
+                    Identificación de las áreas de estudio.
+                </p>
+
+            </div>
+
+            <div class="tarjeta fragment">
+
+                <span>02</span>
+
+                <h3>Carreteras</h3>
+
+                <p>
+                    Análisis de las infraestructuras.
+                </p>
+
+            </div>
+
+            <div class="tarjeta fragment">
+
+                <span>03</span>
+
+                <h3>Corredores</h3>
+
+                <p>
+                    Identificación de conexiones potenciales.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         06. TRANSICIÓN MATEMÁTICA
+         ========================================= -->
+
+    <section class="diapositiva-oscura"
+             data-background-color="#193D30">
+
+        <div class="numero-seccion">
+            05 / ABSTRACCIÓN MATEMÁTICA
+        </div>
+
+        <h2>Del territorio al grafo</h2>
+
+        <p class="frase-destacada">
+
+            ¿Cómo transformar un problema ecológico
+            en un problema de optimización en redes?
+
+        </p>
+
+        <div class="formula-grande fragment">
+
+            G = (V, E)
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         07. CONSTRUCCIÓN DEL GRAFO
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            06 / RED DE CORREDORES
+        </div>
+
+        <h2>Construcción del grafo</h2>
+
+        <div class="espacio-visual">
+
+            Grafo interactivo de corredores candidatos
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         08. ARTÍCULO DE REFERENCIA
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            07 / FUNDAMENTO TEÓRICO
+        </div>
+
+        <h2>Artículo de referencia</h2>
+
+        <div class="referencia-articulo">
+
+            <h3>
+
+                Optimal configuration of a
+                wildlife corridor system
+
+            </h3>
+
+            <p>
+
+                Fundamento matemático y adaptación
+                al caso de estudio.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         09. MODELO MATEMÁTICO
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            08 / OPTIMIZACIÓN
+        </div>
+
+        <h2>Formulación matemática</h2>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta fragment">
+
+                <span>01</span>
+
+                <h3>Variables</h3>
+
+                <p>
+                    Selección de corredores y variables de flujo.
+                </p>
+
+            </div>
+
+            <div class="tarjeta fragment">
+
+                <span>02</span>
+
+                <h3>Objetivo</h3>
+
+                <p>
+                    Criterio de optimización.
+                </p>
+
+            </div>
+
+            <div class="tarjeta fragment">
+
+                <span>03</span>
+
+                <h3>Restricciones</h3>
+
+                <p>
+                    Conectividad, grado mínimo y presupuesto.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         10. RESULTADOS INTERACTIVOS
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            09 / RESOLUCIÓN
+        </div>
+
+        <h2>Exploración de escenarios</h2>
+
+        <div class="espacio-visual">
+
+            Selector interactivo de grado mínimo
+            y presupuesto
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         11. COMPARACIÓN DE RESULTADOS
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            10 / RESULTADOS
+        </div>
+
+        <h2>El coste de la conectividad</h2>
+
+        <p class="entradilla">
+
+            Análisis del compromiso entre
+            conectividad ecológica e inversión.
+
+        </p>
+
+        <div class="espacio-visual">
+
+            Comparación de soluciones y costes
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         12. CONCLUSIONES
+         ========================================= -->
+
+    <section class="diapositiva-oscura"
+             data-background-color="#193D30">
+
+        <div class="numero-seccion">
+            11 / CONCLUSIONES
+        </div>
+
+        <h2>Conectar para conservar</h2>
+
+        <p class="frase-destacada">
+
+            La optimización matemática como herramienta
+            de apoyo a la planificación ecológica.
+
+        </p>
+
+        <div class="linea-decorativa"></div>
+
+        <p class="agradecimiento">
+
+            Gracias por vuestra atención
+
+        </p>
+
+    </section>
+
+
+</div>
+</div>
+
+
+<!-- =========================================
+     LIBRERÍAS JAVASCRIPT
+     ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
