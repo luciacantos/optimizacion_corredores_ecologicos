@@ -1,0 +1,55 @@
+﻿COMPROBACION,RESULTADO,DETALLE
+L=1 | independiente: optimalidad,CORRECTO,
+L=1 | independiente: conectividad,CORRECTO,
+L=1 | independiente: grado minimo,CORRECTO,1
+L=1 | independiente: limite inferior de aristas,CORRECTO,7 >= 7
+L=1 | compartido: optimalidad,CORRECTO,
+L=1 | compartido: conectividad,CORRECTO,
+L=1 | compartido: grado minimo,CORRECTO,1
+L=1 | compartido: limite inferior de aristas,CORRECTO,7 >= 7
+L=2 | independiente: optimalidad,CORRECTO,
+L=2 | independiente: conectividad,CORRECTO,
+L=2 | independiente: grado minimo,CORRECTO,2
+L=2 | independiente: limite inferior de aristas,CORRECTO,9 >= 8
+L=2 | compartido: optimalidad,CORRECTO,
+L=2 | compartido: conectividad,CORRECTO,
+L=2 | compartido: grado minimo,CORRECTO,2
+L=2 | compartido: limite inferior de aristas,CORRECTO,9 >= 8
+L=3 | independiente: optimalidad,CORRECTO,
+L=3 | independiente: conectividad,CORRECTO,
+L=3 | independiente: grado minimo,CORRECTO,3
+L=3 | independiente: limite inferior de aristas,CORRECTO,13 >= 12
+L=3 | compartido: optimalidad,CORRECTO,
+L=3 | compartido: conectividad,CORRECTO,
+L=3 | compartido: grado minimo,CORRECTO,3
+L=3 | compartido: limite inferior de aristas,CORRECTO,13 >= 12
+L=4 | independiente: optimalidad,CORRECTO,
+L=4 | independiente: conectividad,CORRECTO,
+L=4 | independiente: grado minimo,CORRECTO,4
+L=4 | independiente: limite inferior de aristas,CORRECTO,17 >= 16
+L=4 | compartido: optimalidad,CORRECTO,
+L=4 | compartido: conectividad,CORRECTO,
+L=4 | compartido: grado minimo,CORRECTO,4
+L=4 | compartido: limite inferior de aristas,CORRECTO,16 >= 16
+L=5 | independiente: optimalidad,CORRECTO,
+L=5 | independiente: conectividad,CORRECTO,
+L=5 | independiente: grado minimo,CORRECTO,5
+L=5 | independiente: limite inferior de aristas,CORRECTO,21 >= 20
+L=5 | compartido: optimalidad,CORRECTO,
+L=5 | compartido: conectividad,CORRECTO,
+L=5 | compartido: grado minimo,CORRECTO,5
+L=5 | compartido: limite inferior de aristas,CORRECTO,20 >= 20
+independiente: monotonia del coste,CORRECTO,"[92.9338, 276.5305, 596.5462, 1261.9938, 2026.5895]"
+compartido: monotonia del coste,CORRECTO,"[92.9338, 229.6457, 387.8221, 650.2227, 729.6711]"
+L=1: optimalidad coste independiente,CORRECTO,
+L=1: optimalidad coste compartido,CORRECTO,
+L=2: optimalidad coste independiente,CORRECTO,
+L=2: optimalidad coste compartido,CORRECTO,
+L=3: optimalidad coste independiente,CORRECTO,
+L=3: optimalidad coste compartido,CORRECTO,
+L=4: optimalidad coste independiente,CORRECTO,
+L=4: optimalidad coste compartido,CORRECTO,
+L=5: optimalidad coste independiente,CORRECTO,
+L=5: optimalidad coste compartido,CORRECTO,
+L=3: coincidencia con cuaderno 04,CORRECTO,
+L=4: coincidencia con cuaderno 04,CORRECTO,

@@ -1,0 +1,10 @@
+﻿ALTERNATIVA,CORREDORES_EXPORTADOS,SEGMENTOS_EXPORTADOS,SEGMENTOS_CRITICOS,ARCHIVO_CORREDORES,ARCHIVO_SEGMENTOS
+L3_MIN,13,429,0,L3_MIN_corredores.geojson,L3_MIN_segmentos.geojson
+L4_MIN,16,1452,0,L4_MIN_corredores.geojson,L4_MIN_segmentos.geojson
+L4_AMPLIADO,17,1452,0,L4_AMPLIADO_corredores.geojson,L4_AMPLIADO_segmentos.geojson
+L5_MIN,20,1501,0,L5_MIN_corredores.geojson,L5_MIN_segmentos.geojson
+L4_INDEPENDIENTE,17,1399,0,L4_INDEPENDIENTE_corredores.geojson,L4_INDEPENDIENTE_segmentos.geojson
+L5_INDEPENDIENTE,21,1504,0,L5_INDEPENDIENTE_corredores.geojson,L5_INDEPENDIENTE_segmentos.geojson
+L4_B750,22,1504,1,L4_B750_corredores.geojson,L4_B750_segmentos.geojson
+L4_B800,23,1505,1,L4_B800_corredores.geojson,L4_B800_segmentos.geojson
+L4_B900,24,1518,1,L4_B900_corredores.geojson,L4_B900_segmentos.geojson

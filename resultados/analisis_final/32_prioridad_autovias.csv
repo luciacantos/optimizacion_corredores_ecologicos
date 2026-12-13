@@ -1,0 +1,19 @@
+﻿L,FORMULACION,ID_UBICACION,ACTIVA_RED_BASE,FRECUENCIA_SELECCION_PORC,CORREDORES_AFECTADOS,NUM_CORREDORES_AFECTADOS,CONECTADO_TRAS_FALLO,GRADO_MINIMO_RESTANTE,PERDIDA_BENEFICIO_PORC
+3,independiente,P01,False,0.0,,0,True,3,0.0
+3,independiente,P02,False,0.0,,0,True,3,0.0
+3,independiente,P03,True,100.0,CE21,1,True,2,0.0
+3,compartido,P01,False,0.0,,0,True,3,0.0
+3,compartido,P02,False,0.0,,0,True,3,0.0
+3,compartido,P03,True,100.0,CE21,1,True,2,0.0
+4,independiente,P01,True,100.0,CE19,1,True,3,1.992325348592066
+4,independiente,P02,True,100.0,CE19,1,True,3,1.992325348592066
+4,independiente,P03,True,100.0,CE21,1,True,3,0.0
+4,compartido,P01,True,100.0,"CE25, CE26",2,True,2,10.057719671743566
+4,compartido,P02,True,100.0,"CE25, CE26",2,True,2,10.057719671743566
+4,compartido,P03,False,0.0,,0,True,4,0.0
+5,independiente,P01,True,100.0,"CE19, CE25",2,True,3,5.32776779135578
+5,independiente,P02,True,100.0,"CE19, CE25",2,True,3,5.32776779135578
+5,independiente,P03,True,100.0,CE21,1,True,4,0.0
+5,compartido,P01,True,100.0,"CE19, CE25, CE26",3,True,2,9.66739319044921
+5,compartido,P02,True,100.0,"CE19, CE25, CE26",3,True,2,9.66739319044921
+5,compartido,P03,False,0.0,,0,True,5,0.0

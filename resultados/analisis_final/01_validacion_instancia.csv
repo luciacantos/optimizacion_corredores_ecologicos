@@ -1,0 +1,25 @@
+﻿COMPROBACION,RESULTADO,DETALLE
+Nodos: identificadores unicos,CORRECTO,8
+Aristas: identificadores unicos,CORRECTO,26
+Segmentos: identificadores unicos,CORRECTO,1520
+Cruces convencionales: identificadores unicos,CORRECTO,71
+Cruces de autovia: identificadores unicos,CORRECTO,3
+Extremos pertenecientes al conjunto de nodos,CORRECTO,
+Ausencia de bucles,CORRECTO,
+Ausencia de aristas paralelas,CORRECTO,
+Numero de nodos del grafo,CORRECTO,
+Numero de aristas del grafo,CORRECTO,
+Grafo candidato conectado,CORRECTO,
+Grado minimo del grafo candidato,CORRECTO,5
+Incidencias sin duplicados,CORRECTO,
+Todos los corredores tienen segmentos,CORRECTO,
+Todos los segmentos tienen corredores,CORRECTO,
+Numero de incidencias conservado,CORRECTO,5881
+Todas las ubicaciones convencionales utilizadas,CORRECTO,
+Todas las ubicaciones de autovia utilizadas,CORRECTO,
+Costes independientes validos,CORRECTO,
+Longitudes de segmentos validas,CORRECTO,
+Beneficios ecologicos validos,CORRECTO,
+Reconstruccion de costes independientes,CORRECTO,
+Reconstruccion de longitud por segmentos,CORRECTO,Error maximo: 0.00000000 km
+Coherencia corredor-segmento,CORRECTO,
