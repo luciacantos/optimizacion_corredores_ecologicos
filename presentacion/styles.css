@@ -774,3 +774,601 @@ body {
     text-align: center;
     line-height: 1.4;
 }
+
+
+
+/* =========================================
+   AJUSTES GENERALES
+   ========================================= */
+
+.reveal strong,
+.reveal b {
+    font-weight: 700;
+}
+
+.reveal em {
+    font-style: italic;
+}
+
+/* Evitar que las flechas tapen el número */
+
+.reveal .slide-number {
+    right: auto;
+    left: 25px;
+}
+
+
+/* =========================================
+   02. EL PROBLEMA
+   ========================================= */
+
+.problema-superior {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.reveal .problema-texto h2 {
+    font-size: 2.1em;
+    line-height: 1.15;
+    margin: 0 0 35px;
+}
+
+.problema-factor {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    font-size: 0.82em;
+}
+
+.diapositiva-problema .lince-fotografia {
+    height: 430px;
+}
+
+.reveal .diapositiva-problema .pregunta-lince {
+    margin-top: 28px;
+    padding: 16px 20px;
+    border-radius: 7px;
+    background: var(--bosque);
+    color: var(--crema);
+    font-family: Georgia, serif;
+    font-size: 1.15em;
+    text-align: center;
+}
+
+
+/* =========================================
+   MAPAS Y GRAFOS DIBUJADOS
+   ========================================= */
+
+.reveal .layout-visual {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.lienzo-mapa {
+    position: relative;
+    width: 522px;
+    height: 500px;
+    margin: 0 auto;
+}
+
+.reveal .lienzo-mapa img,
+.lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+}
+
+.texto-nodo {
+    font: 700 22px Arial, Helvetica, sans-serif;
+    text-anchor: middle;
+}
+
+.texto-via {
+    font: 700 19px Arial, Helvetica, sans-serif;
+    text-anchor: middle;
+}
+
+.texto-leyenda {
+    font: 24px Arial, Helvetica, sans-serif;
+    fill: #193D30;
+}
+
+.texto-mapa {
+    font: 700 27px Arial, Helvetica, sans-serif;
+    text-anchor: middle;
+    fill: #193D30;
+    stroke: #F5F2E9;
+    stroke-width: 6px;
+    paint-order: stroke;
+}
+
+
+/* Corredores que se dibujan al entrar */
+
+.trazo-animado {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.present .trazo-animado {
+    animation: dibujar-trazo 1.6s ease-out forwards;
+}
+
+@keyframes dibujar-trazo {
+    to { stroke-dashoffset: 0; }
+}
+
+
+/* =========================================
+   04. CORREDORES Y SU COSTE
+   ========================================= */
+
+.dato {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    font-size: 0.85em;
+}
+
+.dato-cifra {
+    min-width: 90px;
+    font-family: Georgia, serif;
+    font-size: 2.3em;
+    line-height: 1;
+    color: var(--bosque);
+}
+
+.dato-autovia .dato-cifra {
+    color: #B4571B;
+}
+
+.coste-corredor {
+    margin-top: 18px;
+    padding: 20px 24px;
+    border-radius: 9px;
+    background: var(--bosque);
+    color: var(--crema);
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    line-height: 1.4;
+}
+
+.coste-corredor small,
+.cuenta small,
+.modelo-tarjeta small {
+    display: block;
+    margin-bottom: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.6em;
+    letter-spacing: 1px;
+}
+
+.coste-corredor small {
+    color: var(--salvia);
+}
+
+
+/* =========================================
+   05. DEL MAPA AL GRAFO
+   ========================================= */
+
+.diapositiva-oscura .layout-visual .formula-grande {
+    margin-top: 20px;
+    font-size: 2.2em;
+}
+
+.grafo-resumen {
+    font-size: 0.9em;
+    color: var(--salvia);
+}
+
+.reveal .grafo-articulo {
+    margin-top: 45px;
+    padding-left: 20px;
+    border-left: 3px solid var(--lavanda);
+    font-size: 0.68em;
+    color: var(--crema);
+}
+
+
+/* =========================================
+   06 A 09. MODELO MATEMÁTICO
+   ========================================= */
+
+.reveal .layout-modelo {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.layout-modelo .lienzo-mapa {
+    width: 501px;
+    height: 480px;
+}
+
+.paso {
+    margin-bottom: 20px;
+    padding: 16px 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--lavanda);
+    border-radius: 9px;
+}
+
+.reveal .paso p {
+    margin: 8px 0 0;
+    font-size: 0.72em;
+    color: #54635B;
+}
+
+.formula {
+    display: block;
+    color: var(--bosque);
+    font-size: 0.95em;
+}
+
+.reveal .formula .katex-display {
+    margin: 0;
+    text-align: left;
+}
+
+.reveal .formula .katex-display > .katex {
+    text-align: left;
+}
+
+.reveal .idea-modelo {
+    margin: 0 0 18px;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.reveal .idea-alerta {
+    color: #A13F36;
+    font-weight: 600;
+}
+
+.reveal .paso-flujo p {
+    margin: 4px 0 16px;
+}
+
+.reveal .paso-flujo p:last-child {
+    margin-bottom: 0;
+}
+
+.paso-flujo .formula {
+    font-size: 0.85em;
+}
+
+
+/* COSTES COMPARTIDOS */
+
+#svg-compartido {
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.texto-cifra {
+    font: 700 36px Georgia, serif;
+    text-anchor: middle;
+}
+
+.texto-apoyo {
+    font: 24px Arial, Helvetica, sans-serif;
+    text-anchor: middle;
+    fill: #54635B;
+}
+
+.cuentas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 12px 0 20px;
+}
+
+.cuenta {
+    padding: 14px 22px;
+    border-radius: 9px;
+    background: #F3E1DC;
+    color: #8C372F;
+    font-size: 0.9em;
+}
+
+.cuenta-buena {
+    background: #E1EADD;
+    color: var(--bosque);
+}
+
+.cuenta b {
+    font-size: 1.35em;
+}
+
+.formulas-compartidos {
+    display: grid;
+    grid-template-columns: 0.75fr 1.6fr;
+    gap: 25px;
+}
+
+.formulas-compartidos .paso {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+}
+
+.formulas-compartidos .formula {
+    font-size: 0.82em;
+}
+
+
+/* DOS MODELOS */
+
+.dos-modelos {
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.modelo-tarjeta {
+    box-sizing: border-box;
+    min-height: 300px;
+    padding: 24px 30px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+.modelo-tarjeta small {
+    color: var(--verde);
+}
+
+.reveal .modelo-tarjeta h3 {
+    margin: 0 0 22px;
+    font-family: Georgia, serif;
+    font-size: 1.25em;
+    color: var(--bosque);
+}
+
+.modelo-tarjeta .formula {
+    margin-bottom: 14px;
+}
+
+.reveal .modelo-tarjeta p {
+    margin: 16px 0 0;
+    font-size: 0.75em;
+    color: #54635B;
+}
+
+.modelo-nuevo {
+    border: 2px solid var(--lavanda);
+}
+
+.modelo-flecha {
+    align-self: center;
+    font-size: 2.2em;
+    text-align: center;
+    color: #8A72B8;
+}
+
+.beneficio {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 9px;
+    background: #E8ECE3;
+}
+
+
+/* =========================================
+   10 Y 12. COMPARACIÓN DE REDES
+   ========================================= */
+
+.dos-redes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.red-resultado {
+    display: grid;
+    grid-template-columns: 386px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.red-resultado .lienzo-mapa {
+    width: 386px;
+    height: 370px;
+}
+
+.red-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.68em;
+    color: #54635B;
+}
+
+.red-l {
+    font-weight: 600;
+    font-size: 1.15em;
+    color: var(--bosque);
+}
+
+.red-cifra,
+.red-perdida {
+    font-family: Georgia, serif;
+    font-size: 2.9em;
+    line-height: 1.1;
+    color: var(--bosque);
+    white-space: nowrap;
+}
+
+.red-perdida {
+    font-size: 2.3em;
+}
+
+.perdida-alta {
+    color: #B84F46;
+}
+
+.mensaje-final {
+    margin-top: 24px;
+    padding: 15px 22px;
+    border-radius: 8px;
+    background: var(--bosque);
+    color: var(--crema);
+    font-family: Georgia, serif;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+
+/* =========================================
+   11. SELECTOR DE ESCENARIOS
+   ========================================= */
+
+.selector-grado {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.boton-grado {
+    padding: 11px 28px;
+    border: 1px solid #C9D3C7;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--bosque);
+    font-size: 0.75em;
+    cursor: pointer;
+}
+
+.boton-grado.activo {
+    background: var(--bosque);
+    color: var(--crema);
+}
+
+.selector-presupuesto {
+    font-size: 0.85em;
+}
+
+.selector input[type="range"] {
+    width: 100%;
+    height: 34px;
+    margin: 8px 0 20px;
+    accent-color: var(--bosque);
+    cursor: pointer;
+}
+
+.selector-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 105px;
+    font-size: 0.75em;
+    color: #54635B;
+}
+
+.selector-resultado .sin-solucion {
+    font-size: 1.8em;
+    color: #B84F46;
+}
+
+#svg-curva {
+    width: 100%;
+    height: auto;
+    margin-top: 8px;
+}
+
+.texto-eje {
+    font: 17px Arial, Helvetica, sans-serif;
+    fill: #54635B;
+}
+
+
+/* =========================================
+   13. CONCLUSIONES
+   ========================================= */
+
+.reveal .conclusiones p {
+    margin: 0 0 26px;
+    padding-left: 26px;
+    border-left: 4px solid var(--lavanda);
+    font-family: Georgia, serif;
+    font-size: 1.15em;
+    line-height: 1.4;
+    color: var(--crema);
+}
+
+.reveal .diapositiva-oscura .agradecimiento {
+    margin-top: 50px;
+}
+
+
+/* =========================================
+   DIAPOSITIVAS DE RESERVA
+   ========================================= */
+
+.modelo-completo > div {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.reveal .modelo-completo p {
+    margin: 0;
+    font-size: 0.65em;
+    color: #54635B;
+}
+
+.modelo-completo .formula {
+    font-size: 0.68em;
+}
+
+.reveal .tabla-sensibilidad {
+    width: 100%;
+    margin: 30px 0 0;
+    border-collapse: collapse;
+    font-size: 0.85em;
+}
+
+.reveal .tabla-sensibilidad th,
+.reveal .tabla-sensibilidad td {
+    padding: 22px 16px;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+}
+
+.tabla-sensibilidad .fila-final {
+    font-weight: 600;
+    color: var(--bosque);
+    background: #E1EADD;
+}
+
+.reveal .fuentes p {
+    margin: 0 0 18px;
+    font-size: 0.75em;
+}
+
+.pendiente {
+    color: #B84F46;
+}

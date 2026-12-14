@@ -19,6 +19,10 @@
     <link rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
+    <!-- KaTeX: fórmulas matemáticas -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="styles.css">
 
@@ -70,41 +74,129 @@
             PROYECTO FINAL
         </div>
 
+        <aside class="notes">
+            <p>[0:20] Saludo, nombre y una frase: «Voy a contar cómo decidir qué corredores construir para conectar al lince ibérico, usando optimización en redes».</p>
+        </aside>
+
     </section>
 
 
     <!-- =========================================
-         02. TERRITORIO SELECCIONADO
+         02. EL PROBLEMA
+         ========================================= -->
+
+    <section class="diapositiva-problema">
+
+        <div class="numero-seccion">
+            01 / EL PROBLEMA
+        </div>
+
+        <div class="problema-superior">
+
+            <div class="problema-texto">
+
+                <h2>Conectar al<br>lince ibérico</h2>
+
+                <div class="problema-factor">
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M12 5 L2 24 H8 L2 34 H22
+                                 L16 24 H22 Z"/>
+
+                        <path d="M35 10 L25 28 H30 L25 38
+                                 H45 L40 28 H45 Z"/>
+
+                        <path d="M12 34 V43 M35 38 V46"/>
+
+                    </svg>
+                    Hábitats separados
+                </div>
+
+                <div class="problema-factor">
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M12 3 L5 45 M36 3 L43 45"/>
+
+                        <path d="M24 3 V12 M24 19 V29
+                                 M24 36 V45"/>
+
+                    </svg>
+                    Carreteras de por medio
+                </div>
+
+                <div class="problema-factor">
+                    <svg viewBox="0 0 48 48"
+                         class="icono-lince">
+
+                        <path d="M10 10 L37 13 L25 38
+                                 L10 10 M10 10 L8 35
+                                 L25 38 M8 35 L37 13"/>
+
+                        <circle cx="10" cy="10" r="5"/>
+                        <circle cx="37" cy="13" r="5"/>
+                        <circle cx="25" cy="38" r="5"/>
+                        <circle cx="8" cy="35" r="5"/>
+
+                    </svg>
+                    No se puede unir todo
+                </div>
+
+            </div>
+
+            <div class="lince-fotografia">
+
+                <img
+                    src="assets/lince_iberico.jpg"
+                    alt="Lince ibérico en su entorno natural"
+                >
+
+                <div class="foto-localizacion">
+                    Almuradiel · Ciudad Real
+                </div>
+
+                <div class="foto-credito">
+                    Diego Delso · Wikimedia Commons · CC BY-SA
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="pregunta-lince fragment">
+            ¿Qué corredores construimos?
+        </div>
+
+        <aside class="notes">
+            <p>[1:30] UN CLIC: aparece la pregunta.</p>
+            <p>Las poblaciones de lince están en zonas separadas. Si no se comunican, hay menos intercambio genético; y moverse entre ellas obliga a cruzar carreteras.</p>
+            <p>Un corredor ecológico es una franja de terreno por la que el animal puede desplazarse. Cada uno cuesta dinero, así que no podemos construirlos todos: hay que elegir.</p>
+            <p>La pregunta guía toda la presentación: elegir una red que conecte los hábitats gastando lo menos posible, y ver hasta qué punto nos podemos fiar de ella.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         03. LOS HÁBITATS
          ========================================= -->
 
     <section>
 
         <div class="numero-seccion">
-            01 / CONTEXTO TERRITORIAL
+            02 / TERRITORIO
         </div>
 
-        <h2>Un territorio fragmentado</h2>
+        <h2>Ocho hábitats que conectar</h2>
 
         <div class="layout-mapa">
 
             <div class="columna-texto">
 
                 <p class="entradilla">
-                    La fragmentación del territorio dificulta
-                    la conectividad entre las poblaciones
-                    de fauna silvestre.
-                </p>
-
-                <p class="texto-secundario">
-                    Nuestro caso de estudio parte de la
-                    cartografía de áreas críticas del lince
-                    ibérico en Andalucía y Castilla-La Mancha.
-                </p>
-
-                <p class="texto-secundario">
-                    Las áreas en contacto espacial se agrupan
-                    para construir los nodos territoriales
-                    del problema.
+                    13 áreas críticas oficiales,
+                    agrupadas en <strong>8 hábitats</strong>.
                 </p>
 
                 <div class="panel-controles">
@@ -156,468 +248,707 @@
 
         </div>
 
-    </section>
-
-
-    <!-- =========================================
-         03. CASO DE ESTUDIO
-         EL LINCE IBÉRICO
-         ========================================= -->
-
-    <section class="diapositiva-lince">
-
-        <!-- PARTE SUPERIOR -->
-
-        <div class="lince-superior">
-
-            <div class="lince-introduccion">
-
-                <div class="numero-seccion">
-                    02 / CASO DE ESTUDIO
-                </div>
-
-                <h2>El lince ibérico</h2>
-
-                <div class="nombre-cientifico">
-                    Lynx pardinus
-                </div>
-
-                <div class="linea-lince"></div>
-
-                <h3 class="lince-titulo">
-                    La importancia de<br>
-                    conectar poblaciones
-                </h3>
-
-            </div>
-
-
-            <!-- FOTOGRAFÍA -->
-
-            <div class="lince-fotografia">
-
-                <img
-                    src="assets/lince_iberico.jpg"
-                    alt="Lince ibérico en su entorno natural"
-                >
-
-                <div class="foto-localizacion">
-                    Almuradiel · Ciudad Real
-                </div>
-
-                <div class="foto-credito">
-                    Diego Delso · Wikimedia Commons · CC BY-SA
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- TRES RECUADROS INFERIORES -->
-
-        <div class="lince-recuadros">
-
-            <!-- FACTOR 01 -->
-
-            <div class="lince-recuadro">
-
-                <div class="recuadro-cabecera">
-
-                    <span class="recuadro-numero">01</span>
-
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M12 5 L2 24 H8 L2 34 H22
-                                 L16 24 H22 Z"/>
-
-                        <path d="M35 10 L25 28 H30 L25 38
-                                 H45 L40 28 H45 Z"/>
-
-                        <path d="M12 34 V43 M35 38 V46"/>
-
-                    </svg>
-
-                </div>
-
-                <h4>Fragmentación del hábitat</h4>
-
-                <p>
-                    Separación y aislamiento de las
-                    áreas naturales.
-                </p>
-
-            </div>
-
-
-            <!-- FACTOR 02 -->
-
-            <div class="lince-recuadro">
-
-                <div class="recuadro-cabecera">
-
-                    <span class="recuadro-numero">02</span>
-
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M10 10 L37 13 L25 38
-                                 L10 10 M10 10 L8 35
-                                 L25 38 M8 35 L37 13"/>
-
-                        <circle cx="10" cy="10" r="5"/>
-                        <circle cx="37" cy="13" r="5"/>
-                        <circle cx="25" cy="38" r="5"/>
-                        <circle cx="8" cy="35" r="5"/>
-
-                    </svg>
-
-                </div>
-
-                <h4>Dispersión e intercambio genético</h4>
-
-                <p>
-                    Necesidad de mantener conexiones
-                    entre poblaciones.
-                </p>
-
-            </div>
-
-
-            <!-- FACTOR 03 -->
-
-            <div class="lince-recuadro">
-
-                <div class="recuadro-cabecera">
-
-                    <span class="recuadro-numero">03</span>
-
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M12 3 L5 45 M36 3 L43 45"/>
-
-                        <path d="M24 3 V12 M24 19 V29
-                                 M24 36 V45"/>
-
-                    </svg>
-
-                </div>
-
-                <h4>Infraestructuras viarias</h4>
-
-                <p>
-                    Barreras al desplazamiento
-                    y riesgo de atropello.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PREGUNTA FINAL -->
-
-        <div class="pregunta-lince">
-
-            ¿Qué conexiones debemos priorizar
-            para mejorar la conectividad?
-
-        </div>
+        <aside class="notes">
+            <p>[1:15] Pulsar «Ver nodos del grafo» para pasar de las zonas reales a los puntos.</p>
+            <p>Los datos son las áreas críticas oficiales del lince de Andalucía y de Castilla-La Mancha, entre Montes de Toledo y Sierra Morena.</p>
+            <p>De 13 áreas se pasa a 8 porque las que se tocan o se solapan se agrupan en una sola. Son de tamaños muy distintos: N04 tiene unos 1.365 km² y N03, unos 10.</p>
+            <p>Cada zona será un nodo del grafo.</p>
+        </aside>
 
     </section>
 
 
     <!-- =========================================
-         04. MAPA GEOGRÁFICO
+         04. LOS CORREDORES Y SU COSTE
          ========================================= -->
 
-    <section>
+    <section id="corredores">
 
         <div class="numero-seccion">
-            03 / TERRITORIO
+            03 / CORREDORES
         </div>
 
-        <h2>Explorando el territorio de estudio</h2>
+        <h2>Por dónde ir y cuánto cuesta</h2>
 
-        <div class="espacio-visual">
-            Mapa interactivo en 3D
+        <div class="layout-visual">
+
+            <div class="columna-texto">
+
+                <div class="dato">
+                    <span class="dato-cifra">26</span>
+                    <span>corredores posibles</span>
+                </div>
+
+                <div class="dato fragment" data-fragment-index="2">
+                    <span class="dato-cifra">71</span>
+                    <span>cruces con carretera</span>
+                </div>
+
+                <div class="dato dato-autovia fragment" data-fragment-index="3">
+                    <span class="dato-cifra">3</span>
+                    <span>cruces con autovía</span>
+                </div>
+
+                <div class="coste-corredor fragment" data-fragment-index="4">
+                    <small>Coste de un corredor</small>
+                    km + 3 · carreteras<br>+ 20 · autovías
+                </div>
+
+            </div>
+
+            <div class="lienzo-mapa">
+
+                <img src="assets/mapa_habitats.png" alt="Los ocho hábitats">
+
+                <img src="assets/mapa_convencionales.png"
+                     alt="Carreteras convencionales"
+                     class="fragment" data-fragment-index="1">
+
+                <img src="assets/mapa_autovias.png"
+                     alt="Autovías"
+                     class="fragment" data-fragment-index="3">
+
+                <svg id="svg-corredores" viewBox="0 0 814 780"></svg>
+
+                <svg id="svg-trafico" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="3"></svg>
+
+                <img src="assets/mapa_cruces.png"
+                     alt="Cruces con carretera convencional"
+                     class="fragment" data-fragment-index="2">
+
+                <svg id="svg-autovias" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="3"></svg>
+
+                <svg id="svg-habitats" viewBox="0 0 814 780"></svg>
+
+            </div>
+
         </div>
+
+        <aside class="notes">
+            <p>[2:00] CUATRO CLICS: 1) carreteras convencionales, 2) sus 71 cruces, 3) autovías y sus 3 cruces, 4) coste. Al entrar, los corredores se dibujan solos.</p>
+            <p>Cada terreno tiene una resistencia: 1 el bosque, 7 los cultivos, 25 lo urbano, 40 el agua. Con esa superficie, el algoritmo de Dijkstra busca el camino más fácil entre cada dos hábitats, sobre una malla de 250 metros.</p>
+            <p>De 28 parejas posibles quedan 26 corredores: se descartan N01-N06 y N01-N08.</p>
+            <p>Los 71 cruces son lugares distintos. Si contáramos corredor a corredor saldrían 227, porque varios corredores usan el mismo cruce. Esto será importante más adelante.</p>
+            <p>Los pesos 3 y 20 son hipotéticos: son unidades de coste, no euros. Las líneas marrones son las autovías que ya existen, no corredores. Los puntos que se mueven por ellas son decorativos, no datos de tráfico.</p>
+        </aside>
 
     </section>
 
 
     <!-- =========================================
-         05. DATOS
-         ========================================= -->
-
-    <section>
-
-        <div class="numero-seccion">
-            04 / METODOLOGÍA
-        </div>
-
-        <h2>Construcción de la base geográfica</h2>
-
-        <div class="tarjetas">
-
-            <div class="tarjeta fragment">
-
-                <span>01</span>
-
-                <h3>Hábitats</h3>
-
-                <p>
-                    Identificación de las áreas de estudio.
-                </p>
-
-            </div>
-
-            <div class="tarjeta fragment">
-
-                <span>02</span>
-
-                <h3>Carreteras</h3>
-
-                <p>
-                    Análisis de las infraestructuras.
-                </p>
-
-            </div>
-
-            <div class="tarjeta fragment">
-
-                <span>03</span>
-
-                <h3>Corredores</h3>
-
-                <p>
-                    Identificación de conexiones potenciales.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================================
-         06. TRANSICIÓN MATEMÁTICA
+         05. DEL MAPA AL GRAFO
          ========================================= -->
 
     <section class="diapositiva-oscura"
              data-background-color="#193D30">
 
         <div class="numero-seccion">
-            05 / ABSTRACCIÓN MATEMÁTICA
+            04 / ABSTRACCIÓN MATEMÁTICA
         </div>
 
-        <h2>Del territorio al grafo</h2>
+        <div class="layout-visual">
 
-        <p class="frase-destacada">
+            <div class="columna-texto">
 
-            ¿Cómo transformar un problema ecológico
-            en un problema de optimización en redes?
+                <h2>Del mapa al grafo</h2>
 
-        </p>
+                <div class="formula-grande">
+                    G = (V, E)
+                </div>
 
-        <div class="formula-grande fragment">
+                <p class="grafo-resumen">
+                    8 hábitats · 26 corredores
+                </p>
 
-            G = (V, E)
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================================
-         07. CONSTRUCCIÓN DEL GRAFO
-         ========================================= -->
-
-    <section>
-
-        <div class="numero-seccion">
-            06 / RED DE CORREDORES
-        </div>
-
-        <h2>Construcción del grafo</h2>
-
-        <div class="espacio-visual">
-
-            Grafo interactivo de corredores candidatos
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================================
-         08. ARTÍCULO DE REFERENCIA
-         ========================================= -->
-
-    <section>
-
-        <div class="numero-seccion">
-            07 / FUNDAMENTO TEÓRICO
-        </div>
-
-        <h2>Artículo de referencia</h2>
-
-        <div class="referencia-articulo">
-
-            <h3>
-
-                Optimal configuration of a
-                wildlife corridor system
-
-            </h3>
-
-            <p>
-
-                Fundamento matemático y adaptación
-                al caso de estudio.
-
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================================
-         09. MODELO MATEMÁTICO
-         ========================================= -->
-
-    <section>
-
-        <div class="numero-seccion">
-            08 / OPTIMIZACIÓN
-        </div>
-
-        <h2>Formulación matemática</h2>
-
-        <div class="tarjetas">
-
-            <div class="tarjeta fragment">
-
-                <span>01</span>
-
-                <h3>Variables</h3>
-
-                <p>
-                    Selección de corredores y variables de flujo.
+                <p class="grafo-articulo fragment" data-fragment-index="2">
+                    Punto de partida: Wang et al. (2023)<br>
+                    <em>Optimal configuration of a wildlife
+                    corridor system</em>
                 </p>
 
             </div>
 
-            <div class="tarjeta fragment">
+            <div class="lienzo-mapa">
 
-                <span>02</span>
+                <svg id="svg-trazados" viewBox="0 0 814 780"
+                     class="fragment fade-out" data-fragment-index="1"></svg>
 
-                <h3>Objetivo</h3>
+                <svg id="svg-aristas" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="1"></svg>
 
-                <p>
-                    Criterio de optimización.
-                </p>
-
-            </div>
-
-            <div class="tarjeta fragment">
-
-                <span>03</span>
-
-                <h3>Restricciones</h3>
-
-                <p>
-                    Conectividad, grado mínimo y presupuesto.
-                </p>
+                <svg id="svg-nodos" viewBox="0 0 814 780"></svg>
 
             </div>
 
         </div>
 
+        <aside class="notes">
+            <p>[1:00] DOS CLICS: 1) los recorridos reales se convierten en aristas, 2) el artículo.</p>
+            <p>Nodos: los 8 hábitats. Aristas: los 26 corredores. Cada arista lleva su coste y su calidad ecológica. A partir de aquí ya no miramos el mapa, sino una red.</p>
+            <p>Del artículo se toma la segunda etapa de su modelo, adaptada a una red de 8 nodos y 26 aristas.</p>
+            <p>Sobre esa base, el trabajo estudia el caso real del lince, los costes compartidos, el presupuesto y qué pasa si algo falla.</p>
+        </aside>
+
     </section>
 
 
     <!-- =========================================
-         10. RESULTADOS INTERACTIVOS
+         06. QUÉ DECIDE EL MODELO
          ========================================= -->
 
     <section>
 
         <div class="numero-seccion">
-            09 / RESOLUCIÓN
+            05 / MODELO MATEMÁTICO
         </div>
 
-        <h2>Exploración de escenarios</h2>
+        <h2>Qué decide el modelo</h2>
 
-        <div class="espacio-visual">
+        <div class="layout-modelo">
 
-            Selector interactivo de grado mínimo
-            y presupuesto
+            <div class="pasos-modelo">
+
+                <div class="paso fragment" data-fragment-index="1">
+                    <span class="formula" data-tex="x_e \in \{0,1\}"></span>
+                    <p>¿Construimos el corredor <em>e</em>?</p>
+                </div>
+
+                <div class="paso fragment" data-fragment-index="2">
+                    <span class="formula" data-tex="\min \sum_{e \in E} c_e\, x_e"></span>
+                    <p>Gastar lo mínimo</p>
+                </div>
+
+                <div class="paso fragment" data-fragment-index="3">
+                    <span class="formula" data-tex="\sum_{e \in \delta(i)} x_e \ge L \quad \forall i \in V"></span>
+                    <p>Al menos <strong>L</strong> conexiones por hábitat</p>
+                </div>
+
+            </div>
+
+            <div class="lienzo-mapa">
+
+                <svg id="svg-candidatos" viewBox="0 0 814 780"></svg>
+
+                <svg id="svg-elegidos" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="3"></svg>
+
+            </div>
 
         </div>
+
+        <aside class="notes">
+            <p>[2:00] TRES CLICS, uno por línea. Explicar cada una antes de pasar a la siguiente.</p>
+            <p>1) La decisión: por cada corredor, una variable que vale 1 si se construye y 0 si no. Son 26 decisiones de sí o no.</p>
+            <p>2) El objetivo: sumar el coste de los corredores elegidos y que sea lo menor posible. Si solo hubiera esto, la mejor opción sería no construir nada.</p>
+            <p>3) Por eso se exige un grado mínimo: δ(i) son los corredores que llegan al hábitat i, y al menos L tienen que estar construidos. En el dibujo, la red óptima con L = 3; en naranja, las tres conexiones de N08.</p>
+            <p>¿Por qué L = 3 y 4? Con 1 o 2 la red depende de muy pocas conexiones. El máximo posible es 5, porque es el grado mínimo del grafo candidato.</p>
+        </aside>
 
     </section>
 
 
     <!-- =========================================
-         11. COMPARACIÓN DE RESULTADOS
+         07. CONECTIVIDAD
+         ========================================= -->
+
+    <section id="conectividad">
+
+        <div class="numero-seccion">
+            06 / MODELO MATEMÁTICO
+        </div>
+
+        <h2>Que todo quede conectado</h2>
+
+        <div class="layout-modelo">
+
+            <div class="pasos-modelo">
+
+                <p class="idea-modelo">
+                    Cada hábitat tiene 3 conexiones.
+                    <strong>¿Es suficiente?</strong>
+                </p>
+
+                <p class="idea-modelo idea-alerta fragment"
+                   data-fragment-index="1">
+                    No: son dos redes separadas.
+                </p>
+
+                <p class="idea-modelo fragment" data-fragment-index="2">
+                    Solución: enviar una unidad
+                    a cada hábitat.
+                </p>
+
+                <div class="paso paso-flujo fragment" data-fragment-index="3">
+                    <div class="formula" data-tex="\sum_{j} f_{ji} - \sum_{j} f_{ij} = 1 \quad \forall i \ne r"></div>
+                    <p>Cada hábitat se queda una unidad</p>
+                    <div class="formula" data-tex="0 \le f_{ij} \le 7\, x_e"></div>
+                    <p>Solo circula por corredores construidos</p>
+                </div>
+
+            </div>
+
+            <div class="lienzo-mapa">
+
+                <svg id="svg-separados" viewBox="0 0 814 780"
+                     class="fragment fade-out" data-fragment-index="2"></svg>
+
+                <svg id="svg-corte" viewBox="0 0 814 780"
+                     class="fragment current-visible" data-fragment-index="1"></svg>
+
+                <svg id="svg-flujo" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="2"></svg>
+
+            </div>
+
+        </div>
+
+        <aside class="notes">
+            <p>[2:30] TRES CLICS: 1) el problema, 2) el flujo en movimiento, 3) las restricciones. Es una de las tres diapositivas más importantes.</p>
+            <p>Antes del primer clic, dejar que el público mire el dibujo: dos grupos de 4 hábitats, todos con grado 3. Cumple la restricción anterior, pero un lince de un grupo nunca llegaría al otro.</p>
+            <p>La solución es un flujo imaginario. Desde un hábitat raíz, N01, salen 7 unidades, una para cada uno de los otros 7 hábitats. Si todas llegan, es que hay camino hasta todos: la red está conectada.</p>
+            <p>Primera fórmula: lo que entra menos lo que sale es 1, porque cada hábitat se queda su unidad. Segunda: solo puede pasar flujo por un corredor construido; el 7 es el máximo que puede circular.</p>
+            <p>El flujo no son linces ni cuesta nada: es una herramienta matemática.</p>
+            <p>Si preguntan: con L = 4 no haría falta, porque con 8 nodos y grado 4 no caben dos grupos separados (cada uno necesitaría al menos 5 nodos). Con L = 3 sí es necesario.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         08. COSTES COMPARTIDOS
+         ========================================= -->
+
+    <section id="compartidos">
+
+        <div class="numero-seccion">
+            07 / MODELO MATEMÁTICO
+        </div>
+
+        <h2>Pagar una sola vez</h2>
+
+        <div class="compartidos">
+
+            <svg id="svg-compartido" viewBox="0 0 1150 250"></svg>
+
+            <div class="cuentas">
+
+                <div class="cuenta fragment" data-fragment-index="1">
+                    <small>Corredor a corredor</small>
+                    <span>(10 + 30) + (15 + 30) = <b>85</b></span>
+                </div>
+
+                <div class="cuenta cuenta-buena fragment" data-fragment-index="2">
+                    <small>Cada tramo, una vez</small>
+                    <span>10 + 15 + 30 = <b>55</b></span>
+                </div>
+
+            </div>
+
+            <div class="formulas-compartidos">
+
+                <div class="paso fragment" data-fragment-index="3">
+                    <span class="formula" data-tex="x_e \le u_s"></span>
+                    <p>Si se usa un tramo, se paga</p>
+                </div>
+
+                <div class="paso fragment" data-fragment-index="4">
+                    <span class="formula" data-tex="\min \sum_{s} \ell_s u_s + 3\sum_{p \in P_c} v_p + 20\sum_{p \in P_a} v_p"></span>
+                    <p>Tramos, carreteras y autovías: una vez cada uno</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside class="notes">
+            <p>[2:15] CUATRO CLICS: 1) cuenta de más, 2) cuenta correcta, 3) restricción, 4) objetivo nuevo. Es la ampliación más importante del modelo. Los números del dibujo son un ejemplo inventado para entenderlo.</p>
+            <p>Muchos corredores comparten trazado. Si sumamos corredor a corredor, el tramo común se paga dos veces.</p>
+            <p>Para arreglarlo, el coste deja de estar en el corredor y pasa al tramo físico. Se añade una variable por cada tramo, u, y otra por cada cruce, v. En total, 1.520 tramos y 74 cruces.</p>
+            <p>La restricción dice: si construyo el corredor e, tengo que activar todos sus tramos s. Como activar cuesta, el modelo solo activa lo que necesita, y una única vez. Para los cruces es igual: x ≤ v.</p>
+            <p>Dato real: la red óptima con L = 4 costaría 1.929 contando corredor a corredor, y cuesta 650 pagando cada tramo una vez.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         09. PRESUPUESTO LIMITADO
          ========================================= -->
 
     <section>
+
+        <div class="numero-seccion">
+            08 / MODELO MATEMÁTICO
+        </div>
+
+        <h2>Con presupuesto limitado</h2>
+
+        <div class="dos-modelos">
+
+            <div class="modelo-tarjeta">
+                <small>Hasta ahora</small>
+                <h3>Mínimo coste</h3>
+                <div class="formula" data-tex="\min\ \text{coste}"></div>
+                <p>¿Cuánto cuesta conectar?</p>
+            </div>
+
+            <div class="modelo-flecha fragment" data-fragment-index="1">→</div>
+
+            <div class="modelo-tarjeta modelo-nuevo fragment" data-fragment-index="1">
+                <small>Ahora</small>
+                <h3>Máximo beneficio</h3>
+                <div class="formula" data-tex="\max \sum_{e \in E} b_e\, x_e"></div>
+                <div class="formula" data-tex="\text{coste} \le C_{\max}"></div>
+                <p>¿Qué consigo con este dinero?</p>
+            </div>
+
+        </div>
+
+        <div class="beneficio fragment" data-fragment-index="2">
+            <span class="formula" data-tex="b_e = \dfrac{\%\ \text{terreno favorable}}{\text{resistencia media}}"></span>
+        </div>
+
+        <aside class="notes">
+            <p>[1:15] DOS CLICS: 1) el segundo modelo, 2) cómo se mide el beneficio.</p>
+            <p>Se le da la vuelta a la pregunta: en la vida real hay un presupuesto y se quiere aprovechar lo mejor posible.</p>
+            <p>El coste pasa de objetivo a restricción. Se mantienen el grado mínimo, la conectividad y los costes compartidos.</p>
+            <p>El beneficio de un corredor es mayor cuanto más terreno favorable atraviesa y menos resistencia tiene. Es un indicador propio, no una medida biológica validada.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         10. EL COSTE DE CONECTAR
+         ========================================= -->
+
+    <section>
+
+        <div class="numero-seccion">
+            09 / RESULTADOS
+        </div>
+
+        <h2>Cuánto cuesta conectar</h2>
+
+        <div class="dos-redes">
+
+            <div class="red-resultado">
+                <div class="lienzo-mapa">
+                    <img src="assets/mapa_habitats.png" alt="Hábitats">
+                    <svg id="svg-red-l3" viewBox="0 0 814 780"></svg>
+                </div>
+                <div class="red-datos">
+                    <span class="red-l">L = 3</span>
+                    <span class="red-cifra">388</span>
+                    <span>13 corredores</span>
+                    <span>263 km</span>
+                </div>
+            </div>
+
+            <div class="red-resultado fragment" data-fragment-index="1">
+                <div class="lienzo-mapa">
+                    <img src="assets/mapa_habitats.png" alt="Hábitats">
+                    <svg id="svg-red-l4" viewBox="0 0 814 780"></svg>
+                </div>
+                <div class="red-datos">
+                    <span class="red-l">L = 4</span>
+                    <span class="red-cifra">650</span>
+                    <span>16 corredores</span>
+                    <span>460 km</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mensaje-final fragment" data-fragment-index="2">
+            Con L = 4, compartir tramos ahorra un <strong>19 %</strong>
+        </div>
+
+        <aside class="notes">
+            <p>[1:30] DOS CLICS: 1) la red con L = 4, 2) el ahorro.</p>
+            <p>Pedir una conexión más por hábitat sube el coste de 388 a 650, un 68 % más. La red pasa de 263 a 460 kilómetros, porque entran corredores largos que unen el norte con el sur.</p>
+            <p>El ahorro del 19 % sale de comparar dos redes medidas igual, pagando cada tramo una vez: la que elige el modelo sin costes compartidos cuesta 802, y la que elige el nuestro, 650.</p>
+            <p>Con L = 3 los dos modelos eligen la misma red, así que no hay ahorro.</p>
+            <p>Los costes son unidades hipotéticas, no euros.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         11. PRESUPUESTO Y BENEFICIO
+         ========================================= -->
+
+    <section id="escenarios">
 
         <div class="numero-seccion">
             10 / RESULTADOS
         </div>
 
-        <h2>El coste de la conectividad</h2>
+        <h2>Qué ganamos con más dinero</h2>
 
-        <p class="entradilla">
+        <div class="layout-visual">
 
-            Análisis del compromiso entre
-            conectividad ecológica e inversión.
+            <div class="columna-texto selector">
 
-        </p>
+                <div class="selector-grado">
+                    <button class="boton-grado" data-grado="3">L = 3</button>
+                    <button class="boton-grado activo" data-grado="4">L = 4</button>
+                </div>
 
-        <div class="espacio-visual">
+                <label class="selector-presupuesto" for="presupuesto">
+                    Presupuesto: <strong id="valor-presupuesto">750</strong>
+                </label>
 
-            Comparación de soluciones y costes
+                <input type="range" id="presupuesto"
+                       min="350" max="950" step="50" value="750">
+
+                <div class="selector-resultado">
+                    <span id="valor-beneficio" class="dato-cifra"></span>
+                    <span id="texto-beneficio"></span>
+                </div>
+
+                <svg id="svg-curva" viewBox="0 0 460 170"></svg>
+
+            </div>
+
+            <div class="lienzo-mapa">
+                <img src="assets/mapa_habitats.png" alt="Hábitats">
+                <svg id="svg-escenario" viewBox="0 0 814 780"></svg>
+            </div>
 
         </div>
+
+        <aside class="notes">
+            <p>[1:15] NO HAY CLICS DE AVANCE: se maneja con el ratón. Mover el presupuesto y cambiar L.</p>
+            <p>Recorrido propuesto, con L = 4: empezar en 750 (91 % del beneficio), bajar a 600 (no hay solución, porque el mínimo es 650), subir a 800 (95 %) y a 900 (100 %). De 900 a 950 no cambia nada.</p>
+            <p>Idea: el primer dinero rinde mucho; el último, muy poco. Pasar del 91 % al 100 % cuesta unas 150 unidades más.</p>
+            <p>El 100 % es el beneficio de construir todos los corredores que aportan algo.</p>
+        </aside>
 
     </section>
 
 
     <!-- =========================================
-         12. CONCLUSIONES
+         12. COSTE FRENTE A FRAGILIDAD
+         ========================================= -->
+
+    <section id="fragilidad">
+
+        <div class="numero-seccion">
+            11 / RESULTADOS
+        </div>
+
+        <h2>Más barata, pero más frágil</h2>
+
+        <div class="dos-redes">
+
+            <div class="red-resultado">
+                <div class="lienzo-mapa">
+                    <img src="assets/mapa_habitats.png" alt="Hábitats">
+                    <svg id="svg-fragil-ind" viewBox="0 0 814 780"></svg>
+                    <svg id="svg-fallo-ind" viewBox="0 0 814 780"
+                         class="fragment" data-fragment-index="1"></svg>
+                </div>
+                <div class="red-datos">
+                    <span class="red-l">Sin compartir</span>
+                    <span>Coste 802</span>
+                    <span class="red-perdida fragment" data-fragment-index="1">
+                        −28 %
+                    </span>
+                </div>
+            </div>
+
+            <div class="red-resultado">
+                <div class="lienzo-mapa">
+                    <img src="assets/mapa_habitats.png" alt="Hábitats">
+                    <svg id="svg-fragil-com" viewBox="0 0 814 780"></svg>
+                    <svg id="svg-fallo-com" viewBox="0 0 814 780"
+                         class="fragment" data-fragment-index="1"></svg>
+                </div>
+                <div class="red-datos">
+                    <span class="red-l">Compartiendo</span>
+                    <span>Coste 650</span>
+                    <span class="red-perdida perdida-alta fragment" data-fragment-index="1">
+                        −56 %
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mensaje-final fragment" data-fragment-index="1">
+            Beneficio que se pierde si falla <strong>un solo tramo</strong>, en el peor caso
+        </div>
+
+        <aside class="notes">
+            <p>[1:45] UN CLIC: falla el peor tramo en cada red. Es el resultado más interesante.</p>
+            <p>Las dos redes son con L = 4. Se ha simulado quitar cada tramo, uno a uno, y aquí se ve el peor caso de cada red: en rojo, los corredores que dejan de servir.</p>
+            <p>En la red sin compartir caen 4 de 17 corredores. En la compartida, 8 de 16: lo que la hace barata, pasar por el mismo sitio, también la hace frágil.</p>
+            <p>Matiz importante: en los dos casos los 8 hábitats siguen conectados, pero alguno se queda con una sola conexión.</p>
+            <p>¿Y si los costes elegidos no son correctos? Se han probado a la mitad y al doble, de uno en uno, y la red óptima sigue siendo la misma o empata con otra del mismo coste.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         13. CONCLUSIONES
          ========================================= -->
 
     <section class="diapositiva-oscura"
              data-background-color="#193D30">
 
         <div class="numero-seccion">
-            11 / CONCLUSIONES
+            12 / CONCLUSIONES
         </div>
 
         <h2>Conectar para conservar</h2>
 
-        <p class="frase-destacada">
+        <div class="conclusiones">
 
-            La optimización matemática como herramienta
-            de apoyo a la planificación ecológica.
+            <p class="fragment">Es posible conectar los ocho hábitats sin construirlo todo.</p>
 
-        </p>
+            <p class="fragment">Compartir tramos ahorra, pero concentra el riesgo.</p>
 
-        <div class="linea-decorativa"></div>
+            <p class="fragment">El modelo ayuda a decidir; no sustituye al trabajo de campo.</p>
 
-        <p class="agradecimiento">
+        </div>
 
+        <p class="agradecimiento fragment">
             Gracias por vuestra atención
-
         </p>
+
+        <aside class="notes">
+            <p>[1:25] CUATRO CLICS: tres conclusiones y el agradecimiento.</p>
+            <p>1) Bastan 13 de los 26 corredores para que cada hábitat tenga 3 conexiones.</p>
+            <p>2) La recomendación depende de la prioridad. Si hay que elegir una, con L = 4 y 750 unidades se consigue el 91 % del beneficio. Convendría añadirle el corredor CE06: cuesta menos de 5 unidades y evita que N08 quede aislado si falla un tramo.</p>
+            <p>3) Límites: los costes son hipotéticos, el beneficio no está validado biológicamente y no se sabe si esos cruces son seguros para el lince. El siguiente paso sería comprobarlo sobre el terreno.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         RESERVA 1. MODELO COMPLETO
+         ========================================= -->
+
+    <section data-visibility="uncounted">
+
+        <div class="numero-seccion">
+            RESERVA / MODELO COMPLETO
+        </div>
+
+        <h2>Formulación completa</h2>
+
+        <div class="modelo-completo">
+
+            <div><span class="formula" data-tex="\min \sum_{s \in S} \ell_s u_s + 3\sum_{p \in P_c} v_p + 20\sum_{p \in P_a} v_p"></span><p>Coste compartido</p></div>
+            <div><span class="formula" data-tex="\sum_{e \in \delta(i)} x_e \ge L \quad \forall i \in V"></span><p>Grado mínimo</p></div>
+            <div><span class="formula" data-tex="\sum_{j} f_{rj} - \sum_{j} f_{jr} = |V|-1"></span><p>Salida de la raíz</p></div>
+            <div><span class="formula" data-tex="\sum_{j} f_{ji} - \sum_{j} f_{ij} = 1 \quad \forall i \ne r"></span><p>Balance de flujo</p></div>
+            <div><span class="formula" data-tex="0 \le f_{ij},\, f_{ji} \le (|V|-1)\, x_e \quad \forall e=\{i,j\}"></span><p>Flujo solo si hay corredor</p></div>
+            <div><span class="formula" data-tex="x_e \le u_s \ \ \forall s \in S_e, \qquad x_e \le v_p \ \ \forall p \in P_e"></span><p>Activación de tramos y cruces</p></div>
+            <div><span class="formula" data-tex="x_e,\, u_s,\, v_p \in \{0,1\}"></span><p>Variables binarias</p></div>
+
+        </div>
+
+        <aside class="notes">
+            <p>Solo si preguntan por el modelo entero. Se resuelve con PuLP y el solver CBC, y en todos los casos se comprueba que la solución es óptima. En la versión con presupuesto, el coste pasa a restricción y el objetivo es el beneficio.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         RESERVA 2. AUTOVÍAS
+         ========================================= -->
+
+    <section data-visibility="uncounted">
+
+        <div class="numero-seccion">
+            RESERVA / AUTOVÍAS
+        </div>
+
+        <h2>Si se cierran cruces de autovía</h2>
+
+        <div class="layout-visual">
+
+            <div class="columna-texto">
+                <p class="idea-modelo">N08 tiene 6 conexiones posibles.</p>
+                <p class="idea-modelo idea-alerta fragment" data-fragment-index="1">
+                    Sin P01 y P02 quedan 3:<br>con L = 4 no hay solución.
+                </p>
+            </div>
+
+            <div class="lienzo-mapa">
+                <svg id="svg-estrella" viewBox="0 0 814 780"></svg>
+                <svg id="svg-estrella-corte" viewBox="0 0 814 780"
+                     class="fragment" data-fragment-index="1"></svg>
+            </div>
+
+        </div>
+
+        <aside class="notes">
+            <p>P01 y P02 los usan CE19, CE25 y CE26, los tres de N08. Sin ellos solo quedan CE06, CE08 y CE21, y con L = 4 el problema no tiene solución con ningún presupuesto. Si se cierra P03 (CE21): con L = 3 y 450 unidades no hay solución; con 550, el beneficio baja un 4,5 %.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         RESERVA 3. SENSIBILIDAD
+         ========================================= -->
+
+    <section data-visibility="uncounted">
+
+        <div class="numero-seccion">
+            RESERVA / SENSIBILIDAD
+        </div>
+
+        <h2>¿Y si cambian los costes?</h2>
+
+        <table class="tabla-sensibilidad">
+            <tr><th>Cada coste, a la mitad y al doble</th><th>L = 3</th><th>L = 4</th><th>L = 5</th></tr>
+            <tr><td>Sale la misma red</td><td>6 de 6</td><td>2 de 6</td><td>6 de 6</td></tr>
+            <tr><td>Empate: se añade CE15 sin coste</td><td>–</td><td>4 de 6</td><td>–</td></tr>
+            <tr class="fila-final"><td>La red base sigue siendo óptima</td><td>6 de 6</td><td>6 de 6</td><td>6 de 6</td></tr>
+        </table>
+
+        <aside class="notes">
+            <p>Son seis escenarios: kilómetro, carretera y autovía, cada uno a la mitad y al doble. Datos del modelo con costes compartidos. Límite: se cambian de uno en uno y solo en el modelo de coste mínimo, no en el de presupuesto.</p>
+        </aside>
+
+    </section>
+
+
+    <!-- =========================================
+         RESERVA 4. FUENTES
+         ========================================= -->
+
+    <section data-visibility="uncounted">
+
+        <div class="numero-seccion">
+            RESERVA / FUENTES
+        </div>
+
+        <h2>Fuentes</h2>
+
+        <div class="fuentes">
+            <p>Wang et al. (2023). <em>Optimal configuration of a wildlife corridor system</em>.
+                <span class="pendiente">[Completar autores, revista y DOI]</span></p>
+            <p>REDIAM, Junta de Andalucía (2024). Áreas críticas del lince ibérico.</p>
+            <p>Junta de Comunidades de Castilla-La Mancha. Áreas críticas de fauna.</p>
+            <p>MITECO. Mapa Forestal de España, MFE25.</p>
+            <p>Instituto Geográfico Nacional. Red viaria.</p>
+            <p>Fotografía: Diego Delso, Wikimedia Commons, CC BY-SA.</p>
+        </div>
+
+        <aside class="notes">
+            <p>Completar la referencia del artículo antes de presentar.</p>
+        </aside>
 
     </section>
 
@@ -633,6 +964,12 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script src="datos/datos_presentacion.js"></script>
 
 <script src="script.js"></script>
 

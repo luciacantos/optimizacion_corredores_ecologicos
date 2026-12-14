@@ -25,7 +25,13 @@ Reveal.initialize({
     keyboard: true,
     overview: true,
 
-    autoSlide: 0
+    autoSlide: 0,
+
+    // Notas del orador: tecla S
+
+    plugins: typeof RevealNotes === "undefined"
+        ? []
+        : [RevealNotes]
 
 }).then(() => {
 
@@ -1049,3 +1055,682 @@ document.addEventListener("fullscreenchange", () => {
     }, 300);
 
 });
+
+
+/* =========================================
+   FÓRMULAS MATEMÁTICAS
+   ========================================= */
+
+function dibujarFormulas() {
+
+    document.querySelectorAll("[data-tex]").forEach(el => {
+
+        // Sin conexión se muestra la fórmula en texto
+
+        if (typeof katex === "undefined") {
+
+            el.textContent = el.dataset.tex;
+
+            return;
+
+        }
+
+        katex.render(el.dataset.tex, el, {
+
+            displayMode: true,
+
+            throwOnError: false
+
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   FUNCIONES DE DIBUJO
+   ========================================= */
+
+const COLOR = {
+
+    corredor: "#527B60",
+    oscuro: "#193D30",
+    suave: "#C3CFC2",
+    lavanda: "#8A72B8",
+    autovia: "#B4571B",
+    fallo: "#B84F46",
+    crema: "#F5F2E9"
+
+};
+
+
+/* Posiciones de los hábitats en el grafo */
+
+const POSICION = {
+
+    ...DATOS.nodos,
+
+    N05: [330, 615],
+    N06: [520, 600],
+    N08: [440, 735]
+
+};
+
+function camino(puntos) {
+
+    return "M" + puntos.map(p => p.join(" ")).join(" L");
+
+}
+
+function trazo(d, color, grosor, extra = "") {
+
+    return `<path d="${d}" fill="none" stroke="${color}" ` +
+        `stroke-width="${grosor}" stroke-linecap="round" ` +
+        `stroke-linejoin="round" ${extra}/>`;
+
+}
+
+
+/* Recorridos reales de un conjunto de corredores */
+
+function recorridos(ids, color, grosor, extra = "") {
+
+    return ids.map(id => trazo(
+
+        camino(DATOS.corredores[id].trazado),
+        color,
+        grosor,
+        extra
+
+    )).join("");
+
+}
+
+
+/* Aristas rectas entre hábitats */
+
+function aristas(ids, color, grosor, extra = "") {
+
+    return ids.map(id => trazo(
+
+        camino(DATOS.corredores[id].nodos.map(
+            n => POSICION[n]
+        )),
+        color,
+        grosor,
+        extra
+
+    )).join("");
+
+}
+
+
+/* Círculos con el nombre de cada hábitat */
+
+function nodosGrafo(posiciones, relleno, texto, radio = 33) {
+
+    return Object.entries(posiciones).map(([id, [x, y]]) =>
+
+        `<circle cx="${x}" cy="${y}" r="${radio}" ` +
+        `fill="${relleno}" stroke="${COLOR.crema}" stroke-width="4"/>` +
+        `<text x="${x}" y="${y + 8}" fill="${texto}" ` +
+        `class="texto-nodo">${id}</text>`
+
+    ).join("");
+
+}
+
+
+/* Etiquetas de los hábitats sobre el mapa */
+
+function etiquetasMapa() {
+
+    return Object.entries(DATOS.nodos).map(([id, [x, y]]) =>
+
+        `<text x="${x}" y="${y}" class="texto-mapa">${id}</text>`
+
+    ).join("");
+
+}
+
+
+/* Línea de la leyenda, en la esquina del mapa */
+
+function leyendaMapa(y, color, texto) {
+
+    return trazo(`M0 ${y} L42 ${y}`, color, 7) +
+        `<text x="56" y="${y + 8}" class="texto-leyenda">${texto}</text>`;
+
+}
+
+
+/* Punto que recorre un camino */
+
+function puntoMovil(
+    puntos, segundos, inicio, radio, color,
+    borde = COLOR.crema
+) {
+
+    return `<circle r="${radio}" fill="${color}" ` +
+        `stroke="${borde}" stroke-width="3">` +
+        `<animateMotion path="${camino(puntos)}" ` +
+        `dur="${segundos}s" begin="-${inicio}s" ` +
+        `repeatCount="indefinite"/></circle>`;
+
+}
+
+function longitud(puntos) {
+
+    let total = 0;
+
+    for (let i = 1; i < puntos.length; i++) {
+
+        total += Math.hypot(
+            puntos[i][0] - puntos[i - 1][0],
+            puntos[i][1] - puntos[i - 1][1]
+        );
+
+    }
+
+    return total;
+
+}
+
+function pintar(id, contenido) {
+
+    const svg = document.getElementById(id);
+
+    if (svg) svg.innerHTML = contenido;
+
+}
+
+
+/* =========================================
+   04. CORREDORES Y CARRETERAS
+   ========================================= */
+
+function dibujarCorredores() {
+
+    // Se dibujan solos, del más corto al más largo
+
+    const ids = Object.keys(DATOS.corredores).sort(
+        (a, b) => DATOS.corredores[a].km - DATOS.corredores[b].km
+    );
+
+    pintar("svg-corredores", ids.map((id, i) => trazo(
+
+        camino(DATOS.corredores[id].trazado),
+        COLOR.lavanda,
+        5,
+        `pathLength="1" class="trazo-animado" ` +
+        `style="animation-delay:${(i * 0.14).toFixed(2)}s"`
+
+    )).join(""));
+
+
+    // Puntos que circulan por las autovías
+
+    let trafico = "";
+
+    DATOS.rutas.forEach(ruta => {
+
+        const idaVuelta = ruta.concat(
+            ruta.slice(0, -1).reverse()
+        );
+
+        const segundos = Math.max(
+            14, Math.round(longitud(ruta) / 22)
+        );
+
+        [0.1, 0.45, 0.8].forEach(parte => {
+
+            trafico += puntoMovil(
+                idaVuelta,
+                segundos,
+                (segundos * parte).toFixed(1),
+                4,
+                "#FFFFFF",
+                "none"
+            );
+
+        });
+
+    });
+
+    // Nombre de cada autovía, para no confundirlas con corredores
+
+    const nombres = [
+        ["A-4", 515, 440],
+        ["A-43", 425, 290],
+        ["A-41", 335, 375],
+        ["A-44", 407, 742],
+        ["A-32", 590, 655]
+    ].map(([nombre, x, y]) =>
+
+        `<rect x="${x - 27}" y="${y - 14}" width="54" height="28" ` +
+        `rx="5" fill="${COLOR.autovia}"/>` +
+        `<text x="${x}" y="${y + 7}" fill="#FFFFFF" ` +
+        `class="texto-via">${nombre}</text>`
+
+    ).join("");
+
+    pintar("svg-trafico", trafico + nombres +
+        leyendaMapa(62, COLOR.autovia, "Autovía"));
+
+
+    // Nombres de los hábitats
+
+    pintar("svg-habitats", etiquetasMapa() +
+        leyendaMapa(24, COLOR.lavanda, "Corredor"));
+
+
+    // Cruces con autovía
+
+    pintar("svg-autovias", DATOS.autovias.map(([x, y]) =>
+
+        `<circle cx="${x}" cy="${y}" r="16" fill="none" ` +
+        `stroke="${COLOR.autovia}" stroke-width="4">` +
+        `<animate attributeName="r" values="14;36;14" ` +
+        `dur="2.4s" repeatCount="indefinite"/></circle>` +
+        `<circle cx="${x}" cy="${y}" r="12" ` +
+        `fill="${COLOR.autovia}" stroke="${COLOR.crema}" ` +
+        `stroke-width="3"/>`
+
+    ).join(""));
+
+}
+
+
+/* =========================================
+   05 y 06. GRAFO Y GRADO MÍNIMO
+   ========================================= */
+
+function dibujarGrafos() {
+
+    const todos = Object.keys(DATOS.corredores);
+
+    pintar("svg-trazados", recorridos(todos, "#A7BCA8", 5));
+
+    pintar("svg-aristas", aristas(todos, "#A7BCA8", 4));
+
+    pintar("svg-nodos", nodosGrafo(
+        POSICION, "#B3A1D4", COLOR.oscuro
+    ));
+
+
+    // Red óptima con L = 3 y conexiones de N08
+
+    const red = DATOS.redes.L3_MIN.corredores;
+
+    const deN08 = red.filter(
+        id => DATOS.corredores[id].nodos.includes("N08")
+    );
+
+    pintar("svg-candidatos",
+        aristas(todos, COLOR.suave, 4) +
+        nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
+    );
+
+    pintar("svg-elegidos",
+        aristas(red, COLOR.corredor, 9) +
+        aristas(deN08, COLOR.autovia, 11) +
+        nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
+    );
+
+
+    // Reserva: conexiones posibles de N08
+
+    const posibles = todos.filter(
+        id => DATOS.corredores[id].nodos.includes("N08")
+    );
+
+    const cerradas = ["CE19", "CE25", "CE26"];
+
+    pintar("svg-estrella",
+        aristas(posibles, COLOR.corredor, 9) +
+        nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
+    );
+
+    pintar("svg-estrella-corte",
+        aristas(cerradas, COLOR.crema, 13) +
+        aristas(cerradas, COLOR.fallo, 6, 'stroke-dasharray="4 18"') +
+        nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
+    );
+
+}
+
+
+/* =========================================
+   07. CONECTIVIDAD MEDIANTE FLUJO
+   ========================================= */
+
+function dibujarConectividad() {
+
+    const P = {
+
+        N01: [400, 70],
+        N02: [120, 210],
+        N03: [400, 270],
+        N04: [680, 210],
+        N05: [120, 560],
+        N06: [400, 500],
+        N07: [680, 560],
+        N08: [400, 710]
+
+    };
+
+    const linea = ([a, b], color, grosor) => trazo(
+        camino([P[a], P[b]]), color, grosor
+    );
+
+    const parejas = grupo => grupo.flatMap(
+        (a, i) => grupo.slice(i + 1).map(b => [a, b])
+    );
+
+
+    // Dos grupos de cuatro: grado 3, pero sin unión
+
+    const norte = parejas(["N01", "N02", "N03", "N04"]);
+    const sur = parejas(["N05", "N06", "N07", "N08"]);
+
+    pintar("svg-separados",
+        [...norte, ...sur].map(
+            p => linea(p, COLOR.corredor, 8)
+        ).join("") +
+        nodosGrafo(P, COLOR.oscuro, COLOR.crema, 38)
+    );
+
+    pintar("svg-corte",
+        trazo("M40 385 H760", COLOR.fallo, 7,
+            'stroke-dasharray="20 18"')
+    );
+
+
+    // Red conectada con una unidad para cada hábitat
+
+    const rutas = {
+
+        N02: ["N01", "N02"],
+        N03: ["N01", "N03"],
+        N04: ["N01", "N04"],
+        N05: ["N01", "N02", "N05"],
+        N06: ["N01", "N03", "N06"],
+        N07: ["N01", "N04", "N07"],
+        N08: ["N01", "N03", "N06", "N08"]
+
+    };
+
+    const red = [
+        ["N01", "N02"], ["N01", "N03"], ["N01", "N04"],
+        ["N02", "N03"], ["N03", "N04"],
+        ["N02", "N05"], ["N03", "N06"], ["N04", "N07"],
+        ["N05", "N06"], ["N06", "N07"],
+        ["N05", "N08"], ["N06", "N08"], ["N07", "N08"]
+    ];
+
+    const unidades = Object.values(rutas).map((ruta, i) => {
+
+        const puntos = ruta.map(n => P[n]);
+
+        const segundos = (longitud(puntos) / 130).toFixed(1);
+
+        return puntoMovil(
+            puntos,
+            segundos,
+            (segundos * i / 7).toFixed(1),
+            15,
+            COLOR.autovia
+        );
+
+    }).join("");
+
+    pintar("svg-flujo",
+        red.map(p => linea(p, COLOR.corredor, 8)).join("") +
+        unidades +
+        nodosGrafo(P, COLOR.oscuro, COLOR.crema, 38)
+    );
+
+}
+
+
+/* =========================================
+   08. EJEMPLO DE COSTES COMPARTIDOS
+   ========================================= */
+
+function dibujarCompartido() {
+
+    const A = COLOR.lavanda;
+    const B = COLOR.autovia;
+
+    const punto = (x, y, nombre) =>
+
+        `<circle cx="${x}" cy="${y}" r="27" ` +
+        `fill="${COLOR.oscuro}"/>` +
+        `<text x="${x}" y="${y + 8}" fill="${COLOR.crema}" ` +
+        `class="texto-nodo">${nombre}</text>`;
+
+    const cifra = (x, y, valor, color) =>
+
+        `<text x="${x}" y="${y}" fill="${color}" ` +
+        `class="texto-cifra">${valor}</text>`;
+
+    pintar("svg-compartido",
+
+        trazo("M90 50 C220 50 260 117 400 117 H850", A, 12) +
+        trazo("M90 200 C220 200 260 133 400 133 H850", B, 12) +
+
+        punto(90, 50, "1") +
+        punto(90, 200, "2") +
+        punto(877, 125, "3") +
+
+        cifra(255, 50, "10", A) +
+        cifra(255, 222, "15", B) +
+        cifra(625, 92, "30", COLOR.oscuro) +
+
+        `<text x="625" y="182" class="texto-apoyo">` +
+        `tramo común</text>`
+
+    );
+
+}
+
+
+/* =========================================
+   10 y 12. REDES ÓPTIMAS Y FRAGILIDAD
+   ========================================= */
+
+function dibujarRedes() {
+
+    const { L3_MIN, L4_MIN, L4_INDEPENDIENTE } = DATOS.redes;
+
+    pintar("svg-red-l3",
+        recorridos(L3_MIN.corredores, COLOR.lavanda, 7) +
+        etiquetasMapa()
+    );
+
+    pintar("svg-red-l4",
+        recorridos(L4_MIN.corredores, COLOR.lavanda, 7) +
+        etiquetasMapa()
+    );
+
+    [
+        ["ind", L4_INDEPENDIENTE],
+        ["com", L4_MIN]
+
+    ].forEach(([nombre, red]) => {
+
+        const { perdidos, punto } = red.peorFallo;
+
+        pintar(`svg-fragil-${nombre}`,
+            recorridos(red.corredores, COLOR.lavanda, 7) +
+            etiquetasMapa()
+        );
+
+        pintar(`svg-fallo-${nombre}`,
+            recorridos(perdidos, COLOR.fallo, 8) +
+            `<circle cx="${punto[0]}" cy="${punto[1]}" r="24" ` +
+            `fill="none" stroke="${COLOR.oscuro}" stroke-width="6">` +
+            `<animate attributeName="r" values="18;34;18" ` +
+            `dur="2s" repeatCount="indefinite"/></circle>`
+        );
+
+    });
+
+}
+
+
+/* =========================================
+   11. SELECTOR DE ESCENARIOS
+   ========================================= */
+
+let gradoElegido = 4;
+
+function actualizarEscenario() {
+
+    const control = document.getElementById("presupuesto");
+
+    const presupuesto = Number(control.value);
+
+    const escenario = DATOS.escenarios.find(e =>
+        e.L === gradoElegido &&
+        e.presupuesto === presupuesto
+    );
+
+    document.getElementById("valor-presupuesto").textContent =
+        presupuesto;
+
+    const cifra = document.getElementById("valor-beneficio");
+    const texto = document.getElementById("texto-beneficio");
+
+    cifra.classList.toggle("sin-solucion", !escenario);
+
+    if (escenario) {
+
+        cifra.textContent =
+            `${Math.round(escenario.beneficio)} %`;
+
+        texto.textContent =
+            `del beneficio · ${escenario.corredores.length} corredores`;
+
+    } else {
+
+        const minimo = gradoElegido === 3
+            ? DATOS.redes.L3_MIN.coste
+            : DATOS.redes.L4_MIN.coste;
+
+        cifra.textContent = "Sin solución";
+
+        texto.textContent =
+            `Con L = ${gradoElegido} hacen falta ` +
+            `al menos ${Math.ceil(minimo)}`;
+
+    }
+
+    pintar("svg-escenario",
+        (escenario
+            ? recorridos(escenario.corredores, COLOR.lavanda, 7)
+            : "") +
+        etiquetasMapa()
+    );
+
+    dibujarCurva(presupuesto, escenario);
+
+}
+
+
+/* Curva de beneficio según el presupuesto */
+
+function dibujarCurva(presupuesto, escenario) {
+
+    const x = v => 15 + (v - 350) / 600 * 430;
+    const y = v => 140 - (v - 40) / 60 * 120;
+
+    let dibujo = trazo("M15 140 H445", "#A7BCA8", 2);
+
+    [3, 4].forEach(L => {
+
+        const puntos = DATOS.escenarios
+            .filter(e => e.L === L && e.presupuesto <= 950)
+            .map(e => [x(e.presupuesto), y(e.beneficio)]);
+
+        const activo = L === gradoElegido;
+
+        dibujo += trazo(
+            camino(puntos),
+            activo ? COLOR.lavanda : COLOR.suave,
+            activo ? 5 : 3
+        );
+
+    });
+
+    if (escenario) {
+
+        dibujo +=
+            `<circle cx="${x(presupuesto)}" ` +
+            `cy="${y(escenario.beneficio)}" r="10" ` +
+            `fill="${COLOR.oscuro}" stroke="${COLOR.crema}" ` +
+            `stroke-width="3"/>`;
+
+    }
+
+    dibujo +=
+        `<text x="15" y="164" class="texto-eje">350</text>` +
+        `<text x="445" y="164" class="texto-eje" ` +
+        `style="text-anchor:end">950</text>` +
+        `<text x="230" y="164" class="texto-eje" ` +
+        `style="text-anchor:middle">presupuesto</text>`;
+
+    pintar("svg-curva", dibujo);
+
+}
+
+function iniciarSelector() {
+
+    const control = document.getElementById("presupuesto");
+
+    if (!control) return;
+
+    control.addEventListener("input", actualizarEscenario);
+
+
+    // Devolver las flechas del teclado a la presentación
+
+    control.addEventListener("change", () => control.blur());
+
+    const botones = document.querySelectorAll(".boton-grado");
+
+    botones.forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            gradoElegido = Number(boton.dataset.grado);
+
+            botones.forEach(b => b.classList.toggle(
+                "activo", b === boton
+            ));
+
+            boton.blur();
+
+            actualizarEscenario();
+
+        });
+
+    });
+
+    actualizarEscenario();
+
+}
+
+
+/* =========================================
+   PREPARAR TODAS LAS DIAPOSITIVAS
+   ========================================= */
+
+dibujarFormulas();
+dibujarCorredores();
+dibujarGrafos();
+dibujarConectividad();
+dibujarCompartido();
+dibujarRedes();
+iniciarSelector();
