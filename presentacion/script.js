@@ -1195,16 +1195,6 @@ function etiquetasMapa() {
 }
 
 
-/* Línea de la leyenda, en la esquina del mapa */
-
-function leyendaMapa(y, color, texto) {
-
-    return trazo(`M0 ${y} L42 ${y}`, color, 7) +
-        `<text x="56" y="${y + 8}" class="texto-leyenda">${texto}</text>`;
-
-}
-
-
 /* Punto que recorre un camino */
 
 function puntoMovil(
@@ -1315,14 +1305,12 @@ function dibujarCorredores() {
 
     ).join("");
 
-    pintar("svg-trafico", trafico + nombres +
-        leyendaMapa(62, COLOR.autovia, "Autovía"));
+    pintar("svg-trafico", trafico + nombres);
 
 
     // Nombres de los hábitats
 
-    pintar("svg-habitats", etiquetasMapa() +
-        leyendaMapa(24, COLOR.lavanda, "Corredor"));
+    pintar("svg-habitats", etiquetasMapa());
 
 
     // Cruces con autovía
@@ -1350,9 +1338,10 @@ function dibujarGrafos() {
 
     const todos = Object.keys(DATOS.corredores);
 
-    pintar("svg-trazados", recorridos(todos, "#A7BCA8", 5));
-
-    pintar("svg-aristas", aristas(todos, "#A7BCA8", 4));
+    pintar("svg-aristas", aristas(
+        todos, "#A7BCA8", 4,
+        `pathLength="1" class="trazo-animado"`
+    ));
 
     pintar("svg-nodos", nodosGrafo(
         POSICION, "#B3A1D4", COLOR.oscuro
@@ -1363,10 +1352,6 @@ function dibujarGrafos() {
 
     const red = DATOS.redes.L3_MIN.corredores;
 
-    const deN08 = red.filter(
-        id => DATOS.corredores[id].nodos.includes("N08")
-    );
-
     pintar("svg-candidatos",
         aristas(todos, COLOR.suave, 4) +
         nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
@@ -1374,7 +1359,6 @@ function dibujarGrafos() {
 
     pintar("svg-elegidos",
         aristas(red, COLOR.corredor, 9) +
-        aristas(deN08, COLOR.autovia, 11) +
         nodosGrafo(POSICION, COLOR.oscuro, COLOR.crema)
     );
 

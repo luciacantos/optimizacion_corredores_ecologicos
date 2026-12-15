@@ -87,91 +87,56 @@
 
     <section class="diapositiva-problema">
 
-        <div class="numero-seccion">
-            01 / EL PROBLEMA
-        </div>
+        <div class="problema-foto">
 
-        <div class="problema-superior">
+            <img src="assets/lince_iberico.jpg"
+                 alt="Lince ibérico en su entorno natural">
 
-            <div class="problema-texto">
-
-                <h2>Conectar al<br>lince ibérico</h2>
-
-                <div class="problema-factor">
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M12 5 L2 24 H8 L2 34 H22
-                                 L16 24 H22 Z"/>
-
-                        <path d="M35 10 L25 28 H30 L25 38
-                                 H45 L40 28 H45 Z"/>
-
-                        <path d="M12 34 V43 M35 38 V46"/>
-
-                    </svg>
-                    Hábitats separados
-                </div>
-
-                <div class="problema-factor">
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M12 3 L5 45 M36 3 L43 45"/>
-
-                        <path d="M24 3 V12 M24 19 V29
-                                 M24 36 V45"/>
-
-                    </svg>
-                    Carreteras de por medio
-                </div>
-
-                <div class="problema-factor">
-                    <svg viewBox="0 0 48 48"
-                         class="icono-lince">
-
-                        <path d="M10 10 L37 13 L25 38
-                                 L10 10 M10 10 L8 35
-                                 L25 38 M8 35 L37 13"/>
-
-                        <circle cx="10" cy="10" r="5"/>
-                        <circle cx="37" cy="13" r="5"/>
-                        <circle cx="25" cy="38" r="5"/>
-                        <circle cx="8" cy="35" r="5"/>
-
-                    </svg>
-                    No se puede unir todo
-                </div>
-
-            </div>
-
-            <div class="lince-fotografia">
-
-                <img
-                    src="assets/lince_iberico.jpg"
-                    alt="Lince ibérico en su entorno natural"
-                >
-
-                <div class="foto-localizacion">
-                    Almuradiel · Ciudad Real
-                </div>
-
-                <div class="foto-credito">
-                    Diego Delso · Wikimedia Commons · CC BY-SA
-                </div>
-
+            <div class="foto-credito">
+                Almuradiel (Ciudad Real) · Diego Delso ·
+                Wikimedia Commons · CC BY-SA
             </div>
 
         </div>
 
-        <div class="pregunta-lince fragment">
-            ¿Qué corredores construimos?
+        <div class="problema-texto">
+
+            <div class="numero-seccion">
+                01 / EL PROBLEMA
+            </div>
+
+            <h2>Un lince que necesita moverse</h2>
+
+            <div class="problema-paso">
+                <span class="problema-numero">1</span>
+                <p>Vive en <strong>hábitats separados</strong>,
+                entre los Montes de Toledo y Sierra Morena.</p>
+            </div>
+
+            <div class="problema-paso">
+                <span class="problema-numero">2</span>
+                <p>Para ir de uno a otro tiene que
+                <strong>cruzar campos y carreteras</strong>.</p>
+            </div>
+
+            <div class="problema-paso">
+                <span class="problema-numero">3</span>
+                <p>Cada corredor <strong>cuesta dinero</strong>:
+                no se pueden construir todos.</p>
+            </div>
+
+            <div class="pregunta-problema fragment">
+                ¿Qué corredores construir para conectar
+                todos los hábitats gastando lo mínimo?
+            </div>
+
         </div>
 
         <aside class="notes">
             <p>[1:30] UN CLIC: aparece la pregunta.</p>
-            <p>Las poblaciones de lince están en zonas separadas. Si no se comunican, hay menos intercambio genético; y moverse entre ellas obliga a cruzar carreteras.</p>
-            <p>Un corredor ecológico es una franja de terreno por la que el animal puede desplazarse. Cada uno cuesta dinero, así que no podemos construirlos todos: hay que elegir.</p>
+            <p>1) Las poblaciones de lince están en zonas separadas. Si no se comunican, hay menos intercambio genético.</p>
+            <p>2) Moverse entre ellas obliga a cruzar cultivos, pueblos y carreteras, que son peligrosos para el animal.</p>
+            <p>3) Un corredor ecológico es una franja de terreno por la que el animal puede desplazarse. Cada uno cuesta dinero, así que hay que elegir.</p>
             <p>La pregunta guía toda la presentación: elegir una red que conecte los hábitats gastando lo menos posible, y ver hasta qué punto nos podemos fiar de ella.</p>
         </aside>
 
@@ -276,20 +241,23 @@
 
                 <div class="dato">
                     <span class="dato-cifra">26</span>
-                    <span>corredores posibles</span>
+                    <span>corredores posibles
+                        <i class="muestra muestra-corredor"></i></span>
                 </div>
 
-                <div class="dato fragment" data-fragment-index="2">
+                <div class="dato fragment" data-fragment-index="1">
                     <span class="dato-cifra">71</span>
-                    <span>cruces con carretera</span>
+                    <span>cruces con carreteras
+                        <i class="muestra muestra-carretera"></i></span>
                 </div>
 
-                <div class="dato dato-autovia fragment" data-fragment-index="3">
+                <div class="dato dato-autovia fragment" data-fragment-index="2">
                     <span class="dato-cifra">3</span>
-                    <span>cruces con autovía</span>
+                    <span>cruces con autovías
+                        <i class="muestra muestra-autovia"></i></span>
                 </div>
 
-                <div class="coste-corredor fragment" data-fragment-index="4">
+                <div class="coste-corredor fragment" data-fragment-index="3">
                     <small>Coste de un corredor</small>
                     km + 3 · carreteras<br>+ 20 · autovías
                 </div>
@@ -306,19 +274,19 @@
 
                 <img src="assets/mapa_autovias.png"
                      alt="Autovías"
-                     class="fragment" data-fragment-index="3">
+                     class="fragment" data-fragment-index="2">
 
                 <svg id="svg-corredores" viewBox="0 0 814 780"></svg>
 
                 <svg id="svg-trafico" viewBox="0 0 814 780"
-                     class="fragment" data-fragment-index="3"></svg>
+                     class="fragment" data-fragment-index="2"></svg>
 
                 <img src="assets/mapa_cruces.png"
                      alt="Cruces con carretera convencional"
-                     class="fragment" data-fragment-index="2">
+                     class="fragment" data-fragment-index="1">
 
                 <svg id="svg-autovias" viewBox="0 0 814 780"
-                     class="fragment" data-fragment-index="3"></svg>
+                     class="fragment" data-fragment-index="2"></svg>
 
                 <svg id="svg-habitats" viewBox="0 0 814 780"></svg>
 
@@ -327,7 +295,7 @@
         </div>
 
         <aside class="notes">
-            <p>[2:00] CUATRO CLICS: 1) carreteras convencionales, 2) sus 71 cruces, 3) autovías y sus 3 cruces, 4) coste. Al entrar, los corredores se dibujan solos.</p>
+            <p>[2:00] TRES CLICS: 1) carreteras (líneas grises) y sus 71 cruces, 2) autovías (marrón) y sus 3 cruces, 3) coste. Al entrar, los corredores se dibujan solos.</p>
             <p>Cada terreno tiene una resistencia: 1 el bosque, 7 los cultivos, 25 lo urbano, 40 el agua. Con esa superficie, el algoritmo de Dijkstra busca el camino más fácil entre cada dos hábitats, sobre una malla de 250 metros.</p>
             <p>De 28 parejas posibles quedan 26 corredores: se descartan N01-N06 y N01-N08.</p>
             <p>Los 71 cruces son lugares distintos. Si contáramos corredor a corredor saldrían 227, porque varios corredores usan el mismo cruce. Esto será importante más adelante.</p>
@@ -358,11 +326,14 @@
                     G = (V, E)
                 </div>
 
-                <p class="grafo-resumen">
-                    8 hábitats · 26 corredores
-                </p>
+                <div class="grafo-lista">
+                    <p><span class="formula" data-tex="V"></span> 8 hábitats: los nodos</p>
+                    <p><span class="formula" data-tex="E"></span> 26 corredores posibles: las aristas</p>
+                    <p><span class="formula" data-tex="c_e"></span> coste de cada corredor</p>
+                    <p><span class="formula" data-tex="b_e"></span> calidad ecológica del corredor</p>
+                </div>
 
-                <p class="grafo-articulo fragment" data-fragment-index="2">
+                <p class="grafo-articulo">
                     Punto de partida: Wang et al. (2023)<br>
                     <em>Optimal configuration of a wildlife
                     corridor system</em>
@@ -372,11 +343,7 @@
 
             <div class="lienzo-mapa">
 
-                <svg id="svg-trazados" viewBox="0 0 814 780"
-                     class="fragment fade-out" data-fragment-index="1"></svg>
-
-                <svg id="svg-aristas" viewBox="0 0 814 780"
-                     class="fragment" data-fragment-index="1"></svg>
+                <svg id="svg-aristas" viewBox="0 0 814 780"></svg>
 
                 <svg id="svg-nodos" viewBox="0 0 814 780"></svg>
 
@@ -385,7 +352,7 @@
         </div>
 
         <aside class="notes">
-            <p>[1:00] DOS CLICS: 1) los recorridos reales se convierten en aristas, 2) el artículo.</p>
+            <p>[1:00] SIN CLICS. Al entrar, las aristas se dibujan solas.</p>
             <p>Nodos: los 8 hábitats. Aristas: los 26 corredores. Cada arista lleva su coste y su calidad ecológica. A partir de aquí ya no miramos el mapa, sino una red.</p>
             <p>Del artículo se toma la segunda etapa de su modelo, adaptada a una red de 8 nodos y 26 aristas.</p>
             <p>Sobre esa base, el trabajo estudia el caso real del lince, los costes compartidos, el presupuesto y qué pasa si algo falla.</p>
@@ -406,43 +373,39 @@
 
         <h2>Qué decide el modelo</h2>
 
-        <div class="layout-modelo">
+        <div class="modelo-tres">
 
-            <div class="pasos-modelo">
-
-                <div class="paso fragment" data-fragment-index="1">
-                    <span class="formula" data-tex="x_e \in \{0,1\}"></span>
-                    <p>¿Construimos el corredor <em>e</em>?</p>
-                </div>
-
-                <div class="paso fragment" data-fragment-index="2">
-                    <span class="formula" data-tex="\min \sum_{e \in E} c_e\, x_e"></span>
-                    <p>Gastar lo mínimo</p>
-                </div>
-
-                <div class="paso fragment" data-fragment-index="3">
-                    <span class="formula" data-tex="\sum_{e \in \delta(i)} x_e \ge L \quad \forall i \in V"></span>
-                    <p>Al menos <strong>L</strong> conexiones por hábitat</p>
-                </div>
-
+            <div class="modelo-pieza fragment" data-fragment-index="1">
+                <span class="modelo-etiqueta">1 · Decisión</span>
+                <span class="formula" data-tex="x_e \in \{0,1\}"></span>
+                <p>Por cada corredor: <strong>1</strong> si se construye,
+                <strong>0</strong> si no.</p>
+                <p class="modelo-nota">26 decisiones de sí o no</p>
             </div>
 
-            <div class="lienzo-mapa">
+            <div class="modelo-pieza fragment" data-fragment-index="2">
+                <span class="modelo-etiqueta">2 · Objetivo</span>
+                <span class="formula" data-tex="\min \sum_{e \in E} c_e\, x_e"></span>
+                <p>Sumar el coste de los corredores elegidos
+                y que sea <strong>lo menor posible</strong>.</p>
+                <p class="modelo-nota">Solo con esto, no se construiría nada</p>
+            </div>
 
-                <svg id="svg-candidatos" viewBox="0 0 814 780"></svg>
-
-                <svg id="svg-elegidos" viewBox="0 0 814 780"
-                     class="fragment" data-fragment-index="3"></svg>
-
+            <div class="modelo-pieza fragment" data-fragment-index="3">
+                <span class="modelo-etiqueta">3 · Restricción</span>
+                <span class="formula" data-tex="\sum_{e \in \delta(i)} x_e \ge L \quad \forall i \in V"></span>
+                <p>Cada hábitat necesita al menos
+                <strong>L corredores</strong> construidos.</p>
+                <p class="modelo-nota">Probamos L = 3 y L = 4</p>
             </div>
 
         </div>
 
         <aside class="notes">
-            <p>[2:00] TRES CLICS, uno por línea. Explicar cada una antes de pasar a la siguiente.</p>
+            <p>[2:00] TRES CLICS, una pieza del modelo en cada uno. Explicar cada una antes de pasar a la siguiente.</p>
             <p>1) La decisión: por cada corredor, una variable que vale 1 si se construye y 0 si no. Son 26 decisiones de sí o no.</p>
             <p>2) El objetivo: sumar el coste de los corredores elegidos y que sea lo menor posible. Si solo hubiera esto, la mejor opción sería no construir nada.</p>
-            <p>3) Por eso se exige un grado mínimo: δ(i) son los corredores que llegan al hábitat i, y al menos L tienen que estar construidos. En el dibujo, la red óptima con L = 3; en naranja, las tres conexiones de N08.</p>
+            <p>3) Por eso se exige un grado mínimo: δ(i) son los corredores que llegan al hábitat i, y al menos L tienen que estar construidos.</p>
             <p>¿Por qué L = 3 y 4? Con 1 o 2 la red depende de muy pocas conexiones. El máximo posible es 5, porque es el grado mínimo del grafo candidato.</p>
         </aside>
 
@@ -807,22 +770,43 @@
 
         <h2>Conectar para conservar</h2>
 
-        <div class="conclusiones">
+        <div class="conclusiones-tarjetas">
 
-            <p class="fragment">Es posible conectar los ocho hábitats sin construirlo todo.</p>
+            <div class="conclusion fragment">
+                <span class="conclusion-cifra">13 de 26</span>
+                <p>corredores bastan para que cada hábitat
+                tenga 3 conexiones</p>
+            </div>
 
-            <p class="fragment">Compartir tramos ahorra, pero concentra el riesgo.</p>
+            <div class="conclusion fragment">
+                <span class="conclusion-cifra">−19 %</span>
+                <p>de coste al pagar una sola vez los tramos
+                compartidos (L&nbsp;=&nbsp;4)</p>
+            </div>
 
-            <p class="fragment">El modelo ayuda a decidir; no sustituye al trabajo de campo.</p>
+            <div class="conclusion conclusion-aviso fragment">
+                <span class="conclusion-cifra">56 %</span>
+                <p>del beneficio se pierde si falla el peor tramo:
+                hay que reforzarlo</p>
+            </div>
 
         </div>
 
-        <p class="agradecimiento fragment">
-            Gracias por vuestra atención
-        </p>
+        <div class="fragment">
+
+            <p class="conclusion-final">
+                El modelo ayuda a decidir; no sustituye
+                al trabajo de campo.
+            </p>
+
+            <p class="agradecimiento">
+                Gracias por vuestra atención
+            </p>
+
+        </div>
 
         <aside class="notes">
-            <p>[1:25] CUATRO CLICS: tres conclusiones y el agradecimiento.</p>
+            <p>[1:25] CUATRO CLICS: tres conclusiones y el cierre.</p>
             <p>1) Bastan 13 de los 26 corredores para que cada hábitat tenga 3 conexiones.</p>
             <p>2) La recomendación depende de la prioridad. Si hay que elegir una, con L = 4 y 750 unidades se consigue el 91 % del beneficio. Convendría añadirle el corredor CE06: cuesta menos de 5 unidades y evita que N08 quede aislado si falla un tramo.</p>
             <p>3) Límites: los costes son hipotéticos, el beneficio no está validado biológicamente y no se sabe si esos cruces son seguros para el lince. El siguiente paso sería comprobarlo sobre el terreno.</p>

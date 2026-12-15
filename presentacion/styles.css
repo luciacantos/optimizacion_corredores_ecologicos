@@ -1372,3 +1372,285 @@ body {
 .pendiente {
     color: #B84F46;
 }
+
+
+/* =========================================
+   AJUSTES: EL PROBLEMA
+   ========================================= */
+
+.reveal .slides section.diapositiva-problema {
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.problema-foto {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    bottom: 60px;
+    width: 46%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.reveal .problema-foto img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: cover;
+    object-position: 60% 20%;
+}
+
+.problema-foto .foto-credito {
+    position: absolute;
+    left: 22px;
+    bottom: 16px;
+    font-size: 0.34em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.diapositiva-problema .problema-texto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 50%;
+    box-sizing: border-box;
+    padding: 60px 55px 50px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.reveal .diapositiva-problema .problema-texto h2 {
+    font-size: 2em;
+    line-height: 1.12;
+    margin: 0 0 34px;
+}
+
+.problema-paso {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.problema-numero {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bosque);
+    color: var(--crema);
+    font: 700 0.55em/38px Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.reveal .problema-paso p {
+    margin: 2px 0 0;
+    font-size: 0.72em;
+    line-height: 1.4;
+}
+
+.reveal .pregunta-problema {
+    margin-top: 22px;
+    padding: 18px 24px;
+    border-left: 5px solid var(--lavanda);
+    border-radius: 6px;
+    background: var(--bosque);
+    color: var(--crema);
+    font-family: Georgia, serif;
+    font-size: 0.9em;
+    line-height: 1.35;
+}
+
+
+/* =========================================
+   AJUSTES: LEYENDA DE CORREDORES
+   ========================================= */
+
+.muestra {
+    display: inline-block;
+    position: relative;
+    width: 34px;
+    height: 5px;
+    margin-left: 12px;
+    border-radius: 3px;
+    vertical-align: middle;
+}
+
+.muestra-corredor { background: #8A72B8; }
+
+.muestra-carretera { background: #8C918C; height: 3px; }
+
+.muestra-autovia { background: #B4571B; }
+
+.muestra-carretera::after,
+.muestra-autovia::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.muestra-carretera::after { background: #193D30; }
+
+.muestra-autovia::after {
+    background: #B4571B;
+    box-shadow: 0 0 0 2px #F5F2E9, 0 0 0 4px #B4571B;
+}
+
+
+/* =========================================
+   AJUSTES: DEL MAPA AL GRAFO
+   ========================================= */
+
+.grafo-lista {
+    margin-top: 18px;
+}
+
+.reveal .grafo-lista p {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin: 0 0 12px;
+    font-size: 0.75em;
+    color: var(--crema);
+}
+
+.grafo-lista .formula {
+    min-width: 42px;
+    font-size: 1.25em;
+    color: var(--lavanda);
+}
+
+.reveal .layout-visual .grafo-articulo {
+    margin-top: 32px;
+}
+
+
+/* =========================================
+   AJUSTES: PIE DEL GRAFO
+   ========================================= */
+
+.reveal .pie-grafo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -18px;
+    margin: 0;
+    text-align: center;
+    font-size: 0.6em;
+    color: var(--verde);
+}
+
+
+/* =========================================
+   AJUSTES: CONCLUSIONES
+   ========================================= */
+
+.conclusiones-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    margin-top: 30px;
+}
+
+.conclusion {
+    padding: 28px 26px;
+    border-top: 4px solid var(--lavanda);
+    border-radius: 8px;
+    background: rgba(245, 242, 233, 0.07);
+}
+
+.conclusion-aviso {
+    border-top-color: #D98C5F;
+}
+
+.conclusion-cifra {
+    display: block;
+    margin-bottom: 12px;
+    font-family: Georgia, serif;
+    font-size: 2em;
+    color: var(--crema);
+}
+
+.reveal .conclusion p {
+    margin: 0;
+    font-size: 0.78em;
+    line-height: 1.45;
+    color: var(--salvia);
+}
+
+.reveal .conclusion-final {
+    margin: 44px 0 0;
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    color: var(--crema);
+}
+
+.reveal .diapositiva-oscura .conclusion-final + .agradecimiento {
+    margin-top: 26px;
+}
+
+
+/* =========================================
+   AJUSTES: QUÉ DECIDE EL MODELO
+   ========================================= */
+
+.modelo-tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    margin-top: 40px;
+}
+
+.modelo-pieza {
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 28px 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--lavanda);
+    border-radius: 10px;
+}
+
+.modelo-etiqueta {
+    font-size: 0.45em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
+}
+
+.modelo-pieza .formula {
+    min-height: 120px;
+    margin: 6px 0 10px;
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+}
+
+.reveal .modelo-pieza p {
+    margin: 0;
+    font-size: 0.7em;
+    line-height: 1.45;
+    color: var(--grafito);
+}
+
+.reveal .modelo-pieza .modelo-nota {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 0.58em;
+    color: #54635B;
+}
