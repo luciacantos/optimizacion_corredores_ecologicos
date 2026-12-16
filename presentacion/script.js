@@ -1565,15 +1565,33 @@ function dibujarRedes() {
 }
 
 
+
 /* =========================================
-   11. SELECTOR DE ESCENARIOS
+   12. SELECTOR DE ESCENARIOS
    ========================================= */
 
 let gradoElegido = 4;
 
+
+/* FORMATEAR NÚMEROS */
+
+function formatoPB(valor, decimales = 1) {
+
+    return Number(valor).toLocaleString("es-ES", {
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+    });
+
+}
+
+
+/* ACTUALIZAR LOS INDICADORES Y EL MAPA */
+
 function actualizarEscenario() {
 
     const control = document.getElementById("presupuesto");
+
+    if (!control) return;
 
     const presupuesto = Number(control.value);
 
@@ -1582,118 +1600,573 @@ function actualizarEscenario() {
         e.presupuesto === presupuesto
     );
 
-    document.getElementById("valor-presupuesto").textContent =
-        presupuesto;
+    const minimo = gradoElegido === 3
+        ? DATOS.redes.L3_MIN.coste
+        : DATOS.redes.L4_MIN.coste;
+
+    /* ELEMENTOS DEL HTML */
 
     const cifra = document.getElementById("valor-beneficio");
     const texto = document.getElementById("texto-beneficio");
 
+    const minimoElemento = document.getElementById("pb-minimo");
+    const corredoresElemento = document.getElementById("pb-corredores");
+    const longitudElemento = document.getElementById("pb-longitud");
+
+    const costeElemento = document.getElementById("pb-coste");
+    const restanteElemento = document.getElementById("pb-restante");
+
+    const mensaje = document.getElementById("pb-mensaje");
+
+    /* PRESUPUESTO SELECCIONADO */
+
+    document.getElementById("valor-presupuesto").textContent =
+        formatoPB(presupuesto, 0);
+
+    minimoElemento.textContent =
+        formatoPB(Math.round(minimo), 0);
+
     cifra.classList.toggle("sin-solucion", !escenario);
+
+    mensaje.classList.toggle(
+        "pb-aviso",
+        !escenario && presupuesto < minimo
+    );
+
+    /* ESCENARIO FACTIBLE */
 
     if (escenario) {
 
         cifra.textContent =
-            `${Math.round(escenario.beneficio)} %`;
+            `${formatoPB(escenario.beneficio)} %`;
 
         texto.textContent =
-            `del beneficio · ${escenario.corredores.length} corredores`;
+            "Respecto al beneficio máximo";
+
+        corredoresElemento.textContent =
+            escenario.corredores.length;
+
+        longitudElemento.textContent =
+            `${formatoPB(escenario.km, 0)} km de longitud física`;
+
+        costeElemento.textContent =
+            formatoPB(escenario.coste);
+
+        const restante = Math.max(
+            0,
+            presupuesto - escenario.coste
+        );
+
+        restanteElemento.textContent =
+            `${formatoPB(restante)} unidades disponibles`;
+
+        /* MENSAJE SEGÚN EL RESULTADO */
+
+        if (escenario.beneficio >= 100) {
+
+            mensaje.textContent =
+                "Se alcanza el beneficio máximo: " +
+                "aumentar el presupuesto no mejora el objetivo.";
+
+        } else {
+
+            mensaje.textContent =
+                "Con un presupuesto de " +
+                formatoPB(presupuesto, 0) +
+                " se alcanza el " +
+                formatoPB(escenario.beneficio) +
+                " % del beneficio máximo.";
+
+        }
 
     } else {
 
-        const minimo = gradoElegido === 3
-            ? DATOS.redes.L3_MIN.coste
-            : DATOS.redes.L4_MIN.coste;
+        /* ESCENARIO NO FACTIBLE O NO EVALUADO */
 
-        cifra.textContent = "Sin solución";
+        const infactible = presupuesto < minimo;
 
-        texto.textContent =
-            `Con L = ${gradoElegido} hacen falta ` +
-            `al menos ${Math.ceil(minimo)}`;
+        cifra.textContent = infactible
+            ? "Sin solución"
+            : "No evaluado";
+
+        texto.textContent = infactible
+            ? "Presupuesto insuficiente"
+            : "Escenario no disponible";
+
+        corredoresElemento.textContent = "—";
+
+        longitudElemento.textContent =
+            infactible
+                ? "No existe red factible"
+                : "Sin datos";
+
+        costeElemento.textContent = "—";
+
+        restanteElemento.textContent =
+            "Sin solución calculada";
+
+        mensaje.textContent = infactible
+            ? `Con L = ${gradoElegido} se necesita ` +
+              `un presupuesto mínimo de aproximadamente ` +
+              `${formatoPB(minimo, 1)} unidades.`
+            : "No se dispone de una solución calculada " +
+              "para este presupuesto.";
 
     }
 
-    pintar("svg-escenario",
-        (escenario
-            ? recorridos(escenario.corredores, COLOR.lavanda, 7)
-            : "") +
-        etiquetasMapa()
+    /* ACTUALIZAR MAPA */
+
+    pintar(
+        "svg-escenario",
+        (
+            escenario
+                ? recorridos(
+                    escenario.corredores,
+                    COLOR.lavanda,
+                    7
+                )
+                : ""
+        ) + etiquetasMapa()
     );
+
+    /* ACTUALIZAR GRÁFICA */
 
     dibujarCurva(presupuesto, escenario);
 
 }
 
 
-/* Curva de beneficio según el presupuesto */
+/* =========================================
+   CURVA PRESUPUESTO - BENEFICIO
+   ========================================= */
 
 function dibujarCurva(presupuesto, escenario) {
 
-    const x = v => 15 + (v - 350) / 600 * 430;
-    const y = v => 140 - (v - 40) / 60 * 120;
+    const ancho = 650;
+    const alto = 350;
 
-    let dibujo = trazo("M15 140 H445", "#A7BCA8", 2);
+    const margen = {
+        izquierda: 68,
+        derecha: 25,
+        arriba: 23,
+        abajo: 60
+    };
 
-    [3, 4].forEach(L => {
+    const xInicio = margen.izquierda;
+    const xFin = ancho - margen.derecha;
 
-        const puntos = DATOS.escenarios
-            .filter(e => e.L === L && e.presupuesto <= 950)
-            .map(e => [x(e.presupuesto), y(e.beneficio)]);
+    const yInicio = margen.arriba;
+    const yFin = alto - margen.abajo;
 
-        const activo = L === gradoElegido;
+    const presupuestoMin = 350;
+    const presupuestoMax = 950;
 
-        dibujo += trazo(
-            camino(puntos),
-            activo ? COLOR.lavanda : COLOR.suave,
-            activo ? 5 : 3
-        );
+    /* ESCALA HORIZONTAL */
 
-    });
+    const x = valor =>
+        xInicio +
+        (valor - presupuestoMin) /
+        (presupuestoMax - presupuestoMin) *
+        (xFin - xInicio);
 
-    if (escenario) {
+    /* ESCALA VERTICAL: 0 A 100 % */
 
-        dibujo +=
-            `<circle cx="${x(presupuesto)}" ` +
-            `cy="${y(escenario.beneficio)}" r="10" ` +
-            `fill="${COLOR.oscuro}" stroke="${COLOR.crema}" ` +
-            `stroke-width="3"/>`;
+    const y = valor =>
+        yFin -
+        valor / 100 *
+        (yFin - yInicio);
+
+    let dibujo = "";
+
+    /* PRESUPUESTO MÍNIMO FACTIBLE */
+
+    const minimo = gradoElegido === 3
+        ? DATOS.redes.L3_MIN.coste
+        : DATOS.redes.L4_MIN.coste;
+
+    const xMinimo = Math.max(
+        xInicio,
+        Math.min(xFin, x(minimo))
+    );
+
+    /* ZONA NO FACTIBLE */
+
+    if (xMinimo > xInicio) {
+
+        dibujo += `
+            <rect
+                x="${xInicio}"
+                y="${yInicio}"
+                width="${xMinimo - xInicio}"
+                height="${yFin - yInicio}"
+                fill="#F3E9E4"
+                opacity="0.85"
+            />
+        `;
 
     }
 
-    dibujo +=
-        `<text x="15" y="164" class="texto-eje">350</text>` +
-        `<text x="445" y="164" class="texto-eje" ` +
-        `style="text-anchor:end">950</text>` +
-        `<text x="230" y="164" class="texto-eje" ` +
-        `style="text-anchor:middle">presupuesto</text>`;
+    /* LÍNEAS HORIZONTALES Y EJE Y */
+
+    [0, 25, 50, 75, 100].forEach(valor => {
+
+        dibujo += `
+            <line
+                x1="${xInicio}"
+                y1="${y(valor)}"
+                x2="${xFin}"
+                y2="${y(valor)}"
+                stroke="#DCE4D9"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+            />
+
+            <text
+                x="${xInicio - 12}"
+                y="${y(valor) + 4}"
+                font-size="12"
+                font-family="Arial"
+                text-anchor="end"
+                fill="#64736B"
+            >
+                ${valor} %
+            </text>
+        `;
+
+    });
+
+    /* LÍNEAS VERTICALES Y EJE X */
+
+    [350, 450, 550, 650, 750, 850, 950]
+        .forEach(valor => {
+
+        dibujo += `
+            <line
+                x1="${x(valor)}"
+                y1="${yInicio}"
+                x2="${x(valor)}"
+                y2="${yFin}"
+                stroke="#E8ECE5"
+                stroke-width="1"
+            />
+
+            <text
+                x="${x(valor)}"
+                y="${yFin + 20}"
+                font-family="Arial"
+                font-size="12"
+                text-anchor="middle"
+                fill="#64736B"
+            >
+                ${valor}
+            </text>
+        `;
+
+    });
+
+    /* EJES PRINCIPALES */
+
+    dibujo += `
+        <path
+            d="M${xInicio} ${yInicio}
+               V${yFin}
+               H${xFin}"
+            fill="none"
+            stroke="#64736B"
+            stroke-width="1.5"
+        />
+    `;
+
+    /* LÍNEA DEL BENEFICIO MÁXIMO */
+
+    dibujo += `
+        <line
+            x1="${xInicio}"
+            y1="${y(100)}"
+            x2="${xFin}"
+            y2="${y(100)}"
+            stroke="#527B60"
+            stroke-width="1.5"
+            stroke-dasharray="6 5"
+        />
+    `;
+
+    /* UMBRAL DE FACTIBILIDAD */
+
+    dibujo += `
+        <line
+            x1="${xMinimo}"
+            y1="${yInicio}"
+            x2="${xMinimo}"
+            y2="${yFin}"
+            stroke="#AD602B"
+            stroke-width="1.8"
+            stroke-dasharray="6 5"
+        />
+
+        <text
+            x="${xMinimo + 7}"
+            y="${yFin - 12}"
+            font-family="Arial"
+            font-size="11"
+            fill="#914D40"
+        >
+            Mín. ${Math.round(minimo)}
+        </text>
+    `;
+
+    /* ETIQUETA DE ZONA NO FACTIBLE */
+
+    if (xMinimo - xInicio > 110) {
+
+        const centro = (xInicio + xMinimo) / 2;
+
+        dibujo += `
+            <text
+                x="${centro}"
+                y="${y(18)}"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="13"
+                font-weight="bold"
+                fill="#914D40"
+            >
+                No factible
+            </text>
+
+            <text
+                x="${centro}"
+                y="${y(18) + 17}"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="12"
+                fill="#914D40"
+            >
+                para L = ${gradoElegido}
+            </text>
+        `;
+
+    }
+
+    /* DIBUJAR LAS DOS CURVAS */
+
+    const orden = gradoElegido === 3
+        ? [4, 3]
+        : [3, 4];
+
+    orden.forEach(L => {
+
+        const datos = DATOS.escenarios
+            .filter(e =>
+                e.L === L &&
+                e.presupuesto >= presupuestoMin &&
+                e.presupuesto <= presupuestoMax
+            )
+            .sort((a, b) =>
+                a.presupuesto - b.presupuesto
+            );
+
+        if (!datos.length) return;
+
+        const activo = L === gradoElegido;
+
+        const color = L === 3
+            ? "#527B60"
+            : "#8A72B8";
+
+        const opacidad = activo ? 1 : 0.40;
+
+        const puntos = datos.map(e =>
+            [x(e.presupuesto), y(e.beneficio)]
+        );
+
+        const ruta = puntos.map((p, i) =>
+            `${i === 0 ? "M" : "L"}${p[0]} ${p[1]}`
+        ).join(" ");
+
+        /* CURVA */
+
+        dibujo += `
+            <path
+                d="${ruta}"
+                fill="none"
+                stroke="${color}"
+                stroke-width="${activo ? 3.8 : 2}"
+                stroke-opacity="${opacidad}"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-dasharray="${activo ? "none" : "5 4"}"
+            />
+        `;
+
+        /* RESULTADOS EVALUADOS */
+
+        puntos.forEach(p => {
+
+            dibujo += `
+                <circle
+                    cx="${p[0]}"
+                    cy="${p[1]}"
+                    r="${activo ? 3.5 : 2.5}"
+                    fill="${color}"
+                    opacity="${opacidad}"
+                />
+            `;
+
+        });
+
+    });
+
+    /* PRESUPUESTO ACTUAL */
+
+    dibujo += `
+        <line
+            x1="${x(presupuesto)}"
+            y1="${yInicio}"
+            x2="${x(presupuesto)}"
+            y2="${yFin}"
+            stroke="#233C30"
+            stroke-width="1.4"
+            stroke-dasharray="3 5"
+            opacity="0.65"
+        />
+    `;
+
+    /* PUNTO SELECCIONADO */
+
+    if (escenario) {
+
+        const px = x(presupuesto);
+        const py = y(escenario.beneficio);
+
+        const etiqueta =
+            `${formatoPB(escenario.beneficio)} %`;
+
+        const etiquetaX =
+            Math.min(
+                xFin - 34,
+                Math.max(xInicio + 34, px)
+            );
+
+        const etiquetaY = py < yInicio + 30
+            ? py + 30
+            : py - 17;
+
+        dibujo += `
+            <circle
+                cx="${px}"
+                cy="${py}"
+                r="7"
+                fill="#233C30"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+            />
+
+            <rect
+                x="${etiquetaX - 33}"
+                y="${etiquetaY - 15}"
+                width="66"
+                height="22"
+                rx="5"
+                fill="#233C30"
+            />
+
+            <text
+                x="${etiquetaX}"
+                y="${etiquetaY}"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="12"
+                font-weight="bold"
+                fill="#FFFFFF"
+            >
+                ${etiqueta}
+            </text>
+        `;
+
+    }
+
+    /* TÍTULO DEL EJE X */
+
+    dibujo += `
+        <text
+            x="${(xInicio + xFin) / 2}"
+            y="${alto - 12}"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="13"
+            fill="#233C30"
+        >
+            Presupuesto (unidades de coste)
+        </text>
+    `;
+
+    /* TÍTULO DEL EJE Y */
+
+    const centroY = (yInicio + yFin) / 2;
+
+    dibujo += `
+        <text
+            x="17"
+            y="${centroY}"
+            transform="rotate(-90 17 ${centroY})"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="13"
+            fill="#233C30"
+        >
+            Beneficio ecológico relativo (%)
+        </text>
+    `;
 
     pintar("svg-curva", dibujo);
 
 }
 
+
+/* =========================================
+   INICIAR SELECTOR INTERACTIVO
+   ========================================= */
+
 function iniciarSelector() {
 
-    const control = document.getElementById("presupuesto");
+    const control =
+        document.getElementById("presupuesto");
 
     if (!control) return;
 
-    control.addEventListener("input", actualizarEscenario);
+    control.addEventListener(
+        "input",
+        actualizarEscenario
+    );
 
+    /* DEVOLVER EL CONTROL A REVEAL.JS */
 
-    // Devolver las flechas del teclado a la presentación
+    control.addEventListener(
+        "change",
+        () => control.blur()
+    );
 
-    control.addEventListener("change", () => control.blur());
-
-    const botones = document.querySelectorAll(".boton-grado");
+    const botones =
+        document.querySelectorAll(
+            "#escenarios .boton-grado"
+        );
 
     botones.forEach(boton => {
 
         boton.addEventListener("click", () => {
 
-            gradoElegido = Number(boton.dataset.grado);
+            gradoElegido =
+                Number(boton.dataset.grado);
 
-            botones.forEach(b => b.classList.toggle(
-                "activo", b === boton
-            ));
+            botones.forEach(b => {
+
+                b.classList.toggle(
+                    "activo",
+                    b === boton
+                );
+
+            });
 
             boton.blur();
 
@@ -1708,6 +2181,7 @@ function iniciarSelector() {
 }
 
 
+
 /* =========================================
    PREPARAR TODAS LAS DIAPOSITIVAS
    ========================================= */
@@ -1719,3 +2193,5 @@ dibujarConectividad();
 dibujarCompartido();
 dibujarRedes();
 iniciarSelector();
+
+

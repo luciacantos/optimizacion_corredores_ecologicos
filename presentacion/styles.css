@@ -2817,3 +2817,3785 @@ body {
     margin-top: 6px;
     font-size: 0.36em;
 }
+
+
+/* =========================================
+   07. MODELO I
+   ========================================= */
+
+#modelo-1 h2 {
+    font-size: 1.72em;
+    line-height: 1.08;
+    margin: 0 0 8px;
+}
+
+#modelo-1 .modelo-1-subtitulo {
+    font-size: 0.58em;
+    color: var(--gris-oscuro);
+    margin: 0 0 20px;
+}
+
+#modelo-1 .modelo1-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#modelo-1 .modelo1-principal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#modelo-1 .modelo1-card {
+    background: #ffffff;
+    border: 1px solid rgba(25, 61, 48, 0.12);
+    border-top: 5px solid var(--lavanda);
+    border-radius: 12px;
+    padding: 18px 22px 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+#modelo-1 .modelo1-card-grande {
+    min-height: 250px;
+}
+
+#modelo-1 .modelo1-etiqueta {
+    font-size: 0.40em;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: var(--verde-secundario);
+    margin-bottom: 12px;
+}
+
+#modelo-1 .modelo1-formula {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#modelo-1 .modelo1-formula .katex-display {
+    margin: 0;
+}
+
+#modelo-1 .modelo1-formula .formula,
+#modelo-1 .modelo1-formula .katex {
+    color: var(--verde-principal);
+    font-size: 1.03em;
+}
+
+#modelo-1 .modelo1-texto {
+    font-size: 0.53em;
+    line-height: 1.42;
+    color: var(--gris-oscuro);
+    margin: 0 0 12px;
+}
+
+#modelo-1 .modelo1-nota {
+    font-size: 0.43em;
+    line-height: 1.35;
+    color: var(--gris-texto);
+    padding-top: 10px;
+    border-top: 1px solid rgba(25, 61, 48, 0.10);
+}
+
+/* BLOQUE SECUNDARIO */
+
+#modelo-1 .modelo1-secundario {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+}
+
+#modelo-1 .modelo1-mini {
+    background: #fbfaf7;
+    border: 1px solid rgba(25, 61, 48, 0.10);
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+#modelo-1 .modelo1-mini-suave {
+    background: #f6f4ec;
+}
+
+#modelo-1 .modelo1-mini-contenido {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+#modelo-1 .modelo1-mini-formula .katex-display {
+    margin: 0;
+}
+
+#modelo-1 .modelo1-mini-formula .formula,
+#modelo-1 .modelo1-mini-formula .katex {
+    color: var(--verde-principal);
+    font-size: 0.95em;
+}
+
+#modelo-1 .modelo1-mini-texto,
+#modelo-1 .modelo1-resumen {
+    font-size: 0.47em;
+    line-height: 1.45;
+    color: var(--gris-oscuro);
+}
+
+/* LIMITACIÓN */
+
+#modelo-1 .modelo1-limitacion {
+    background: var(--verde-principal);
+    border-radius: 12px;
+    padding: 16px 22px 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+#modelo-1 .modelo1-limitacion-etiqueta {
+    font-size: 0.40em;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: #d8cff0;
+    margin-bottom: 8px;
+}
+
+#modelo-1 .modelo1-limitacion-pregunta {
+    font-family: Georgia, serif;
+    font-size: 0.68em;
+    line-height: 1.25;
+    color: #f7f3ea;
+    margin-bottom: 8px;
+}
+
+#modelo-1 .modelo1-limitacion-respuesta {
+    font-size: 0.46em;
+    line-height: 1.45;
+    color: rgba(247, 243, 234, 0.96);
+}
+
+/* Ajuste general de KaTeX por si sale muy alto */
+#modelo-1 .katex {
+    font-size: 1em;
+}
+
+
+/* =========================================
+   MODELO I - DISEÑO DEFINITIVO
+   ========================================= */
+
+.reveal #modelo-1 h2 {
+    font-size: 1.72em;
+    line-height: 1.12;
+    margin: 0 0 22px;
+}
+
+#modelo-1 .m1-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ETIQUETAS */
+
+#modelo-1 .m1-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.43em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    color: #527B60;
+    margin-bottom: 10px;
+}
+
+/* FUNCIÓN OBJETIVO PRINCIPAL */
+
+#modelo-1 .m1-objetivo {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-left: 5px solid #527B60;
+    border-radius: 9px;
+    padding: 18px 24px;
+    text-align: center;
+}
+
+#modelo-1 .m1-formula-objetivo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65em;
+    color: #233C30;
+    margin: 4px 0 12px;
+}
+
+.reveal #modelo-1 .m1-objetivo p {
+    font-size: 0.60em;
+    line-height: 1.35;
+    color: #54635B;
+    margin: 0;
+}
+
+/* RESTRICCIÓN Y VARIABLE */
+
+#modelo-1 .m1-restricciones {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+#modelo-1 .m1-grado,
+#modelo-1 .m1-variable {
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-radius: 9px;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+#modelo-1 .m1-grado {
+    border-top: 4px solid #B3A1D4;
+}
+
+#modelo-1 .m1-variable {
+    background: #F7F8F5;
+    border-top: 4px solid #A7BCA8;
+}
+
+/* FÓRMULAS SECUNDARIAS */
+
+#modelo-1 .m1-formula-grado,
+#modelo-1 .m1-formula-variable {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    margin: 2px 0 10px;
+    color: #233C30;
+}
+
+#modelo-1 .m1-formula-grado {
+    font-size: 1.10em;
+}
+
+#modelo-1 .m1-formula-variable {
+    font-size: 0.95em;
+}
+
+/* TEXTO EXPLICATIVO */
+
+.reveal #modelo-1 .m1-grado p,
+.reveal #modelo-1 .m1-variable p {
+    font-size: 0.53em;
+    line-height: 1.4;
+    color: #46534B;
+    margin: 0;
+}
+
+#modelo-1 .m1-aclaracion {
+    font-size: 0.40em;
+    line-height: 1.35;
+    color: #64736B;
+    margin-top: 10px;
+}
+
+/* ESCENARIOS */
+
+#modelo-1 .m1-escenarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+#modelo-1 .m1-escenario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    background: #F1F4EF;
+    border-radius: 7px;
+    padding: 12px 18px;
+}
+
+#modelo-1 .m1-valor {
+    font-family: Georgia, serif;
+    font-size: 1.20em;
+    line-height: 1;
+    color: #233C30;
+    white-space: nowrap;
+}
+
+#modelo-1 .m1-escenario-texto {
+    font-size: 0.48em;
+    line-height: 1.35;
+    color: #54635B;
+}
+
+/* PREGUNTA FINAL */
+
+#modelo-1 .m1-pregunta {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 14px 20px;
+
+    font-family: Georgia, serif;
+    font-size: 0.68em;
+    line-height: 1.35;
+    text-align: center;
+}
+
+/* CENTRADO Y COLOR DE KATEX */
+
+.reveal #modelo-1 .formula {
+    display: inline-block;
+    color: #233C30 !important;
+}
+
+.reveal #modelo-1 .katex {
+    color: #233C30 !important;
+    font-size: 1em;
+}
+
+.reveal #modelo-1 .katex-display {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.reveal #modelo-1 .katex-display > .katex {
+    text-align: center !important;
+}
+
+
+/* =========================================
+   08. CONECTIVIDAD GLOBAL DE LA RED
+   ========================================= */
+
+.reveal #conectividad h2 {
+    font-size: 1.8em;
+    line-height: 1.12;
+    margin: 0 0 10px;
+}
+
+.reveal #conectividad .cg-subtitulo {
+    font-size: 0.58em;
+    line-height: 1.35;
+    color: #64736B;
+    margin: 0 0 18px;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+#conectividad .cg-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+#conectividad .cg-matematicas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* INTRODUCCIÓN AL FLUJO */
+
+#conectividad .cg-introduccion {
+    background: #EDF1EB;
+    border-left: 4px solid #527B60;
+    border-radius: 7px;
+    padding: 10px 16px;
+}
+
+#conectividad .cg-introduccion strong {
+    display: block;
+    font-size: 0.62em;
+    color: #233C30;
+    margin-bottom: 5px;
+}
+
+.reveal #conectividad .cg-introduccion p {
+    font-size: 0.49em;
+    color: #54635B;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* RESTRICCIONES MATEMÁTICAS */
+
+#conectividad .cg-restriccion {
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-left: 4px solid #B3A1D4;
+    border-radius: 7px;
+    padding: 10px 16px;
+}
+
+#conectividad .cg-etiqueta {
+    font-size: 0.39em;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #527B60;
+    margin-bottom: 7px;
+}
+
+#conectividad .cg-formula {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.95em;
+    color: #233C30;
+    margin: 3px 0 7px;
+}
+
+.reveal #conectividad .cg-restriccion p {
+    font-size: 0.48em;
+    line-height: 1.35;
+    text-align: center;
+    color: #54635B;
+    margin: 0;
+}
+
+#conectividad .cg-dominio {
+    text-align: center;
+    font-size: 0.44em;
+    margin-top: 5px;
+    color: #64736B;
+}
+
+/* DEFINICIÓN DEL FLUJO */
+
+#conectividad .cg-variable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+#conectividad .cg-variable .formula {
+    font-size: 0.60em;
+}
+
+#conectividad .cg-variable > span:last-child {
+    font-size: 0.43em;
+    color: #64736B;
+}
+
+/* COLUMNA DEL GRAFO */
+
+#conectividad .cg-visual {
+    min-width: 0;
+    text-align: center;
+    align-self: center;
+}
+
+/* ESTADOS SUPERIORES */
+
+#conectividad .cg-estados {
+    display: grid;
+    margin-bottom: 8px;
+}
+
+#conectividad .cg-estado {
+    grid-area: 1 / 1;
+    font-size: 0.43em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+#conectividad .cg-estado-fallo {
+    color: #A95645;
+}
+
+#conectividad .cg-estado-correcto {
+    color: #527B60;
+}
+
+/* DIMENSIONES DEL GRAFO */
+
+.reveal #conectividad .lienzo-mapa {
+    position: relative;
+    width: 376px;
+    height: 360px;
+    margin: 0 auto;
+}
+
+.reveal #conectividad .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+}
+
+/* OCULTAR EL CORTE AL MOSTRAR EL FLUJO */
+
+#conectividad .lienzo-mapa:has(
+    #svg-flujo.visible
+) #svg-corte {
+    opacity: 0;
+}
+
+/* RESULTADOS BAJO EL GRAFO */
+
+#conectividad .cg-resultados {
+    display: grid;
+    margin-top: 10px;
+}
+
+#conectividad .cg-resultado {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    text-align: center;
+}
+
+#conectividad .cg-resultado strong {
+    font-size: 0.57em;
+}
+
+#conectividad .cg-resultado span {
+    font-size: 0.43em;
+    line-height: 1.35;
+}
+
+#conectividad .cg-fallo {
+    background: #F3E9E4;
+    color: #914D40;
+}
+
+#conectividad .cg-correcto {
+    background: #EDF1EB;
+    color: #365B44;
+}
+
+#conectividad .cg-pie {
+    font-size: 0.36em;
+    color: #64736B;
+    margin-top: 8px;
+}
+
+/* MENSAJE FINAL */
+
+#conectividad .cg-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 12px 20px;
+    margin-top: 16px;
+
+    font-family: Georgia, serif;
+    font-size: 0.65em;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* CORRECCIÓN DE KATEX */
+
+.reveal #conectividad .formula {
+    display: inline-block;
+    color: #233C30 !important;
+}
+
+.reveal #conectividad .katex {
+    color: #233C30 !important;
+    font-size: 1em;
+}
+
+.reveal #conectividad .katex-display {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+
+/* =========================================
+   08. CONECTIVIDAD - AJUSTE DEFINITIVO
+   ========================================= */
+
+.reveal #conectividad h2 {
+    font-size: 1.8em;
+    line-height: 1.12;
+    margin: 0 0 8px;
+}
+
+.reveal #conectividad .cg-subtitulo {
+    font-size: 0.55em;
+    line-height: 1.3;
+    margin: 0 0 14px;
+}
+
+/* DISTRIBUCIÓN */
+
+#conectividad .cg-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+#conectividad .cg-matematicas {
+    gap: 7px;
+}
+
+/* INTRODUCCIÓN */
+
+#conectividad .cg-introduccion {
+    padding: 8px 14px;
+}
+
+#conectividad .cg-introduccion strong {
+    font-size: 0.58em;
+    margin-bottom: 4px;
+}
+
+.reveal #conectividad .cg-introduccion p {
+    font-size: 0.46em;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* RESTRICCIONES */
+
+#conectividad .cg-restriccion {
+    padding: 8px 14px;
+}
+
+#conectividad .cg-etiqueta {
+    font-size: 0.37em;
+    margin-bottom: 4px;
+}
+
+#conectividad .cg-formula {
+    font-size: 0.87em;
+    margin: 2px 0 5px;
+}
+
+.reveal #conectividad .cg-restriccion p {
+    font-size: 0.44em;
+    line-height: 1.3;
+    margin: 0;
+}
+
+#conectividad .cg-dominio {
+    font-size: 0.40em;
+    margin-top: 3px;
+}
+
+/* VARIABLE DE FLUJO */
+
+#conectividad .cg-variable {
+    padding: 3px 0;
+    gap: 10px;
+}
+
+#conectividad .cg-variable .formula {
+    font-size: 0.55em;
+}
+
+#conectividad .cg-variable > span:last-child {
+    font-size: 0.40em;
+}
+
+/* GRAFO */
+
+#conectividad .cg-visual {
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#conectividad .cg-estados {
+    margin-bottom: 5px;
+}
+
+.reveal #conectividad .lienzo-mapa {
+    position: relative;
+    width: 345px;
+    height: 331px;
+    margin: 0 auto;
+}
+
+/* RESULTADOS BAJO EL GRAFO */
+
+#conectividad .cg-resultados {
+    margin-top: 5px;
+}
+
+#conectividad .cg-resultado {
+    padding: 8px 12px;
+    gap: 4px;
+}
+
+#conectividad .cg-resultado strong {
+    font-size: 0.53em;
+}
+
+#conectividad .cg-resultado span {
+    font-size: 0.40em;
+    line-height: 1.3;
+}
+
+/* LEYENDA DEL FLUJO */
+
+#conectividad .cg-leyenda-flujo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+
+    color: #64736B;
+    font-size: 0.40em;
+}
+
+#conectividad .cg-punto-flujo {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #AD602B;
+    border: 1px solid #FFFFFF;
+}
+
+#conectividad .cg-pie {
+    font-size: 0.34em;
+    margin-top: 5px;
+}
+
+/* FRANJA INFERIOR */
+
+#conectividad .cg-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+
+    margin-top: 12px;
+    padding: 10px 18px;
+
+    font-size: 0.60em;
+    line-height: 1.25;
+    text-align: center;
+    border-radius: 7px;
+}
+
+/* FÓRMULAS CENTRADAS */
+
+.reveal #conectividad .katex-display {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.reveal #conectividad .formula,
+.reveal #conectividad .katex {
+    color: #233C30 !important;
+}
+
+
+
+/* =========================================
+   09. MODELO II - COSTES COMPARTIDOS
+   ========================================= */
+
+.reveal #modelo-2 h2 {
+    font-size: 1.68em;
+    line-height: 1.12;
+    margin: 0 0 8px;
+}
+
+.reveal #modelo-2 .m2-subtitulo {
+    font-size: 0.53em;
+    line-height: 1.3;
+    color: #64736B;
+    margin: 0 0 10px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#modelo-2 .m2-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#modelo-2 .m2-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.38em;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    line-height: 1.25;
+    color: #527B60;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   EJEMPLO DE TRAMOS COMPARTIDOS
+   ========================================= */
+
+#modelo-2 .m2-ejemplo {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.reveal #modelo-2 .m2-esquema {
+    display: block;
+    width: 90%;
+    height: 110px;
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+#modelo-2 .m2-ejemplo-pie {
+    font-size: 0.32em;
+    line-height: 1.2;
+    color: #64736B;
+    margin-top: 2px;
+}
+
+/* =========================================
+   COMPARACIÓN MODELO I Y MODELO II
+   ========================================= */
+
+#modelo-2 .m2-comparacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+#modelo-2 .m2-comparacion-card {
+    border-radius: 7px;
+    padding: 9px 15px;
+    text-align: center;
+}
+
+#modelo-2 .m2-individual {
+    background: #F3E9E4;
+    border: 1px solid #E8DAD3;
+}
+
+#modelo-2 .m2-compartido {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+}
+
+#modelo-2 .m2-individual .m2-etiqueta {
+    color: #914D40;
+}
+
+#modelo-2 .m2-calculo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95em;
+    margin: 4px 0 5px;
+}
+
+.reveal #modelo-2 .m2-comparacion-card p {
+    font-size: 0.42em;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.reveal #modelo-2 .m2-individual p {
+    color: #914D40;
+}
+
+.reveal #modelo-2 .m2-compartido p {
+    color: #527B60;
+}
+
+/* =========================================
+   FUNCIÓN OBJETIVO PRINCIPAL
+   ========================================= */
+
+#modelo-2 .m2-objetivo {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-left: 5px solid #527B60;
+    border-radius: 8px;
+    padding: 11px 20px;
+    text-align: center;
+}
+
+#modelo-2 .m2-formula-objetivo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.22em;
+    line-height: 1.2;
+    margin: 4px 0 10px;
+}
+
+/* TÉRMINOS DE LA FUNCIÓN OBJETIVO */
+
+#modelo-2 .m2-terminos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+#modelo-2 .m2-termino {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 3px 8px;
+    border-right: 1px solid #CBD7C9;
+}
+
+#modelo-2 .m2-termino:last-child {
+    border-right: none;
+}
+
+#modelo-2 .m2-termino strong {
+    font-size: 0.46em;
+    color: #233C30;
+    line-height: 1.2;
+}
+
+#modelo-2 .m2-termino > span {
+    font-size: 0.37em;
+    line-height: 1.3;
+    color: #64736B;
+}
+
+/* =========================================
+   RESTRICCIONES Y VARIABLES
+   ========================================= */
+
+#modelo-2 .m2-formulacion {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+#modelo-2 .m2-activacion,
+#modelo-2 .m2-variables {
+    box-sizing: border-box;
+    border: 1px solid #DADFDA;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+#modelo-2 .m2-activacion {
+    background: #FFFFFF;
+    border-top: 4px solid #B3A1D4;
+}
+
+#modelo-2 .m2-variables {
+    background: #F7F8F5;
+    border-top: 4px solid #A7BCA8;
+}
+
+/* RESTRICCIONES DE ACTIVACIÓN */
+
+#modelo-2 .m2-formula-restriccion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75em;
+    margin: 6px 0;
+}
+
+.reveal #modelo-2 .m2-activacion p {
+    font-size: 0.42em;
+    line-height: 1.3;
+    color: #46534B;
+    margin: 7px 0 0;
+}
+
+/* VARIABLES BINARIAS */
+
+#modelo-2 .m2-formula-variable {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.80em;
+    margin: 7px 0 9px;
+}
+
+#modelo-2 .m2-variable-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+#modelo-2 .m2-variable-item .formula {
+    font-size: 0.65em;
+}
+
+#modelo-2 .m2-variable-item > span:last-child {
+    font-size: 0.43em;
+    color: #46534B;
+    line-height: 1.3;
+}
+
+/* ACLARACIONES */
+
+#modelo-2 .m2-aclaracion {
+    font-size: 0.34em;
+    line-height: 1.25;
+    color: #64736B;
+    margin-top: 7px;
+}
+
+/* =========================================
+   MENSAJE INFERIOR
+   ========================================= */
+
+#modelo-2 .m2-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-family: Georgia, serif;
+    font-size: 0.60em;
+    line-height: 1.25;
+    text-align: center;
+}
+
+/* =========================================
+   CORRECCIÓN Y CENTRADO DE KATEX
+   ========================================= */
+
+.reveal #modelo-2 .formula {
+    display: inline-block;
+    color: #233C30 !important;
+}
+
+.reveal #modelo-2 .katex {
+    color: #233C30 !important;
+    font-size: 1em;
+}
+
+.reveal #modelo-2 .katex-display {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.reveal #modelo-2 .katex-display > .katex {
+    text-align: center !important;
+}
+
+/* COLOR DIFERENCIADO DE LA COMPARACIÓN */
+
+.reveal #modelo-2 .m2-individual .formula,
+.reveal #modelo-2 .m2-individual .katex {
+    color: #914D40 !important;
+}
+
+.reveal #modelo-2 .m2-compartido .formula,
+.reveal #modelo-2 .m2-compartido .katex {
+    color: #233C30 !important;
+}
+
+
+/* =========================================
+   MODELO II - AJUSTE DE ALTURA Y DISTRIBUCIÓN
+   ========================================= */
+
+.reveal #modelo-2 h2 {
+    font-size: 1.65em;
+    line-height: 1.10;
+    margin: 0 0 6px;
+}
+
+.reveal #modelo-2 .m2-subtitulo {
+    font-size: 0.50em;
+    line-height: 1.25;
+    margin: 0 0 6px;
+}
+
+/* Reducir separación entre bloques */
+
+#modelo-2 .m2-layout {
+    gap: 8px;
+}
+
+#modelo-2 .m2-etiqueta {
+    font-size: 0.37em;
+    margin-bottom: 4px;
+}
+
+/* EJEMPLO VISUAL */
+
+.reveal #modelo-2 .m2-esquema {
+    width: 90%;
+    height: 85px;
+    margin: 0 auto;
+}
+
+#modelo-2 .m2-ejemplo-pie {
+    font-size: 0.30em;
+    margin-top: 0;
+}
+
+/* COMPARACIÓN DE COSTES */
+
+#modelo-2 .m2-comparacion {
+    gap: 14px;
+}
+
+#modelo-2 .m2-comparacion-card {
+    padding: 7px 12px;
+}
+
+#modelo-2 .m2-calculo {
+    font-size: 0.86em;
+    margin: 2px 0 3px;
+}
+
+.reveal #modelo-2 .m2-comparacion-card p {
+    font-size: 0.39em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* FUNCIÓN OBJETIVO */
+
+#modelo-2 .m2-objetivo {
+    padding: 8px 18px;
+}
+
+#modelo-2 .m2-formula-objetivo {
+    font-size: 1.05em;
+    line-height: 1.05;
+    margin: 0 0 5px;
+}
+
+#modelo-2 .m2-terminos {
+    gap: 8px;
+}
+
+#modelo-2 .m2-termino {
+    gap: 3px;
+    padding: 2px 6px;
+}
+
+#modelo-2 .m2-termino strong {
+    font-size: 0.43em;
+}
+
+#modelo-2 .m2-termino > span {
+    font-size: 0.36em;
+    line-height: 1.2;
+}
+
+/* RESTRICCIONES Y VARIABLES */
+
+#modelo-2 .m2-formulacion {
+    grid-template-columns:
+        minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+#modelo-2 .m2-activacion,
+#modelo-2 .m2-variables {
+    padding: 8px 14px;
+}
+
+#modelo-2 .m2-formula-restriccion {
+    font-size: 0.73em;
+    margin: 3px 0;
+}
+
+.reveal #modelo-2 .m2-activacion p {
+    font-size: 0.40em;
+    line-height: 1.25;
+    margin: 4px 0 0;
+}
+
+#modelo-2 .m2-formula-variable {
+    font-size: 0.76em;
+    margin: 4px 0 5px;
+}
+
+#modelo-2 .m2-variable-item {
+    gap: 8px;
+    margin: 3px 0;
+}
+
+#modelo-2 .m2-variable-item .formula {
+    font-size: 0.60em;
+}
+
+#modelo-2 .m2-variable-item > span:last-child {
+    font-size: 0.40em;
+}
+
+#modelo-2 .m2-aclaracion {
+    font-size: 0.33em;
+    line-height: 1.25;
+    margin-top: 5px;
+}
+
+/* FRANJA INFERIOR */
+
+#modelo-2 .m2-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    padding: 9px 16px;
+    font-size: 0.55em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* ELIMINAR MÁRGENES EXTRA DE KATEX */
+
+.reveal #modelo-2 .formula,
+.reveal #modelo-2 .katex-display {
+    margin: 0 !important;
+}
+
+.reveal #modelo-2 .katex-display {
+    text-align: center !important;
+}
+
+
+/* =========================================
+   10. MODELO III - BENEFICIO ECOLÓGICO
+   ========================================= */
+
+.reveal #modelo-3 h2 {
+    font-size: 1.65em;
+    line-height: 1.10;
+    margin: 0 0 14px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#modelo-3 .m3-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#modelo-3 .m3-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.38em;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    line-height: 1.25;
+    color: #527B60;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   CAMBIO DE PLANTEAMIENTO
+   ========================================= */
+
+#modelo-3 .m3-transicion {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+#modelo-3 .m3-anterior,
+#modelo-3 .m3-final {
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+#modelo-3 .m3-anterior {
+    background: #F1F3EF;
+    border: 1px solid #DCE4D9;
+}
+
+#modelo-3 .m3-final {
+    background: #F0EBF6;
+    border: 1px solid #DFD5ED;
+    border-left: 4px solid #B3A1D4;
+}
+
+#modelo-3 .m3-final .m3-etiqueta {
+    color: #79669D;
+}
+
+#modelo-3 .m3-transicion-titulo {
+    font-family: Georgia, serif;
+    font-size: 0.87em;
+    line-height: 1.2;
+    color: #233C30;
+    margin-bottom: 5px;
+}
+
+.reveal #modelo-3 .m3-transicion p {
+    font-size: 0.42em;
+    line-height: 1.3;
+    color: #64736B;
+    margin: 0;
+}
+
+#modelo-3 .m3-flecha {
+    font-size: 1.4em;
+    color: #8A72B8;
+    text-align: center;
+}
+
+/* =========================================
+   FUNCIÓN OBJETIVO PRINCIPAL
+   ========================================= */
+
+#modelo-3 .m3-objetivo {
+    background: #233C30;
+    border-left: 5px solid #B3A1D4;
+    border-radius: 9px;
+    padding: 12px 22px;
+    text-align: center;
+}
+
+#modelo-3 .m3-objetivo .m3-etiqueta {
+    color: #B5C9B9;
+}
+
+#modelo-3 .m3-formula-objetivo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45em;
+    line-height: 1.1;
+    margin: 5px 0 10px;
+}
+
+.reveal #modelo-3 .m3-objetivo p {
+    font-size: 0.51em;
+    line-height: 1.3;
+    color: #F5F2E9;
+    margin: 0;
+}
+
+/* =========================================
+   BENEFICIO Y PRESUPUESTO
+   ========================================= */
+
+#modelo-3 .m3-formulacion {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: stretch;
+    gap: 15px;
+}
+
+#modelo-3 .m3-beneficio,
+#modelo-3 .m3-presupuesto {
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-top: 4px solid #B3A1D4;
+    border-radius: 8px;
+    padding: 11px 16px;
+    text-align: center;
+}
+
+#modelo-3 .m3-presupuesto {
+    border-top-color: #527B60;
+    background: #F7F8F5;
+}
+
+/* FÓRMULA DEL BENEFICIO */
+
+#modelo-3 .m3-formula-beneficio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.10em;
+    margin: 4px 0 12px;
+}
+
+/* FÓRMULAS DEL PRESUPUESTO */
+
+#modelo-3 .m3-formula-presupuesto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05em;
+    margin: 7px 0 8px;
+}
+
+#modelo-3 .m3-formula-desarrollada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72em;
+    margin: 3px 0 10px;
+}
+
+/* DEFINICIONES */
+
+#modelo-3 .m3-definiciones {
+    border-top: 1px solid #DCE4D9;
+    padding-top: 6px;
+}
+
+#modelo-3 .m3-definicion {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    text-align: left;
+    margin: 4px 0;
+}
+
+#modelo-3 .m3-definicion .formula {
+    font-size: 0.60em;
+    text-align: center;
+}
+
+#modelo-3 .m3-definicion > span:last-child {
+    font-size: 0.43em;
+    line-height: 1.3;
+    color: #46534B;
+}
+
+#modelo-3 .m3-nota {
+    font-size: 0.39em;
+    line-height: 1.35;
+    color: #64736B;
+    margin-top: 8px;
+}
+
+/* =========================================
+   RESTRICCIONES HEREDADAS
+   ========================================= */
+
+#modelo-3 .m3-heredadas {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-radius: 7px;
+    padding: 9px 14px;
+}
+
+#modelo-3 .m3-heredadas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    align-items: center;
+    gap: 10px;
+}
+
+#modelo-3 .m3-heredada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.45em;
+    line-height: 1.3;
+    color: #233C30;
+}
+
+#modelo-3 .m3-check {
+    color: #527B60;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+/* =========================================
+   MENSAJE FINAL
+   ========================================= */
+
+#modelo-3 .m3-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-family: Georgia, serif;
+    font-size: 0.60em;
+    line-height: 1.25;
+    text-align: center;
+}
+
+/* =========================================
+   CENTRADO Y COLOR DE KATEX
+   ========================================= */
+
+.reveal #modelo-3 .formula {
+    display: inline-block;
+    color: #233C30 !important;
+    margin: 0 !important;
+}
+
+.reveal #modelo-3 .katex {
+    color: #233C30 !important;
+    font-size: 1em;
+}
+
+.reveal #modelo-3 .katex-display {
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.reveal #modelo-3 .katex-display > .katex {
+    text-align: center !important;
+}
+
+/* FÓRMULA BLANCA SOBRE FONDO VERDE */
+
+.reveal #modelo-3 .m3-objetivo .formula,
+.reveal #modelo-3 .m3-objetivo .katex,
+.reveal #modelo-3 .m3-objetivo .katex-display {
+    color: #F5F2E9 !important;
+}
+
+
+/* =========================================
+   AJUSTE GENERAL DEL MARGEN SUPERIOR
+   ========================================= */
+
+.reveal .slides > section:not(:first-child) {
+    padding-top: 20px !important;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   MODELO III - AJUSTE FINAL DE ALTURA
+   ========================================= */
+
+.reveal #modelo-3 h2 {
+    font-size: 1.65em;
+    line-height: 1.10;
+    margin: 0 0 10px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#modelo-3 .m3-layout {
+    gap: 8px;
+}
+
+#modelo-3 .m3-etiqueta {
+    font-size: 0.37em;
+    margin-bottom: 4px;
+}
+
+/* TRANSICIÓN ENTRE MODELOS */
+
+#modelo-3 .m3-anterior,
+#modelo-3 .m3-final {
+    padding: 7px 14px;
+}
+
+#modelo-3 .m3-transicion-titulo {
+    font-size: 0.82em;
+    line-height: 1.15;
+    margin-bottom: 3px;
+}
+
+.reveal #modelo-3 .m3-transicion p {
+    font-size: 0.40em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* FUNCIÓN OBJETIVO PRINCIPAL */
+
+#modelo-3 .m3-objetivo {
+    padding: 9px 20px;
+}
+
+#modelo-3 .m3-formula-objetivo {
+    font-size: 1.40em;
+    line-height: 1.05;
+    margin: 2px 0 5px;
+}
+
+.reveal #modelo-3 .m3-objetivo p {
+    font-size: 0.49em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* BENEFICIO Y PRESUPUESTO */
+
+#modelo-3 .m3-formulacion {
+    gap: 14px;
+    align-items: stretch;
+}
+
+#modelo-3 .m3-beneficio,
+#modelo-3 .m3-presupuesto {
+    padding: 9px 15px;
+}
+
+/* FÓRMULA DEL BENEFICIO */
+
+#modelo-3 .m3-formula-beneficio {
+    font-size: 1.05em;
+    margin: 3px 0 8px;
+}
+
+/* RESTRICCIÓN PRESUPUESTARIA */
+
+#modelo-3 .m3-formula-presupuesto {
+    font-size: 1.02em;
+    margin: 4px 0 5px;
+}
+
+#modelo-3 .m3-formula-desarrollada {
+    font-size: 0.72em;
+    margin: 2px 0 7px;
+}
+
+/* DEFINICIONES */
+
+#modelo-3 .m3-definiciones {
+    padding-top: 4px;
+}
+
+#modelo-3 .m3-definicion {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 8px;
+    margin: 3px 0;
+}
+
+#modelo-3 .m3-definicion > span:last-child {
+    font-size: 0.42em;
+    line-height: 1.25;
+}
+
+#modelo-3 .m3-nota {
+    font-size: 0.38em;
+    line-height: 1.25;
+    margin-top: 5px;
+}
+
+/* RESTRICCIONES HEREDADAS */
+
+#modelo-3 .m3-heredadas {
+    padding: 7px 12px;
+}
+
+#modelo-3 .m3-heredada {
+    font-size: 0.43em;
+    line-height: 1.2;
+}
+
+/* FRANJA INFERIOR */
+
+#modelo-3 .m3-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    padding: 9px 16px;
+    font-size: 0.56em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* MÁRGENES DE LAS FÓRMULAS */
+
+.reveal #modelo-3 .katex-display {
+    margin: 0 !important;
+}
+
+
+/* =========================================
+   11. RESULTADOS - COMPARACIÓN DE COSTES
+   ========================================= */
+
+.reveal #resultados-costes h2 {
+    font-size: 1.70em;
+    line-height: 1.10;
+    margin: 0 0 14px;
+}
+
+#resultados-costes .rc-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* ETIQUETAS */
+
+#resultados-costes .rc-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.37em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+    color: #527B60;
+}
+
+/* =========================================
+   MAPAS DE LAS SOLUCIONES
+   ========================================= */
+
+#resultados-costes .rc-redes {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+    gap: 15px;
+}
+
+#resultados-costes .rc-red {
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-top: 4px solid #B3A1D4;
+    border-radius: 9px;
+    padding: 8px 13px;
+    box-sizing: border-box;
+}
+
+#resultados-costes .rc-red-titulo {
+    font-family: Georgia, serif;
+    font-size: 0.86em;
+    line-height: 1.15;
+    color: #233C30;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+#resultados-costes .rc-red-contenido {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+/* MAPAS Y CAPAS SVG */
+
+.reveal #resultados-costes .lienzo-mapa {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 814 / 780;
+    margin: 0 auto;
+}
+
+.reveal #resultados-costes .lienzo-mapa img,
+.reveal #resultados-costes .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+}
+
+/* INDICADORES DE LAS REDES */
+
+#resultados-costes .rc-datos {
+    text-align: center;
+    min-width: 0;
+}
+
+#resultados-costes .rc-coste {
+    font-family: Georgia, serif;
+    font-size: 1.85em;
+    line-height: 1.05;
+    color: #233C30;
+    margin: 6px 0 3px;
+}
+
+#resultados-costes .rc-unidades {
+    font-size: 0.36em;
+    line-height: 1.25;
+    color: #64736B;
+}
+
+#resultados-costes .rc-linea {
+    height: 1px;
+    background: #DCE4D9;
+    margin: 10px 0;
+}
+
+#resultados-costes .rc-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.40em;
+    line-height: 1.2;
+    color: #64736B;
+    margin: 8px 0;
+}
+
+#resultados-costes .rc-indicador strong {
+    font-family: Georgia, serif;
+    font-size: 1.65em;
+    font-weight: 500;
+    color: #233C30;
+}
+
+#resultados-costes .rc-mapas-pie {
+    font-size: 0.32em;
+    line-height: 1.25;
+    color: #64736B;
+    text-align: center;
+}
+
+/* =========================================
+   COMPARACIÓN ECONÓMICA
+   ========================================= */
+
+#resultados-costes .rc-comparacion {
+    background: #F7F8F5;
+    border: 1px solid #DADFDA;
+    border-radius: 8px;
+    padding: 9px 16px;
+}
+
+#resultados-costes .rc-comparacion-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+/* LEYENDA */
+
+#resultados-costes .rc-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#resultados-costes .rc-leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.36em;
+    color: #54635B;
+}
+
+#resultados-costes .rc-color-individual,
+#resultados-costes .rc-color-compartido {
+    display: inline-block;
+    width: 13px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+#resultados-costes .rc-color-individual {
+    background: #B7C7B8;
+}
+
+#resultados-costes .rc-color-compartido {
+    background: #8A72B8;
+}
+
+/* GRÁFICOS DE BARRAS */
+
+#resultados-costes .rc-comparacion-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+    gap: 25px;
+}
+
+#resultados-costes .rc-grupo-barras {
+    min-width: 0;
+}
+
+#resultados-costes .rc-grupo-barras:first-child {
+    border-right: 1px solid #DCE4D9;
+    padding-right: 20px;
+}
+
+#resultados-costes .rc-grado {
+    font-family: Georgia, serif;
+    font-size: 0.62em;
+    color: #233C30;
+    margin-bottom: 6px;
+}
+
+#resultados-costes .rc-fila-barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+#resultados-costes .rc-barra {
+    flex-shrink: 0;
+    height: 15px;
+    border-radius: 3px;
+}
+
+#resultados-costes .rc-barra-individual {
+    background: #B7C7B8;
+}
+
+#resultados-costes .rc-barra-compartida {
+    background: #8A72B8;
+}
+
+#resultados-costes .rc-fila-barra > span {
+    font-size: 0.43em;
+    font-weight: 600;
+    color: #233C30;
+}
+
+#resultados-costes .rc-comparacion-nota {
+    font-size: 0.35em;
+    line-height: 1.3;
+    color: #54635B;
+    margin-top: 7px;
+}
+
+#resultados-costes .rc-criterio {
+    font-size: 0.32em;
+    line-height: 1.25;
+    color: #64736B;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* =========================================
+   PRINCIPALES RESULTADOS
+   ========================================= */
+
+#resultados-costes .rc-conclusiones {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+#resultados-costes .rc-conclusion {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-radius: 7px;
+    padding: 9px 15px;
+}
+
+#resultados-costes .rc-conclusion-ahorro {
+    background: #F0EBF6;
+    border-color: #DFD5ED;
+}
+
+#resultados-costes .rc-porcentaje {
+    font-family: Georgia, serif;
+    font-size: 1.35em;
+    line-height: 1;
+    color: #233C30;
+    white-space: nowrap;
+}
+
+#resultados-costes .rc-conclusion-ahorro
+.rc-porcentaje {
+    color: #79669D;
+}
+
+#resultados-costes .rc-conclusion-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#resultados-costes .rc-conclusion-texto strong {
+    font-size: 0.43em;
+    line-height: 1.2;
+    color: #233C30;
+}
+
+#resultados-costes .rc-conclusion-texto > span {
+    font-size: 0.35em;
+    line-height: 1.3;
+    color: #54635B;
+}
+
+/* =========================================
+   MENSAJE INFERIOR
+   ========================================= */
+
+#resultados-costes .rc-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-family: Georgia, serif;
+    font-size: 0.57em;
+    line-height: 1.25;
+    text-align: center;
+}
+
+
+
+/* =========================================
+   12. RESULTADOS - PRESUPUESTO Y BENEFICIO
+   ========================================= */
+
+.reveal #escenarios h2 {
+    font-size: 1.72em;
+    line-height: 1.10;
+    margin: 0 0 7px;
+}
+
+.reveal #escenarios .pb-subtitulo {
+    font-size: 0.53em;
+    line-height: 1.3;
+    color: #64736B;
+    margin: 0 0 12px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#escenarios .pb-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#escenarios .pb-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.37em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+    color: #527B60;
+}
+
+/* =========================================
+   CONTROLES INTERACTIVOS
+   ========================================= */
+
+#escenarios .pb-controles {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.8fr) minmax(0, 1.7fr);
+    gap: 28px;
+    align-items: center;
+
+    background: #F7F8F5;
+    border: 1px solid #DADFDA;
+    border-radius: 9px;
+    padding: 10px 18px;
+}
+
+#escenarios .pb-control-grado {
+    text-align: left;
+}
+
+#escenarios .selector-grado {
+    display: flex;
+    gap: 10px;
+    margin: 7px 0 0;
+}
+
+#escenarios .boton-grado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFFFFF;
+    color: #233C30;
+
+    border: 1px solid #CBD7C9;
+    border-radius: 25px;
+
+    padding: 8px 24px;
+    font-size: 0.50em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+#escenarios .boton-grado.activo {
+    background: #233C30;
+    border-color: #233C30;
+    color: #FFFFFF;
+}
+
+#escenarios .pb-presupuesto-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+#escenarios #valor-presupuesto {
+    font-family: Georgia, serif;
+    font-size: 0.95em;
+    line-height: 1.1;
+    color: #233C30;
+}
+
+/* SELECTOR DE PRESUPUESTO */
+
+.reveal #escenarios #presupuesto {
+    display: block;
+    width: 100%;
+    height: 7px;
+    margin: 12px 0 7px;
+    accent-color: #233C30;
+    cursor: pointer;
+}
+
+#escenarios .pb-rango {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.33em;
+    color: #64736B;
+    line-height: 1.2;
+}
+
+/* =========================================
+   DISTRIBUCIÓN DE GRÁFICA Y MAPA
+   ========================================= */
+
+#escenarios .pb-visualizacion {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 15px;
+    align-items: stretch;
+}
+
+#escenarios .pb-grafica,
+#escenarios .pb-mapa {
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-radius: 9px;
+    padding: 11px 15px;
+    text-align: center;
+    min-width: 0;
+}
+
+#escenarios .pb-grafica {
+    border-top: 4px solid #B3A1D4;
+}
+
+#escenarios .pb-mapa {
+    border-top: 4px solid #527B60;
+}
+
+/* GRÁFICA */
+
+.reveal #escenarios #svg-curva {
+    display: block;
+    width: 100%;
+    height: 275px;
+    max-width: none;
+    max-height: none;
+    margin: 7px auto 0;
+    overflow: visible;
+}
+
+#escenarios .pb-leyenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 5px 0;
+}
+
+#escenarios .pb-leyenda > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.35em;
+    line-height: 1.2;
+    color: #54635B;
+}
+
+#escenarios .pb-color-l3,
+#escenarios .pb-color-l4,
+#escenarios .pb-color-infactible,
+#escenarios .pb-color-corredor {
+    display: inline-block;
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+#escenarios .pb-color-l3 {
+    background: #527B60;
+}
+
+#escenarios .pb-color-l4,
+#escenarios .pb-color-corredor {
+    background: #8A72B8;
+}
+
+#escenarios .pb-color-infactible {
+    background: #EAD9D0;
+}
+
+#escenarios .pb-grafica-pie {
+    font-size: 0.30em;
+    line-height: 1.2;
+    color: #64736B;
+    margin-top: 5px;
+}
+
+/* =========================================
+   MAPA GEOGRÁFICO
+   ========================================= */
+
+.reveal #escenarios .lienzo-mapa {
+    position: relative;
+    width: 290px;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 814 / 780;
+    margin: 5px auto;
+}
+
+.reveal #escenarios .lienzo-mapa img,
+.reveal #escenarios .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+}
+
+#escenarios .pb-mapa-pie {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 0.34em;
+    color: #64736B;
+    margin-top: 4px;
+}
+
+/* =========================================
+   INDICADORES DINÁMICOS
+   ========================================= */
+
+#escenarios .pb-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#escenarios .pb-indicador {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-radius: 8px;
+
+    padding: 10px 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+#escenarios .pb-indicador-beneficio {
+    background: #F0EBF6;
+    border-color: #DFD5ED;
+}
+
+#escenarios .pb-indicador-beneficio
+.pb-etiqueta {
+    color: #79669D;
+}
+
+#escenarios .pb-indicador .pb-etiqueta {
+    font-size: 0.32em;
+    letter-spacing: 1px;
+}
+
+#escenarios .pb-cifra {
+    font-family: Georgia, serif;
+    font-size: 1.48em;
+    line-height: 1.1;
+    color: #233C30;
+    margin: 5px 0;
+}
+
+#escenarios .pb-indicador-beneficio
+.pb-cifra {
+    color: #79669D;
+}
+
+#escenarios .pb-descripcion {
+    font-size: 0.35em;
+    line-height: 1.25;
+    color: #54635B;
+}
+
+#escenarios #valor-beneficio.sin-solucion {
+    font-size: 0.83em;
+    line-height: 1.95;
+    color: #914D40;
+}
+
+/* =========================================
+   MENSAJE FINAL
+   ========================================= */
+
+#escenarios .pb-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+    border-radius: 7px;
+    padding: 9px 16px;
+
+    font-family: Georgia, serif;
+    font-size: 0.57em;
+    line-height: 1.25;
+    text-align: center;
+}
+
+#escenarios .pb-mensaje.pb-aviso {
+    background: #914D40;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   12. PRESUPUESTO Y BENEFICIO
+   AJUSTE FINAL DE ALTURA
+   ========================================= */
+
+.reveal #escenarios h2 {
+    font-size: 1.68em;
+    line-height: 1.10;
+    margin: 0 0 5px;
+}
+
+.reveal #escenarios .pb-subtitulo {
+    font-size: 0.50em;
+    line-height: 1.25;
+    margin: 0 0 8px;
+}
+
+/* SEPARACIÓN ENTRE BLOQUES */
+
+#escenarios .pb-layout {
+    gap: 8px;
+}
+
+/* PANEL SUPERIOR DE CONTROLES */
+
+#escenarios .pb-controles {
+    padding: 7px 18px;
+    gap: 24px;
+}
+
+#escenarios .selector-grado {
+    margin: 5px 0 0;
+}
+
+#escenarios .boton-grado {
+    padding: 6px 24px;
+}
+
+.reveal #escenarios #presupuesto {
+    margin: 8px 0 5px;
+}
+
+/* GRÁFICA Y MAPA */
+
+#escenarios .pb-visualizacion {
+    gap: 14px;
+}
+
+#escenarios .pb-grafica,
+#escenarios .pb-mapa {
+    padding: 8px 13px;
+}
+
+/* REDUCIR ALTURA DE LA GRÁFICA */
+
+.reveal #escenarios #svg-curva {
+    height: 235px;
+    margin: 4px auto 0;
+}
+
+/* REDUCIR ALTURA DEL MAPA */
+
+.reveal #escenarios .lienzo-mapa {
+    width: 250px;
+    height: auto;
+    aspect-ratio: 814 / 780;
+    margin: 4px auto;
+}
+
+/* LEYENDAS */
+
+#escenarios .pb-leyenda {
+    gap: 12px;
+    margin: 3px 0;
+}
+
+#escenarios .pb-grafica-pie {
+    margin-top: 3px;
+}
+
+#escenarios .pb-mapa-pie {
+    margin-top: 3px;
+}
+
+/* INDICADORES INFERIORES */
+
+#escenarios .pb-indicadores {
+    gap: 12px;
+}
+
+#escenarios .pb-indicador {
+    padding: 7px 8px;
+}
+
+#escenarios .pb-cifra {
+    font-size: 1.48em;
+    line-height: 1.05;
+    margin: 4px 0;
+}
+
+#escenarios .pb-descripcion {
+    font-size: 0.35em;
+    line-height: 1.2;
+}
+
+/* FRANJA VERDE INFERIOR */
+
+#escenarios .pb-mensaje {
+    padding: 8px 14px;
+    font-size: 0.55em;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* =========================================
+   13. ROBUSTEZ ANTE FALLOS FÍSICOS
+   ========================================= */
+
+.reveal #fragilidad h2 {
+    font-size: 1.70em;
+    line-height: 1.10;
+    margin: 0 0 5px;
+}
+
+.reveal #fragilidad .rb-subtitulo {
+    font-size: 0.50em;
+    line-height: 1.25;
+    color: #64736B;
+    margin: 0 0 8px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#fragilidad .rb-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#fragilidad .rb-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.37em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.25;
+    color: #527B60;
+    text-align: center;
+}
+
+
+/* =========================================
+   METODOLOGÍA
+   ========================================= */
+
+#fragilidad .rb-metodologia {
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-radius: 8px;
+    padding: 8px 18px;
+}
+
+#fragilidad .rb-proceso {
+    display: grid;
+
+    grid-template-columns:
+        1fr 30px
+        1fr 30px
+        1fr 30px
+        1fr;
+
+    align-items: center;
+    gap: 7px;
+    margin: 5px 0;
+}
+
+#fragilidad .rb-paso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.reveal #fragilidad .rb-icono {
+    display: block;
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    margin: 0;
+    max-width: none;
+    max-height: none;
+}
+
+#fragilidad .rb-paso > span {
+    font-size: 0.43em;
+    line-height: 1.2;
+    color: #233C30;
+    font-weight: 600;
+}
+
+#fragilidad .rb-flecha {
+    font-size: 0.85em;
+    color: #8A72B8;
+    text-align: center;
+}
+
+#fragilidad .rb-metodologia-pie {
+    font-size: 0.34em;
+    line-height: 1.2;
+    color: #64736B;
+    text-align: center;
+}
+
+
+/* =========================================
+   COMPARACIÓN DE REDES
+   ========================================= */
+
+#fragilidad .rb-redes {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 15px;
+    align-items: stretch;
+}
+
+#fragilidad .rb-red {
+    background: #FFFFFF;
+    border: 1px solid #DADFDA;
+    border-top: 4px solid #A7BCA8;
+
+    border-radius: 8px;
+    padding: 8px 13px;
+
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#fragilidad .rb-red-compartida {
+    border-top-color: #B3A1D4;
+}
+
+#fragilidad .rb-red-titulo {
+    font-family: Georgia, serif;
+    font-size: 0.72em;
+    line-height: 1.15;
+    color: #233C30;
+    text-align: center;
+    margin: 4px 0;
+}
+
+#fragilidad .rb-red-contenido {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+    gap: 10px;
+    align-items: center;
+}
+
+
+/* =========================================
+   MAPAS Y CAPAS SVG
+   ========================================= */
+
+.reveal #fragilidad .lienzo-mapa {
+    position: relative;
+
+    width: 100%;
+    max-width: 235px;
+    height: auto;
+
+    aspect-ratio: 814 / 780;
+
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.reveal #fragilidad .lienzo-mapa img,
+.reveal #fragilidad .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   INDICADORES
+   ========================================= */
+
+#fragilidad .rb-datos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+
+    text-align: center;
+    min-width: 0;
+}
+
+#fragilidad .rb-dato-etiqueta {
+    font-size: 0.33em;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    color: #527B60;
+}
+
+#fragilidad .rb-coste {
+    font-family: Georgia, serif;
+    font-size: 1.65em;
+    line-height: 1;
+    color: #233C30;
+    margin: 5px 0;
+}
+
+#fragilidad .rb-perdida {
+    font-family: Georgia, serif;
+    font-size: 1.65em;
+    line-height: 1;
+    color: #A95645;
+    margin: 5px 0;
+}
+
+#fragilidad .rb-red-compartida .rb-perdida {
+    color: #B84F46;
+}
+
+#fragilidad .rb-unidades {
+    font-size: 0.32em;
+    line-height: 1.2;
+    color: #64736B;
+}
+
+#fragilidad .rb-separador {
+    height: 1px;
+    background: #DCE4D9;
+    margin: 4px 0;
+}
+
+
+/* =========================================
+   BARRAS DE BENEFICIO
+   ========================================= */
+
+#fragilidad .rb-resultado {
+    margin-top: 6px;
+}
+
+#fragilidad .rb-barra {
+    display: flex;
+
+    height: 22px;
+    width: 100%;
+
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#fragilidad .rb-conservado,
+#fragilidad .rb-perdido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.38em;
+    font-weight: 700;
+    line-height: 1;
+
+    box-sizing: border-box;
+}
+
+#fragilidad .rb-conservado {
+    background: #527B60;
+}
+
+#fragilidad .rb-perdido {
+    background: #B25849;
+}
+
+#fragilidad .rb-corredores {
+    text-align: center;
+    color: #54635B;
+
+    font-size: 0.38em;
+    line-height: 1.25;
+
+    margin-top: 5px;
+}
+
+#fragilidad .rb-corredores strong {
+    color: #233C30;
+}
+
+
+/* =========================================
+   LEYENDAS
+   ========================================= */
+
+#fragilidad .rb-leyendas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+#fragilidad .rb-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 0.32em;
+    line-height: 1.2;
+    color: #64736B;
+}
+
+#fragilidad .rb-color-corredor,
+#fragilidad .rb-color-fallo,
+#fragilidad .rb-color-conservado {
+    display: inline-block;
+
+    width: 15px;
+    height: 7px;
+
+    border-radius: 2px;
+}
+
+#fragilidad .rb-color-corredor {
+    background: #8A72B8;
+}
+
+#fragilidad .rb-color-fallo {
+    background: #B25849;
+}
+
+#fragilidad .rb-color-conservado {
+    background: #527B60;
+}
+
+#fragilidad .rb-color-critico {
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid #233C30;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   RESULTADOS PRINCIPALES
+   ========================================= */
+
+#fragilidad .rb-conclusiones {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 14px;
+}
+
+#fragilidad .rb-conclusion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    border: 1px solid #DADFDA;
+    border-radius: 7px;
+
+    padding: 8px 14px;
+}
+
+#fragilidad .rb-ahorro {
+    background: #F0EBF6;
+    border-color: #DFD5ED;
+}
+
+#fragilidad .rb-vulnerabilidad {
+    background: #F3E9E4;
+    border-color: #E8DAD3;
+}
+
+#fragilidad .rb-porcentaje {
+    font-family: Georgia, serif;
+    font-size: 1.25em;
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+#fragilidad .rb-ahorro .rb-porcentaje {
+    color: #79669D;
+}
+
+#fragilidad .rb-vulnerabilidad .rb-porcentaje {
+    color: #914D40;
+}
+
+#fragilidad .rb-conclusion-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#fragilidad .rb-conclusion-texto strong {
+    font-size: 0.41em;
+    line-height: 1.2;
+    color: #233C30;
+}
+
+#fragilidad .rb-conclusion-texto > span {
+    font-size: 0.34em;
+    line-height: 1.2;
+    color: #54635B;
+}
+
+
+/* =========================================
+   OBSERVACIÓN SOBRE CONECTIVIDAD
+   ========================================= */
+
+#fragilidad .rb-observacion {
+    background: #EDF1EB;
+    border-radius: 6px;
+
+    padding: 7px 12px;
+
+    font-size: 0.39em;
+    line-height: 1.3;
+    text-align: center;
+    color: #54635B;
+}
+
+#fragilidad .rb-observacion strong {
+    color: #233C30;
+}
+
+
+/* =========================================
+   MENSAJE FINAL
+   ========================================= */
+
+#fragilidad .rb-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+
+    border-radius: 7px;
+    padding: 8px 14px;
+
+    font-family: Georgia, serif;
+    font-size: 0.55em;
+    line-height: 1.25;
+
+    text-align: center;
+}
+
+/* =========================================
+   14. SENSIBILIDAD Y CRUCES CRÍTICOS
+   ========================================= */
+
+.reveal #sensibilidad-criticos h2 {
+    font-size: 1.70em;
+    line-height: 1.10;
+    margin: 0 0 5px;
+}
+
+.reveal #sensibilidad-criticos .sc-subtitulo {
+    font-size: 0.50em;
+    line-height: 1.25;
+    color: #64736B;
+    margin: 0 0 10px;
+}
+
+/* DISTRIBUCIÓN GENERAL */
+
+#sensibilidad-criticos .sc-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#sensibilidad-criticos .sc-columnas {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* =========================================
+   PANELES PRINCIPALES
+   ========================================= */
+
+#sensibilidad-criticos .sc-panel {
+    display: flex;
+    flex-direction: column;
+
+    background: #FFFFFF;
+
+    border: 1px solid #DADFDA;
+    border-radius: 9px;
+
+    padding: 14px 16px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#sensibilidad-criticos .sc-panel-costes {
+    border-top: 4px solid #A7BCA8;
+}
+
+#sensibilidad-criticos .sc-panel-cruces {
+    border-top: 4px solid #B3A1D4;
+}
+
+#sensibilidad-criticos .sc-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.36em;
+    line-height: 1.25;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    color: #527B60;
+}
+
+#sensibilidad-criticos .sc-panel-cruces
+> .sc-etiqueta {
+    color: #79669D;
+}
+
+.reveal #sensibilidad-criticos .sc-panel h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 0.83em;
+    line-height: 1.2;
+    color: #233C30;
+    margin: 7px 0 5px;
+}
+
+.reveal #sensibilidad-criticos .sc-intro {
+    font-size: 0.40em;
+    line-height: 1.3;
+    color: #64736B;
+    margin: 0 0 10px;
+}
+
+/* =========================================
+   VARIACIÓN DE LOS COEFICIENTES
+   ========================================= */
+
+#sensibilidad-criticos .sc-parametros {
+    background: #F1F4EF;
+    border: 1px solid #DCE4D9;
+    border-radius: 7px;
+
+    padding: 7px 11px;
+}
+
+#sensibilidad-criticos .sc-parametros-fila {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 0.8fr)
+        minmax(0, 0.9fr)
+        minmax(0, 0.8fr);
+
+    align-items: center;
+    gap: 8px;
+
+    border-bottom: 1px solid #DCE4D9;
+    padding: 6px 0;
+
+    font-size: 0.46em;
+    line-height: 1.2;
+    text-align: center;
+    color: #233C30;
+}
+
+#sensibilidad-criticos
+.sc-parametros-fila:last-child {
+    border-bottom: none;
+}
+
+#sensibilidad-criticos
+.sc-parametros-fila > span:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+#sensibilidad-criticos
+.sc-parametros-cabecera {
+    font-size: 0.33em;
+    font-weight: 700;
+    color: #64736B;
+}
+
+#sensibilidad-criticos .sc-original {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #233C30;
+    color: #FFFFFF;
+
+    border-radius: 5px;
+    padding: 5px 7px;
+
+    font-weight: 700;
+}
+
+#sensibilidad-criticos .sc-variacion {
+    font-weight: 600;
+    color: #79669D;
+}
+
+#sensibilidad-criticos .sc-nota {
+    font-size: 0.31em;
+    line-height: 1.3;
+    color: #64736B;
+
+    margin: 6px 0;
+    text-align: center;
+}
+
+#sensibilidad-criticos
+.sc-etiqueta-resultados {
+    margin: 9px 0 5px;
+}
+
+/* =========================================
+   TABLA DE RESULTADOS
+   ========================================= */
+
+.reveal #sensibilidad-criticos .sc-tabla {
+    width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.40em;
+    line-height: 1.2;
+
+    margin: 0;
+    color: #233C30;
+}
+
+.reveal #sensibilidad-criticos
+.sc-tabla th,
+.reveal #sensibilidad-criticos
+.sc-tabla td {
+    border: none;
+    border-bottom: 1px solid #DCE4D9;
+
+    padding: 9px 6px;
+    text-align: center;
+}
+
+.reveal #sensibilidad-criticos
+.sc-tabla th:first-child,
+.reveal #sensibilidad-criticos
+.sc-tabla td:first-child {
+    text-align: left;
+    width: 49%;
+}
+
+.reveal #sensibilidad-criticos .sc-tabla th {
+    font-weight: 700;
+    color: #527B60;
+    background: #F7F8F5;
+}
+
+.reveal #sensibilidad-criticos
+.sc-tabla .sc-fila-final td {
+    background: #E5EDE1;
+    color: #233C30;
+    font-weight: 700;
+    border-bottom: none;
+}
+
+#sensibilidad-criticos
+.sc-fila-final td:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+#sensibilidad-criticos
+.sc-fila-final td:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+/* =========================================
+   CONCLUSIÓN DE SENSIBILIDAD
+   ========================================= */
+
+#sensibilidad-criticos
+.sc-resultado-sensibilidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: #EDF1EB;
+    border: 1px solid #DCE4D9;
+    border-radius: 7px;
+
+    padding: 11px 12px;
+    margin-top: auto;
+}
+
+#sensibilidad-criticos .sc-cifra-grande {
+    font-family: Georgia, serif;
+    font-size: 1.35em;
+    line-height: 1;
+
+    color: #233C30;
+    white-space: nowrap;
+}
+
+#sensibilidad-criticos .sc-resultado-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#sensibilidad-criticos
+.sc-resultado-texto strong {
+    font-size: 0.43em;
+    line-height: 1.2;
+    color: #233C30;
+}
+
+#sensibilidad-criticos
+.sc-resultado-texto > span {
+    font-size: 0.34em;
+    line-height: 1.3;
+    color: #54635B;
+}
+
+/* =========================================
+   GRAFO DE CRUCES CRÍTICOS
+   ========================================= */
+
+.reveal #sensibilidad-criticos .sc-grafo {
+    position: relative;
+
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+
+    aspect-ratio: 814 / 780;
+
+    margin: 0 auto;
+    overflow: visible;
+
+    flex-shrink: 0;
+}
+
+.reveal #sensibilidad-criticos .sc-grafo svg {
+    position: absolute;
+
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    overflow: visible;
+}
+
+/* LEYENDA DEL GRAFO */
+
+#sensibilidad-criticos .sc-leyenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin: 5px 0 8px;
+}
+
+#sensibilidad-criticos .sc-leyenda > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 0.32em;
+    line-height: 1.2;
+    color: #64736B;
+}
+
+#sensibilidad-criticos
+.sc-linea-disponible {
+    display: inline-block;
+
+    width: 20px;
+    height: 0;
+
+    border-top: 3px solid #527B60;
+}
+
+#sensibilidad-criticos
+.sc-linea-bloqueada {
+    display: inline-block;
+
+    width: 20px;
+    height: 0;
+
+    border-top: 3px dashed #B25849;
+}
+
+/* =========================================
+   CAMBIO DE GRADO
+   ========================================= */
+
+#sensibilidad-criticos .sc-grados {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        38px
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 9px;
+}
+
+#sensibilidad-criticos .sc-grado {
+    background: #EDF1EB;
+    border-radius: 6px;
+    padding: 8px 7px;
+
+    text-align: center;
+}
+
+#sensibilidad-criticos .sc-grado-cifra {
+    font-family: Georgia, serif;
+    font-size: 1.45em;
+    line-height: 1;
+
+    color: #233C30;
+    margin-bottom: 4px;
+}
+
+#sensibilidad-criticos .sc-grado > span {
+    display: block;
+
+    font-size: 0.34em;
+    line-height: 1.2;
+    color: #54635B;
+}
+
+#sensibilidad-criticos .sc-grado-final {
+    background: #F3E9E4;
+}
+
+#sensibilidad-criticos
+.sc-grado-final .sc-grado-cifra {
+    color: #914D40;
+}
+
+#sensibilidad-criticos
+.sc-grado-final > span {
+    color: #914D40;
+}
+
+#sensibilidad-criticos .sc-grado-flecha {
+    font-size: 1em;
+    line-height: 1;
+    text-align: center;
+    color: #8A72B8;
+}
+
+/* =========================================
+   JUSTIFICACIÓN MATEMÁTICA
+   ========================================= */
+
+#sensibilidad-criticos .sc-infactibilidad {
+    background: #F3E9E4;
+
+    border: 1px solid #E8DAD3;
+    border-left: 4px solid #B25849;
+    border-radius: 7px;
+
+    padding: 9px 10px;
+    margin-top: auto;
+
+    text-align: center;
+}
+
+#sensibilidad-criticos
+.sc-infactibilidad .sc-etiqueta {
+    color: #914D40;
+    font-size: 0.32em;
+}
+
+#sensibilidad-criticos .sc-formula {
+    font-size: 0.73em;
+    line-height: 1.4;
+    margin: 5px 0;
+    color: #914D40;
+}
+
+#sensibilidad-criticos
+.sc-formula .formula {
+    color: #914D40;
+}
+
+#sensibilidad-criticos
+.sc-infactibilidad > strong {
+    display: block;
+
+    font-size: 0.48em;
+    line-height: 1.3;
+    color: #914D40;
+}
+
+.reveal #sensibilidad-criticos
+.sc-infactibilidad > p {
+    font-size: 0.34em;
+    line-height: 1.3;
+    color: #914D40;
+
+    margin: 4px 0 0;
+}
+
+/* =========================================
+   MENSAJE FINAL
+   ========================================= */
+
+#sensibilidad-criticos .sc-mensaje {
+    background: #233C30;
+    color: #F5F2E9;
+
+    border-radius: 7px;
+    padding: 9px 14px;
+
+    font-family: Georgia, serif;
+    font-size: 0.55em;
+    line-height: 1.25;
+
+    text-align: center;
+}
+
+/* =========================================
+   DIAPOSITIVA 14 · CORRECCIÓN DEL GRAFO
+   Y EQUILIBRIO VERTICAL
+   ========================================= */
+
+/* Recuperar espacio entre los bloques */
+
+.reveal #sensibilidad-criticos .sc-layout {
+    gap: 10px !important;
+}
+
+.reveal #sensibilidad-criticos .sc-panel {
+    padding: 12px 15px !important;
+}
+
+/* GRAFO: recuperar altura y evitar recortes */
+
+.reveal #sensibilidad-criticos .sc-grafo {
+    position: relative !important;
+
+    width: 100% !important;
+    max-width: 430px !important;
+
+    height: 235px !important;
+    aspect-ratio: auto !important;
+
+    margin: 0 auto !important;
+
+    overflow: visible !important;
+    flex-shrink: 0 !important;
+}
+
+.reveal #sensibilidad-criticos .sc-grafo svg {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    transform: none !important;
+    overflow: visible !important;
+
+    margin: 0 !important;
+}
+
+/* Separación respecto a la leyenda */
+
+.reveal #sensibilidad-criticos .sc-leyenda {
+    margin: 8px 0 9px !important;
+}
+
+/* Recuperar altura de los indicadores */
+
+.reveal #sensibilidad-criticos .sc-grado {
+    padding: 7px !important;
+}
+
+.reveal #sensibilidad-criticos .sc-grados {
+    margin-bottom: 8px !important;
+}
+
+/* CENTRAR LA FÓRMULA MATEMÁTICA */
+
+.reveal #sensibilidad-criticos .sc-formula {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    margin: 6px auto !important;
+    text-align: center !important;
+}
+
+.reveal #sensibilidad-criticos .sc-formula .formula {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 100% !important;
+
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+.reveal #sensibilidad-criticos .sc-formula .katex-display,
+.reveal #sensibilidad-criticos .sc-formula .katex-display > .katex {
+    display: block !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+}
+
+/* Panel de infactibilidad */
+
+.reveal #sensibilidad-criticos .sc-infactibilidad {
+    padding: 9px 10px !important;
+}
+
+/* Franja inferior */
+
+.reveal #sensibilidad-criticos .sc-mensaje {
+    padding: 9px 14px !important;
+    margin-bottom: 0 !important;
+}
+
+/* =========================================
+   15. CONCLUSIONES Y APORTACIONES
+   ========================================= */
+
+.reveal #conclusiones {
+    color: #F5F2E9;
+    text-align: left;
+}
+
+.reveal #conclusiones .numero-seccion {
+    color: #B5C6B7;
+}
+
+.reveal #conclusiones h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 1.68em;
+    line-height: 1.12;
+
+    color: #F5F2E9;
+
+    margin: 0 0 8px;
+}
+
+.reveal #conclusiones .con-subtitulo {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.53em;
+    line-height: 1.3;
+
+    color: #CCD8CB;
+
+    margin: 0 0 20px;
+}
+
+/* =========================================
+   DISTRIBUCIÓN GENERAL
+   ========================================= */
+
+#conclusiones .con-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* =========================================
+   TRES APORTACIONES PRINCIPALES
+   ========================================= */
+
+#conclusiones .con-aportaciones {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+    align-items: stretch;
+}
+
+#conclusiones .con-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background: rgba(255, 255, 255, 0.065);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 4px solid #B3A1D4;
+    border-radius: 9px;
+
+    padding: 18px 20px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#conclusiones .con-tarjeta-robustez {
+    border-top-color: #DBA37B;
+}
+
+/* ICONOS */
+
+.reveal #conclusiones .con-icono {
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0 0 13px;
+}
+
+/* ETIQUETAS SUPERIORES */
+
+#conclusiones .con-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.35em;
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+
+    color: #B5C6B7;
+}
+
+/* CIFRAS Y PALABRAS PRINCIPALES */
+
+#conclusiones .con-cifra {
+    font-family: Georgia, serif;
+    font-size: 1.70em;
+    font-weight: 400;
+    line-height: 1.1;
+
+    color: #F5F2E9;
+
+    margin: 12px 0;
+}
+
+#conclusiones
+.con-tarjeta-robustez .con-cifra {
+    color: #E5BEA1;
+}
+
+/* TÍTULO DE CADA APORTACIÓN */
+
+#conclusiones .con-titulo-tarjeta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.49em;
+    line-height: 1.3;
+    font-weight: 700;
+
+    color: #F5F2E9;
+
+    margin: 0 0 8px;
+}
+
+/* DESCRIPCIÓN */
+
+.reveal #conclusiones .con-tarjeta > p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.43em;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #CCD8CB;
+
+    margin: 0;
+}
+
+/* =========================================
+   LIMITACIONES Y LÍNEAS FUTURAS
+   ========================================= */
+
+#conclusiones .con-perspectivas {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 25px;
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 8px;
+
+    padding: 16px 21px;
+}
+
+#conclusiones .con-perspectiva {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+#conclusiones .con-perspectiva:first-child {
+    border-right:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    padding-right: 20px;
+}
+
+#conclusiones
+.con-perspectiva .con-etiqueta {
+    color: #B3A1D4;
+    margin-bottom: 4px;
+}
+
+/* PUNTOS DE CADA BLOQUE */
+
+#conclusiones .con-punto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.43em;
+    line-height: 1.4;
+
+    color: #CCD8CB;
+}
+
+#conclusiones .con-punto-icono {
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+
+    background: #B3A1D4;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   FRASE FINAL
+   ========================================= */
+
+#conclusiones .con-cierre {
+    font-family: Georgia, serif;
+    font-size: 0.83em;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #F5F2E9;
+
+    text-align: center;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.22);
+
+    padding: 19px 35px 0;
+
+    margin-top: 1px;
+}
+
+/* =========================================
+   AGRADECIMIENTO
+   ========================================= */
+
+#conclusiones .con-gracias {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.43em;
+    line-height: 1.2;
+
+    color: #B5C6B7;
+
+    text-align: center;
+    margin: 0;
+}
