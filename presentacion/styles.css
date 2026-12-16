@@ -1654,3 +1654,1166 @@ body {
     font-size: 0.58em;
     color: #54635B;
 }
+
+
+
+/* =========================================
+   NUEVA PRESENTACIÓN - MOTIVACIÓN
+   ========================================= */
+
+.reveal .diapositiva-problema .problema-texto h2 {
+    font-size: 1.75em;
+    line-height: 1.12;
+    margin: 0 0 26px;
+}
+
+.reveal .diapositiva-problema .problema-paso {
+    margin-bottom: 17px;
+}
+
+.reveal .diapositiva-problema .problema-paso p {
+    font-size: 0.69em;
+    line-height: 1.4;
+}
+
+.reveal .diapositiva-problema .pregunta-problema {
+    margin-top: 15px;
+    font-size: 0.79em;
+    padding: 18px 22px;
+}
+
+
+
+/* =========================================
+   ARTÍCULO CIENTÍFICO Y APORTACIÓN PROPIA
+   ========================================= */
+
+.reveal .diapositiva-articulo h2 {
+    font-size: 1.85em;
+    margin-bottom: 28px;
+}
+
+.articulo-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 55px minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.articulo-origen,
+.articulo-aportaciones {
+    box-sizing: border-box;
+    padding: 24px 28px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+.articulo-origen {
+    background: #EDF1EB;
+}
+
+.articulo-aportaciones {
+    background: #FFFFFF;
+    border-top: 4px solid var(--lavanda);
+}
+
+.articulo-etiqueta {
+    font-size: 0.44em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--verde);
+    margin-bottom: 18px;
+}
+
+.articulo-grafo {
+    display: block;
+    width: 100%;
+    height: 125px;
+    margin: 0 auto;
+}
+
+.articulo-esquema {
+    font-size: 0.35em;
+    color: #64736B;
+    text-align: center;
+    margin: 3px 0 15px;
+}
+
+.reveal .articulo-origen h3 {
+    font-family: Georgia, serif;
+    font-size: 0.93em;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--bosque);
+    margin: 10px 0;
+}
+
+.reveal .articulo-referencia {
+    font-size: 0.55em;
+    color: var(--verde);
+    margin: 8px 0;
+}
+
+.articulo-separador {
+    width: 55px;
+    height: 2px;
+    background: var(--salvia);
+    margin: 20px 0;
+}
+
+.reveal .articulo-descripcion {
+    font-size: 0.65em;
+    line-height: 1.5;
+    color: #54635B;
+    margin: 0;
+}
+
+.articulo-flecha {
+    align-self: center;
+    text-align: center;
+    font-size: 2em;
+    color: #8A72B8;
+}
+
+.aportacion {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+    align-items: start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.aportacion:last-child {
+    border-bottom: none;
+}
+
+.aportacion-numero {
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    color: #8A72B8;
+    line-height: 1.2;
+}
+
+.reveal .aportacion h4 {
+    color: var(--bosque);
+    font-size: 0.68em;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.reveal .aportacion p {
+    font-size: 0.56em;
+    color: #64736B;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.articulo-mensaje {
+    margin-top: 24px;
+    padding: 15px 20px;
+    background: var(--bosque);
+    color: var(--crema);
+    border-radius: 7px;
+    font-family: Georgia, serif;
+    font-size: 0.79em;
+    text-align: center;
+    line-height: 1.4;
+}
+
+
+/* ICONOS DE LA MOTIVACIÓN */
+
+.problema-icono {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #E9EFE8;
+    border-radius: 12px;
+}
+
+.problema-icono svg {
+    display: block;
+    width: 42px;
+    height: 42px;
+}
+
+.reveal .diapositiva-problema .problema-paso {
+    align-items: center;
+    gap: 18px;
+}
+
+
+
+/* =========================================
+   ARTÍCULO ORIGINAL - SEGUNDA VERSIÓN
+   ========================================= */
+
+.reveal .articulo-v2 h2 {
+    font-size: 1.8em;
+    margin-bottom: 18px;
+}
+
+.articulo-cita {
+    background: #EDF1EB;
+    border-left: 4px solid var(--verde);
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+}
+
+.reveal .articulo-cita h3 {
+    font-family: Georgia, serif;
+    font-size: 0.88em;
+    font-style: italic;
+    color: var(--bosque);
+    margin: 0 0 5px;
+}
+
+.reveal .articulo-cita p {
+    font-size: 0.52em;
+    color: #64736B;
+    margin: 0;
+}
+
+.articulo-v2 .articulo-layout {
+    grid-template-columns:
+        minmax(0, 1fr) 45px minmax(0, 1.15fr);
+    gap: 16px;
+}
+
+.articulo-v2 .articulo-origen,
+.articulo-v2 .articulo-aportaciones {
+    padding: 18px 22px;
+}
+
+.articulo-v2 .articulo-origen {
+    background: #FFFFFF;
+}
+
+.articulo-v2 .articulo-etiqueta {
+    margin-bottom: 10px;
+}
+
+/* Imagen extraída del artículo */
+
+.reveal .articulo-imagen-original {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.reveal .articulo-pie-imagen {
+    text-align: center;
+    font-size: 0.35em;
+    color: #64736B;
+    margin: 5px 0 12px;
+}
+
+/* Función objetivo original */
+
+.articulo-objetivo {
+    padding: 10px 12px;
+    background: #EDF1EB;
+    border-radius: 7px;
+}
+
+.articulo-objetivo .formula {
+    font-size: 0.9em;
+}
+
+.articulo-objetivo .katex-display,
+.articulo-objetivo .katex-display > .katex {
+    text-align: center;
+}
+
+.reveal .articulo-objetivo p {
+    font-size: 0.49em;
+    line-height: 1.4;
+    text-align: center;
+    color: #54635B;
+    margin: 7px 0 0;
+}
+
+/* Conceptos matemáticos */
+
+.articulo-conceptos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.articulo-conceptos span {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #E8ECE3;
+    color: var(--bosque);
+    font-size: 0.43em;
+}
+
+/* Desarrollo propio */
+
+.articulo-v2 .aportacion {
+    padding: 12px 0;
+    gap: 12px;
+}
+
+.articulo-v2 .aportacion h4 {
+    font-size: 0.65em;
+}
+
+.articulo-v2 .aportacion p {
+    font-size: 0.53em;
+}
+
+/* Metodología en dos etapas */
+
+.articulo-etapas {
+    display: grid;
+    grid-template-columns: 1fr 50px 1fr;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 12px 22px;
+
+    background: var(--bosque);
+    color: var(--crema);
+    border-radius: 8px;
+}
+
+.articulo-etapa {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 0.7em;
+}
+
+.articulo-etapa small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 0.6em;
+    letter-spacing: 2px;
+    color: var(--salvia);
+    margin-bottom: 5px;
+}
+
+.articulo-etapa-flecha {
+    text-align: center;
+    color: var(--lavanda);
+    font-size: 1.2em;
+}
+
+
+/* CENTRAR FUNCIÓN OBJETIVO DEL ARTÍCULO */
+
+.reveal .articulo-objetivo .formula {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.reveal .articulo-objetivo .katex-display {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+}
+
+.reveal .articulo-objetivo .katex-display > .katex {
+    text-align: center;
+}
+
+
+/* AMPLIAR EL GRAFO ORIGINAL */
+
+.reveal .articulo-imagen-original {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.articulo-v2 .articulo-origen {
+    padding: 14px 20px;
+}
+
+.reveal .articulo-pie-imagen {
+    margin: 3px 0 8px;
+}
+
+.articulo-objetivo {
+    padding: 8px 12px;
+}
+
+.articulo-v2 .articulo-etapas {
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   CONSTRUCCIÓN DE LOS NODOS TERRITORIALES
+   ========================================= */
+
+.territorio-proceso {
+    margin-bottom: 10px;
+}
+
+.territorio-etiqueta {
+    font-size: 0.43em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--verde);
+    margin-bottom: 12px;
+}
+
+.territorio-cifra {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+
+    font-family: Georgia, serif;
+    font-size: 2.1em;
+    line-height: 1.1;
+
+    color: var(--bosque);
+}
+
+.territorio-cifra span {
+    font-size: 0.47em;
+}
+
+.reveal .territorio-descripcion {
+    margin: 8px 0 0;
+
+    font-size: 0.60em;
+    line-height: 1.4;
+
+    color: #64736B;
+}
+
+.territorio-flecha {
+    text-align: center;
+    font-size: 1em;
+    line-height: 1;
+    color: #8A72B8;
+    margin: 12px 0;
+}
+
+.territorio-metodo {
+    background: #EDF1EB;
+    border-left: 4px solid var(--lavanda);
+    border-radius: 7px;
+    padding: 14px 18px;
+}
+
+.reveal .territorio-metodo h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.65em;
+    font-weight: 600;
+    color: var(--bosque);
+    margin: 0 0 7px;
+}
+
+.reveal .territorio-metodo p {
+    font-size: 0.57em;
+    line-height: 1.4;
+    color: #54635B;
+    margin: 0;
+}
+
+/* AJUSTE DE CONTROLES */
+
+.reveal .layout-mapa .panel-controles {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.reveal .layout-mapa .leyenda-nodos {
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.reveal .layout-mapa .leyenda-item {
+    font-size: 0.52em;
+    margin-bottom: 6px;
+}
+
+/* FUENTE CARTOGRÁFICA */
+
+.reveal .fuente-territorio {
+    font-size: 0.38em;
+    line-height: 1.4;
+    color: #64736B;
+    margin: 12px 0 0;
+}
+
+
+/* =========================================
+   AJUSTE DE ALTURA - NODOS TERRITORIALES
+   ========================================= */
+
+.reveal .layout-mapa {
+    align-items: start;
+    gap: 30px;
+}
+
+.territorio-proceso {
+    margin-bottom: 5px;
+}
+
+.territorio-etiqueta {
+    font-size: 0.40em;
+    margin-bottom: 8px;
+}
+
+.territorio-cifra {
+    font-size: 1.7em;
+    line-height: 1;
+    gap: 10px;
+}
+
+.territorio-cifra span {
+    font-size: 0.52em;
+}
+
+.reveal .territorio-descripcion {
+    font-size: 0.55em;
+    line-height: 1.3;
+    margin: 5px 0 0;
+}
+
+.territorio-flecha {
+    font-size: 0.75em;
+    line-height: 1;
+    margin: 5px 0;
+}
+
+.territorio-metodo {
+    padding: 10px 14px;
+}
+
+.reveal .territorio-metodo h4 {
+    font-size: 0.60em;
+    margin: 0 0 4px;
+}
+
+.reveal .territorio-metodo p {
+    font-size: 0.52em;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.reveal .layout-mapa .panel-controles {
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+.reveal .layout-mapa .leyenda-nodos {
+    padding-top: 8px;
+    margin-top: 5px;
+}
+
+.reveal .layout-mapa .leyenda-item {
+    font-size: 0.47em;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.reveal .fuente-territorio {
+    font-size: 0.35em;
+    line-height: 1.3;
+    margin: 7px 0 0;
+}
+
+.reveal .layout-mapa .columna-mapa {
+    align-self: center;
+}
+
+
+
+/* =========================================
+   GENERACIÓN DE CORREDORES CANDIDATOS
+   ========================================= */
+
+.reveal #corredores h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.reveal #corredores .layout-visual {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    align-items: center;
+    gap: 30px;
+}
+
+/* SUPERFICIE DE RESISTENCIA */
+
+.corredor-metodo {
+    background: #EDF1EB;
+    border-radius: 8px;
+    border-left: 4px solid var(--salvia);
+    padding: 14px 18px;
+}
+
+.reveal .corredor-metodo h4,
+.reveal .corredor-dijkstra h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 0.72em;
+    line-height: 1.2;
+    color: var(--bosque);
+    margin: 0 0 7px;
+}
+
+.reveal .corredor-metodo p,
+.reveal .corredor-dijkstra p {
+    font-size: 0.56em;
+    line-height: 1.35;
+    color: #64736B;
+    margin: 0;
+}
+
+/* VALORES DE RESISTENCIA */
+
+.resistencia-leyenda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    margin-top: 13px;
+}
+
+.resistencia-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.49em;
+    color: var(--bosque);
+}
+
+.resistencia-color {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+.resistencia-item strong {
+    margin-left: auto;
+    font-size: 1.05em;
+}
+
+.resistencia-nota {
+    font-size: 0.40em;
+    line-height: 1.3;
+    color: #64736B;
+    border-top: 1px solid #D0DACD;
+    padding-top: 8px;
+    margin-top: 12px;
+}
+
+/* FLECHAS DEL PROCESO */
+
+.corredor-flecha {
+    text-align: center;
+    color: #8A72B8;
+    font-size: 0.78em;
+    line-height: 1;
+    margin: 6px 0;
+}
+
+/* ALGORITMO DE DIJKSTRA */
+
+.corredor-dijkstra {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 15px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.dijkstra-icono {
+    display: block;
+    width: 90px;
+    height: 90px;
+}
+
+.corredor-dijkstra small {
+    display: block;
+    font-size: 0.35em;
+    color: #64736B;
+    margin-top: 6px;
+}
+
+/* CORREDORES CANDIDATOS */
+
+.corredor-resultados {
+    padding-top: 2px;
+}
+
+.corredor-resultado-principal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--bosque);
+}
+
+.corredor-resultado-principal > span {
+    font-family: Georgia, serif;
+    font-size: 2.2em;
+    line-height: 1;
+}
+
+.corredor-resultado-principal strong {
+    display: block;
+    font-size: 0.65em;
+}
+
+.corredor-resultado-principal small {
+    display: block;
+    font-size: 0.45em;
+    color: #64736B;
+    margin-top: 3px;
+}
+
+/* CRUCES CON INFRAESTRUCTURAS */
+
+.corredor-cruces {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.cruce-indicador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #EDF1EB;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+.cruce-indicador strong {
+    font-family: Georgia, serif;
+    font-size: 1.35em;
+    font-weight: normal;
+    line-height: 1;
+    color: var(--bosque);
+}
+
+.cruce-indicador span {
+    font-size: 0.43em;
+    line-height: 1.3;
+}
+
+.cruce-autovia {
+    background: #F1E8DF;
+}
+
+.cruce-autovia strong {
+    color: #B4571B;
+}
+
+/* TAMAÑO DEL MAPA */
+
+.reveal #corredores .lienzo-mapa {
+    position: relative;
+    width: 475px;
+    height: 455px;
+    max-height: none;
+    margin: 0 auto;
+    align-self: center;
+}
+
+
+.reveal #corredores .lienzo-mapa img,
+.reveal #corredores .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+}
+
+/* MENSAJE INFERIOR */
+
+.corredor-mensaje {
+    background: var(--bosque);
+    color: var(--crema);
+    font-family: Georgia, serif;
+    text-align: center;
+    font-size: 0.70em;
+    line-height: 1.35;
+    border-radius: 7px;
+    padding: 12px 18px;
+    margin-top: 14px;
+}
+
+.corredor-mensaje span {
+    display: inline-block;
+    color: var(--lavanda);
+    margin: 0 15px;
+}
+
+
+
+/* =========================================
+   REPRESENTACIÓN MATEMÁTICA DE LA RED
+   ========================================= */
+
+.reveal #representacion-grafo h2 {
+    font-size: 1.8em;
+    line-height: 1.15;
+    margin: 0 0 18px;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.grafo-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.grafo-informacion {
+    min-width: 0;
+}
+
+/* DEFINICIÓN DEL GRAFO */
+
+.grafo-definicion {
+    font-family: Georgia, serif;
+    font-size: 1.8em;
+    line-height: 1.1;
+    color: var(--crema);
+    margin-bottom: 15px;
+}
+
+/* CONJUNTOS V Y E */
+
+.grafo-conjuntos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.grafo-conjunto {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-top: 3px solid var(--lavanda);
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+.grafo-conjunto-cifra {
+    font-family: Georgia, serif;
+    font-size: 1.9em;
+    line-height: 1;
+    color: var(--lavanda);
+}
+
+.grafo-conjunto-titulo {
+    font-size: 0.63em;
+    font-weight: 600;
+    color: var(--crema);
+    margin-top: 7px;
+}
+
+.grafo-conjunto-descripcion {
+    font-size: 0.48em;
+    color: var(--salvia);
+    margin-top: 5px;
+}
+
+/* PARÁMETROS */
+
+.grafo-etiqueta {
+    font-size: 0.42em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--salvia);
+    margin-bottom: 9px;
+}
+
+.grafo-parametro {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.grafo-parametro:last-child {
+    border-bottom: none;
+}
+
+.grafo-parametro > .formula {
+    font-size: 0.95em;
+    color: var(--lavanda);
+    text-align: center;
+}
+
+.grafo-parametro > div {
+    font-size: 0.60em;
+    line-height: 1.3;
+    color: var(--crema);
+}
+
+/* GRAFO ANIMADO */
+
+#representacion-grafo .grafo-visualizacion {
+    min-width: 0;
+    align-self: center;
+    padding-top: 0;
+    margin-top: -20px;
+}
+
+
+.reveal #representacion-grafo .lienzo-mapa {
+    position: relative;
+    width: 376px;
+    height: 360px;
+    margin: 0 auto;
+}
+
+.reveal #representacion-grafo .lienzo-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.grafo-pie {
+    font-size: 0.45em;
+    color: var(--salvia);
+    text-align: center;
+    margin-top: 5px;
+}
+
+/* BLOQUE INFERIOR: COSTE INDIVIDUAL */
+
+.grafo-coste {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.045);
+}
+
+.grafo-coste-formula {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25em;
+    line-height: 1.2;
+    color: var(--crema);
+    margin-bottom: 12px;
+}
+
+.grafo-coste-formula .katex-display {
+    margin: 0;
+}
+
+.grafo-coste-parametros {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.grafo-coste-parametro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 5px 10px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.grafo-coste-parametro:last-child {
+    border-right: none;
+}
+
+.grafo-coste-parametro .formula {
+    font-size: 0.8em;
+    color: var(--lavanda);
+}
+
+.grafo-coste-parametro > span:last-child {
+    font-size: 0.48em;
+    color: var(--crema);
+}
+
+.grafo-coste-nota {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.40em;
+    line-height: 1.3;
+    color: var(--salvia);
+}
+
+/* CORRECCIÓN DEL COLOR DE LAS FÓRMULAS */
+
+.reveal #representacion-grafo .formula,
+.reveal #representacion-grafo .katex,
+.reveal #representacion-grafo .katex-display {
+    color: #F5F2E9 !important;
+}
+
+.reveal #representacion-grafo .grafo-parametro .katex,
+.reveal #representacion-grafo .grafo-coste-parametro .katex {
+    color: #B7A7D5 !important;
+}
+
+/* Evitar saltos de línea en V y E */
+
+.grafo-conjunto-titulo .formula,
+.grafo-conjunto-titulo .katex-display {
+    display: inline-block !important;
+    margin: 0 !important;
+}
+
+
+/* =========================================
+   AJUSTE FINAL - REPRESENTACIÓN MATEMÁTICA
+   ========================================= */
+
+.reveal #representacion-grafo h2 {
+    font-size: 1.8em;
+    margin-bottom: 12px;
+}
+
+#representacion-grafo .grafo-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 30px;
+}
+
+/* Definición G = (V,E) */
+
+#representacion-grafo .grafo-definicion {
+    font-size: 1.35em;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+#representacion-grafo .grafo-definicion .katex-display {
+    margin: 0;
+    text-align: left;
+}
+
+/* Tarjetas de nodos y aristas */
+
+#representacion-grafo .grafo-conjuntos {
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#representacion-grafo .grafo-conjunto {
+    padding: 8px 15px;
+}
+
+#representacion-grafo .grafo-conjunto-cifra {
+    font-size: 1.65em;
+}
+
+#representacion-grafo .grafo-conjunto-titulo {
+    font-size: 0.58em;
+    margin-top: 4px;
+}
+
+#representacion-grafo .grafo-conjunto-descripcion {
+    margin-top: 3px;
+    font-size: 0.44em;
+}
+
+/* Parámetros */
+
+#representacion-grafo .grafo-etiqueta {
+    margin-bottom: 6px;
+    font-size: 0.40em;
+}
+
+#representacion-grafo .grafo-parametro {
+    padding: 5px 0;
+    gap: 10px;
+}
+
+#representacion-grafo .grafo-parametro .katex-display {
+    margin: 0;
+}
+
+#representacion-grafo .grafo-parametro > .formula {
+    font-size: 0.85em;
+}
+
+#representacion-grafo .grafo-parametro > div {
+    font-size: 0.55em;
+}
+
+/* Grafo más grande */
+
+.reveal #representacion-grafo .lienzo-mapa {
+    width: 390px;
+    height: 374px;
+    margin: 0 auto;
+}
+
+#representacion-grafo .grafo-pie {
+    margin-top: 5px;
+    margin-bottom: 12px;
+    font-size: 0.42em;
+    text-align: center;
+}
+
+/* Bloque inferior del coste */
+
+#representacion-grafo .grafo-coste {
+    margin-top: 10px;
+    padding: 10px 18px;
+}
+
+#representacion-grafo .grafo-coste-formula {
+    font-size: 1.1em;
+    margin-bottom: 6px;
+}
+
+#representacion-grafo .grafo-coste-parametros {
+    gap: 10px;
+}
+
+#representacion-grafo .grafo-coste-parametro {
+    padding: 3px 6px;
+}
+
+#representacion-grafo .grafo-coste-parametro .katex-display {
+    margin: 0;
+}
+
+#representacion-grafo .grafo-coste-nota {
+    margin-top: 6px;
+    font-size: 0.36em;
+}

@@ -1259,32 +1259,32 @@ function dibujarCorredores() {
     )).join(""));
 
 
-    // Puntos que circulan por las autovías
+    // Puntos que circulan por algunos corredores candidatos
 
-    let trafico = "";
+let trafico = "";
 
-    DATOS.rutas.forEach(ruta => {
+ids
+    .filter((_, i) => i % 4 === 0)   // usa solo algunos para no saturar
+    .forEach((id, i) => {
+
+        const ruta = DATOS.corredores[id].trazado;
 
         const idaVuelta = ruta.concat(
             ruta.slice(0, -1).reverse()
         );
 
         const segundos = Math.max(
-            14, Math.round(longitud(ruta) / 22)
+            10, Math.round(longitud(ruta) / 18)
         );
 
-        [0.1, 0.45, 0.8].forEach(parte => {
-
-            trafico += puntoMovil(
-                idaVuelta,
-                segundos,
-                (segundos * parte).toFixed(1),
-                4,
-                "#FFFFFF",
-                "none"
-            );
-
-        });
+        trafico += puntoMovil(
+            idaVuelta,
+            segundos,
+            (i * 1.8).toFixed(1),
+            3.5,
+            "#FFFFFF",
+            COLOR.bosque
+        );
 
     });
 
@@ -1305,7 +1305,8 @@ function dibujarCorredores() {
 
     ).join("");
 
-    pintar("svg-trafico", trafico + nombres);
+    pintar("svg-movimiento", trafico);
+    pintar("svg-trafico", nombres);
 
 
     // Nombres de los hábitats
