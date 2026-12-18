@@ -2379,1955 +2379,1050 @@
      11. RESULTADOS. COMPARACIÓN DE COSTES
      ========================================= -->
 
+
 <section id="resultados-costes">
 
     <div class="numero-seccion">
-        10 / RESULTADOS · MODELOS I Y II
+        10 / RESULTADOS · MODELOS I, II Y III
     </div>
 
-    <h2>Coste óptimo y exigencia de conectividad</h2>
+    <h2>Comparación de las soluciones óptimas</h2>
 
-    <div class="rc-layout">
+    <div class="rc3-controls">
 
-        <!-- SOLUCIONES GEOGRÁFICAS -->
-
-        <div class="rc-redes">
-
-            <!-- L = 3 -->
-
-            <div class="rc-red">
-
-                <div class="rc-red-titulo">
-                    L = 3
-                </div>
-
-                <div class="rc-red-contenido">
-
-                    <div class="lienzo-mapa">
-
-                        <img src="assets/mapa_habitats.png"
-                             alt="Hábitats del ámbito de estudio">
-
-                        <svg id="svg-red-l3"
-                             viewBox="0 0 814 780">
-                        </svg>
-
-                    </div>
-
-                    <div class="rc-datos">
-
-                        <div class="rc-etiqueta">
-                            COSTE ÓPTIMO
-                        </div>
-
-                        <div class="rc-coste">
-                            388
-                        </div>
-
-                        <div class="rc-unidades">
-                            Unidades de coste
-                        </div>
-
-                        <div class="rc-linea"></div>
-
-                        <div class="rc-indicador">
-                            <strong>13</strong>
-                            corredores
-                        </div>
-
-                        <div class="rc-indicador">
-                            <strong>263 km</strong>
-                            longitud física
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- L = 4 -->
-
-            <div class="rc-red">
-
-                <div class="rc-red-titulo">
-                    L = 4
-                </div>
-
-                <div class="rc-red-contenido">
-
-                    <div class="lienzo-mapa">
-
-                        <img src="assets/mapa_habitats.png"
-                             alt="Hábitats del ámbito de estudio">
-
-                        <svg id="svg-red-l4"
-                             viewBox="0 0 814 780">
-                        </svg>
-
-                    </div>
-
-                    <div class="rc-datos">
-
-                        <div class="rc-etiqueta">
-                            COSTE ÓPTIMO
-                        </div>
-
-                        <div class="rc-coste">
-                            650
-                        </div>
-
-                        <div class="rc-unidades">
-                            Unidades de coste
-                        </div>
-
-                        <div class="rc-linea"></div>
-
-                        <div class="rc-indicador">
-                            <strong>16</strong>
-                            corredores
-                        </div>
-
-                        <div class="rc-indicador">
-                            <strong>460 km</strong>
-                            longitud física
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div class="rc3-choice">
+            <span>Grado mínimo</span>
+            <button type="button" class="rc3-button activo"
+                    data-rc3-l="3" aria-pressed="true">L = 3</button>
+            <button type="button" class="rc3-button"
+                    data-rc3-l="4" aria-pressed="false">L = 4</button>
         </div>
 
-        <div class="rc-mapas-pie">
+        <div class="rc3-choice">
+            <label for="rc3-budget">Presupuesto (solo III)</label>
 
-            Soluciones óptimas del modelo II ·
-            Corredores seleccionados en morado
-
+            <select id="rc3-budget">
+                <option value="400">400 ud.</option>
+                <option value="450">450 ud.</option>
+                <option value="500">500 ud.</option>
+                <option value="550">550 ud.</option>
+                <option value="600">600 ud.</option>
+                <option value="650">650 ud.</option>
+                <option value="700" selected>700 ud.</option>
+                <option value="750">750 ud.</option>
+                <option value="800">800 ud.</option>
+                <option value="850">850 ud.</option>
+                <option value="900">900 ud.</option>
+                <option value="950">950 ud.</option>
+            </select>
         </div>
 
-        <!-- COMPARACIÓN ECONÓMICA -->
-
-        <div class="rc-comparacion">
-
-            <div class="rc-comparacion-cabecera">
-
-                <div class="rc-etiqueta">
-                    COMPARACIÓN ECONÓMICA ENTRE MODELOS
-                </div>
-
-                <div class="rc-leyenda">
-
-                    <span class="rc-leyenda-item">
-
-                        <span class="rc-color-individual"></span>
-                        Modelo I
-
-                    </span>
-
-                    <span class="rc-leyenda-item">
-
-                        <span class="rc-color-compartido"></span>
-                        Modelo II
-
-                    </span>
-
-                </div>
-
-            </div>
-
-            <div class="rc-comparacion-grid">
-
-                <!-- COMPARACIÓN L = 3 -->
-
-                <div class="rc-grupo-barras">
-
-                    <div class="rc-grado">
-                        L = 3
-                    </div>
-
-                    <div class="rc-fila-barra">
-
-                        <div class="rc-barra rc-barra-individual"
-                             style="width: 43.11%;">
-                        </div>
-
-                        <span>388</span>
-
-                    </div>
-
-                    <div class="rc-fila-barra">
-
-                        <div class="rc-barra rc-barra-compartida"
-                             style="width: 43.11%;">
-                        </div>
-
-                        <span>388</span>
-
-                    </div>
-
-                    <div class="rc-comparacion-nota">
-                        Ambos modelos seleccionan la misma red.
-                    </div>
-
-                </div>
-
-                <!-- COMPARACIÓN L = 4 -->
-
-                <div class="rc-grupo-barras">
-
-                    <div class="rc-grado">
-                        L = 4
-                    </div>
-
-                    <div class="rc-fila-barra">
-
-                        <div class="rc-barra rc-barra-individual"
-                             style="width: 89.11%;">
-                        </div>
-
-                        <span>802</span>
-
-                    </div>
-
-                    <div class="rc-fila-barra">
-
-                        <div class="rc-barra rc-barra-compartida"
-                             style="width: 72.22%;">
-                        </div>
-
-                        <span>650</span>
-
-                    </div>
-
-                    <div class="rc-comparacion-nota">
-                        La reformulación modifica la solución óptima.
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="rc-criterio">
-
-                Ambas soluciones evaluadas con el mismo
-                criterio de coste físico, sin duplicidades.
-
-            </div>
-
-        </div>
-
-        <!-- PRINCIPALES RESULTADOS -->
-
-        <div class="rc-conclusiones">
-
-            <div class="rc-conclusion">
-
-                <div class="rc-porcentaje">
-                    +68 %
-                </div>
-
-                <div class="rc-conclusion-texto">
-
-                    <strong>Mayor exigencia de conectividad</strong>
-
-                    <span>
-                        Incremento del coste al pasar de L = 3 a L = 4.
-                    </span>
-
-                </div>
-
-            </div>
-
-            <div class="rc-conclusion rc-conclusion-ahorro">
-
-                <div class="rc-porcentaje">
-                    −19 %
-                </div>
-
-                <div class="rc-conclusion-texto">
-
-                    <strong>Ahorro mediante costes compartidos</strong>
-
-                    <span>
-                        Reducción del coste con el modelo II para L = 4.
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- MENSAJE FINAL -->
-
-        <div class="rc-mensaje">
-
-            La reformulación del coste permite obtener
-            redes físicamente más eficientes.
-
+        <div class="rc3-choice">
+            <button type="button" class="rc3-button activo"
+                    data-rc3-view="map" aria-pressed="true">Mapa</button>
+            <button type="button" class="rc3-button"
+                    data-rc3-view="graph" aria-pressed="false">Grafo</button>
         </div>
 
     </div>
 
-    <!-- NOTAS DEL PRESENTADOR -->
+    <div class="rc3-grid">
+
+        <!-- MODELO I -->
+
+        <article class="rc3-card rc3-m1">
+
+            <div class="rc3-model">Modelo I</div>
+            <div class="rc3-sub">Min. coste individual</div>
+
+            <div class="lienzo-mapa rc3-map">
+                <img src="assets/mapa_habitats.png" alt="Hábitats">
+                <svg id="rc3-svg-1" viewBox="0 0 814 780"></svg>
+                <div class="rc3-no-solution" hidden>
+                    Sin solución factible
+                </div>
+            </div>
+
+            <div class="rc3-objective">
+                <span>Valor óptimo del objetivo</span>
+                <strong id="rc3-obj-1"></strong>
+                <small>unidades de coste</small>
+            </div>
+
+            <div class="rc3-metrics">
+                <div>
+                    <span>Corredores</span>
+                    <strong id="rc3-n-1"></strong>
+                </div>
+                <div>
+                    <span>Coste físico (ud.)</span>
+                    <strong id="rc3-cost-1"></strong>
+                </div>
+                <div>
+                    <span>Beneficio relativo</span>
+                    <strong id="rc3-benefit-1"></strong>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- MODELO II -->
+
+        <article class="rc3-card rc3-m2">
+
+            <div class="rc3-model">Modelo II</div>
+            <div class="rc3-sub">Min. coste físico sin duplicidades</div>
+
+            <div class="lienzo-mapa rc3-map">
+                <img src="assets/mapa_habitats.png" alt="Hábitats">
+                <svg id="rc3-svg-2" viewBox="0 0 814 780"></svg>
+                <div class="rc3-no-solution" hidden>
+                    Sin solución factible
+                </div>
+            </div>
+
+            <div class="rc3-objective">
+                <span>Valor óptimo del objetivo</span>
+                <strong id="rc3-obj-2"></strong>
+                <small>unidades de coste</small>
+            </div>
+
+            <div class="rc3-metrics">
+                <div>
+                    <span>Corredores</span>
+                    <strong id="rc3-n-2"></strong>
+                </div>
+                <div>
+                    <span>Coste físico (ud.)</span>
+                    <strong id="rc3-cost-2"></strong>
+                </div>
+                <div>
+                    <span>Beneficio relativo</span>
+                    <strong id="rc3-benefit-2"></strong>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- MODELO III -->
+
+        <article class="rc3-card rc3-m3">
+
+            <div class="rc3-model">Modelo III</div>
+            <div class="rc3-sub">Máx. beneficio con presupuesto</div>
+
+            <div class="lienzo-mapa rc3-map">
+                <img src="assets/mapa_habitats.png" alt="Hábitats">
+                <svg id="rc3-svg-3" viewBox="0 0 814 780"></svg>
+                <div class="rc3-no-solution" hidden>
+                    Sin solución factible
+                </div>
+            </div>
+
+            <div class="rc3-objective">
+                <span>Valor óptimo del objetivo</span>
+                <strong id="rc3-obj-3"></strong>
+                <small>puntos de beneficio</small>
+            </div>
+
+            <div class="rc3-metrics">
+                <div>
+                    <span>Corredores</span>
+                    <strong id="rc3-n-3"></strong>
+                </div>
+                <div>
+                    <span>Coste físico (ud.)</span>
+                    <strong id="rc3-cost-3"></strong>
+                </div>
+                <div>
+                    <span>Beneficio relativo</span>
+                    <strong id="rc3-benefit-3"></strong>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="rc3-summary" aria-live="polite">
+        <div id="rc3-summary12"></div>
+        <div id="rc3-summary23"></div>
+    </div>
+
+    <div class="rc3-note">
+        Coste físico sin duplicidades ·
+        Beneficio relativo al máximo de referencia (2.025,89) ·
+        Escenarios precalculados
+    </div>
 
     <aside class="notes">
 
-        <p>[1:00] SIN CLICS.</p>
-
         <p>
-            Una vez formulados los modelos, analizamos
-            cómo cambia la solución al aumentar las
-            exigencias de conectividad.
+            Una vez resueltos los tres modelos, podemos comparar
+            las redes seleccionadas bajo una misma exigencia de
+            conectividad.
         </p>
 
         <p>
-            En el modelo II, para L igual a 3,
-            obtenemos una red de 13 corredores,
-            263 kilómetros de longitud física
-            y un coste de 388 unidades.
+            Para L igual a tres, los modelos I y II seleccionan
+            los mismos trece corredores, aunque el valor de sus
+            funciones objetivo es diferente por la forma de
+            contabilizar el coste.
         </p>
 
         <p>
-            Al aumentar L a 4, seleccionamos
-            16 corredores y el coste asciende a 650.
-            Esto supone un incremento aproximado
-            del 68 por ciento.
+            Con el Modelo III y un presupuesto de 700 unidades,
+            obtenemos veinte corredores y un 84,4% del beneficio
+            de referencia, con un coste físico de 688,15.
         </p>
 
         <p>
-            También comparamos las soluciones
-            de los modelos I y II utilizando
-            el mismo criterio de coste físico.
-        </p>
-
-        <p>
-            Para L igual a 3, ambos modelos
-            seleccionan la misma red.
-        </p>
-
-        <p>
-            Sin embargo, para L igual a 4,
-            la solución del modelo I tiene
-            un coste físico de 802 unidades,
-            frente a las 650 del modelo II.
-        </p>
-
-        <p>
-            Esto supone un ahorro aproximado
-            del 19 por ciento gracias a la
-            reformulación de los costes compartidos.
-        </p>
-
-        <p>
-            Los costes se expresan en unidades
-            hipotéticas, no en euros.
+            Al aumentar L a cuatro, los modelos de minimización
+            seleccionan redes diferentes. Para comparar las tres
+            formulaciones utilizamos criterios comunes como el
+            coste físico y el beneficio ecológico relativo.
         </p>
 
     </aside>
 
 </section>
-
 
 
 <!-- =========================================
      12. RESULTADOS. PRESUPUESTO Y BENEFICIO
      ========================================= -->
 
+    
 <section id="escenarios">
 
     <div class="numero-seccion">
         11 / RESULTADOS · MODELO III
     </div>
 
-    <h2>Presupuesto y beneficio ecológico</h2>
+    <h2>Compromiso entre coste y beneficio ecológico</h2>
 
-    <p class="pb-subtitulo">
-        Maximización del beneficio ecológico para
-        diferentes niveles de presupuesto.
+    <p class="cb-subtitulo">
+        ¿Qué beneficio máximo podemos alcanzar
+        con los recursos disponibles?
     </p>
 
-    <div class="pb-layout">
+    <!-- GRÁFICA PRESUPUESTO - BENEFICIO -->
 
-        <!-- CONTROLES INTERACTIVOS -->
+    <div class="cb-grafica">
 
-        <div class="pb-controles">
+        <div class="cb-grafica-cabecera">
 
-            <div class="pb-control-grado">
-
-                <div class="pb-etiqueta">
-                    GRADO MÍNIMO EXIGIDO
-                </div>
-
-                <div class="selector-grado">
-
-                    <button class="boton-grado"
-                            data-grado="3">
-                        L = 3
-                    </button>
-
-                    <button class="boton-grado activo"
-                            data-grado="4">
-                        L = 4
-                    </button>
-
-                </div>
-
+            <div class="cb-etiqueta">
+                BENEFICIO ÓPTIMO EN FUNCIÓN DEL PRESUPUESTO
             </div>
 
-            <div class="pb-control-presupuesto">
+            <div class="cb-leyenda">
 
-                <div class="pb-presupuesto-cabecera">
+                <span>
+                    <i class="cb-color-l3"></i>
+                    L = 3
+                </span>
 
-                    <label class="pb-etiqueta"
-                           for="presupuesto">
-
-                        PRESUPUESTO DISPONIBLE
-
-                    </label>
-
-                    <strong id="valor-presupuesto">
-                        750
-                    </strong>
-
-                </div>
-
-                <input type="range"
-                       id="presupuesto"
-                       min="350"
-                       max="950"
-                       step="50"
-                       value="750">
-
-                <div class="pb-rango">
-
-                    <span>350</span>
-
-                    <span>Unidades de coste</span>
-
-                    <span>950</span>
-
-                </div>
+                <span>
+                    <i class="cb-color-l4"></i>
+                    L = 4
+                </span>
 
             </div>
 
         </div>
 
-        <!-- GRÁFICA Y MAPA -->
+        <svg id="svg-compromiso"
+             viewBox="0 0 1100 290"
+             role="img"
+             aria-label="Beneficio ecológico óptimo en función del presupuesto">
+        </svg>
 
-        <div class="pb-visualizacion">
-
-            <!-- CURVA PRESUPUESTO-BENEFICIO -->
-
-            <div class="pb-grafica">
-
-                <div class="pb-etiqueta">
-                    CURVA PRESUPUESTO–BENEFICIO
-                </div>
-
-                <svg id="svg-curva"
-                     viewBox="0 0 650 350"
-                     aria-label="Beneficio ecológico según el presupuesto">
-                </svg>
-
-                <div class="pb-leyenda">
-
-                    <span>
-                        <i class="pb-color-l3"></i>
-                        L = 3
-                    </span>
-
-                    <span>
-                        <i class="pb-color-l4"></i>
-                        L = 4
-                    </span>
-
-                    <span>
-                        <i class="pb-color-infactible"></i>
-                        No factible para L elegido
-                    </span>
-
-                </div>
-
-                <div class="pb-grafica-pie">
-                    Resultados de optimización para
-                    los presupuestos evaluados.
-                </div>
-
-            </div>
-
-            <!-- MAPA DINÁMICO -->
-
-            <div class="pb-mapa">
-
-                <div class="pb-etiqueta">
-                    RED ÓPTIMA SELECCIONADA
-                </div>
-
-                <div class="lienzo-mapa">
-
-                    <img src="assets/mapa_habitats.png"
-                         alt="Hábitats del ámbito de estudio">
-
-                    <svg id="svg-escenario"
-                         viewBox="0 0 814 780">
-                    </svg>
-
-                </div>
-
-                <div class="pb-mapa-pie">
-
-                    <span class="pb-color-corredor"></span>
-
-                    Corredores seleccionados
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- INDICADORES DINÁMICOS -->
-
-        <div class="pb-indicadores">
-
-            <div class="pb-indicador">
-
-                <div class="pb-etiqueta">
-                    PRESUPUESTO MÍNIMO
-                </div>
-
-                <div class="pb-cifra"
-                     id="pb-minimo">
-                    650
-                </div>
-
-                <div class="pb-descripcion">
-                    Mínimo factible aproximado
-                </div>
-
-            </div>
-
-            <div class="pb-indicador pb-indicador-beneficio">
-
-                <div class="pb-etiqueta">
-                    BENEFICIO ECOLÓGICO
-                </div>
-
-                <div class="pb-cifra"
-                     id="valor-beneficio">
-                    90,5 %
-                </div>
-
-                <div class="pb-descripcion"
-                     id="texto-beneficio">
-
-                    Respecto al beneficio máximo
-
-                </div>
-
-            </div>
-
-            <div class="pb-indicador">
-
-                <div class="pb-etiqueta">
-                    CORREDORES SELECCIONADOS
-                </div>
-
-                <div class="pb-cifra"
-                     id="pb-corredores">
-                    22
-                </div>
-
-                <div class="pb-descripcion"
-                     id="pb-longitud">
-                    543 km de longitud física
-                </div>
-
-            </div>
-
-            <div class="pb-indicador">
-
-                <div class="pb-etiqueta">
-                    COSTE DE LA SOLUCIÓN
-                </div>
-
-                <div class="pb-cifra"
-                     id="pb-coste">
-                    741,9
-                </div>
-
-                <div class="pb-descripcion"
-                     id="pb-restante">
-                    8,1 unidades disponibles
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- INTERPRETACIÓN -->
-
-        <div class="pb-mensaje"
-             id="pb-mensaje">
-
-            El modelo permite determinar qué beneficio
-            ecológico alcanzar con los recursos disponibles.
-
+        <div class="cb-nota">
+            Escenarios presupuestarios evaluados.
+            Las líneas sirven como guía visual entre soluciones discretas.
         </div>
 
     </div>
 
-    <!-- NOTAS DEL PRESENTADOR -->
+    <!-- RESULTADOS PRINCIPALES -->
+
+    <div class="cb-resultados">
+
+        <!-- FACTIBILIDAD -->
+
+        <article class="cb-tarjeta cb-factibilidad">
+
+            <div class="cb-etiqueta">
+                UMBRAL DE FACTIBILIDAD
+            </div>
+
+            <div class="cb-umbrales">
+
+                <div>
+                    <span>L = 3</span>
+                    <strong>387,82</strong>
+                </div>
+
+                <div>
+                    <span>L = 4</span>
+                    <strong>650,22</strong>
+                </div>
+
+            </div>
+
+            <p>
+                Coste mínimo necesario para satisfacer
+                las restricciones de conectividad.
+            </p>
+
+        </article>
+
+        <!-- RENDIMIENTO -->
+
+        <article class="cb-tarjeta cb-rendimiento">
+
+            <div class="cb-etiqueta">
+                BENEFICIO ALCANZADO
+            </div>
+
+            <div class="cb-cifra">
+                95,2 %
+            </div>
+
+            <div class="cb-descripcion">
+                Presupuesto de 800 unidades
+            </div>
+
+            <p>
+                Se alcanza prácticamente todo
+                el beneficio de referencia.
+            </p>
+
+        </article>
+
+        <!-- SATURACIÓN -->
+
+        <article class="cb-tarjeta cb-saturacion">
+
+            <div class="cb-etiqueta">
+                SATURACIÓN DEL BENEFICIO
+            </div>
+
+            <div class="cb-cifra">
+                100 %
+            </div>
+
+            <div class="cb-descripcion">
+                Presupuesto de 900 unidades
+            </div>
+
+            <p>
+                Aumentar el presupuesto hasta 950
+                no mejora el valor objetivo.
+            </p>
+
+        </article>
+
+    </div>
+
+    <!-- CONCLUSIÓN -->
+
+    <div class="cb-conclusion">
+        El modelo permite determinar los recursos necesarios
+        para alcanzar un determinado objetivo ecológico.
+    </div>
 
     <aside class="notes">
 
-        <p>[1:30] INTERACCIÓN CON EL SELECTOR.</p>
-
         <p>
-            En el tercer modelo dejamos de minimizar
-            el coste y buscamos maximizar el beneficio
-            ecológico para un presupuesto determinado.
+            Una vez comparadas las soluciones óptimas de los
+            tres modelos, analizo cómo evoluciona el beneficio
+            ecológico en función del presupuesto disponible.
         </p>
 
         <p>
-            Para estudiar esta relación resolvemos
-            repetidamente el modelo modificando
-            el presupuesto máximo disponible.
+            Los costes mínimos obtenidos mediante el modelo II
+            determinan los umbrales de factibilidad del modelo III.
+            Por debajo de 387,82 y 650,22 unidades, respectivamente,
+            no es posible satisfacer las restricciones para
+            L igual a tres y L igual a cuatro.
         </p>
 
         <p>
-            El coste mínimo obtenido anteriormente
-            con el modelo II determina el umbral
-            de factibilidad del modelo III.
+            A medida que aumenta el presupuesto, se amplía
+            el conjunto de soluciones factibles y el beneficio
+            óptimo no puede disminuir.
         </p>
 
         <p>
-            Con L igual a 4 y un presupuesto de 750,
-            seleccionamos 22 corredores y alcanzamos
-            el 90,5 por ciento del beneficio máximo,
-            con un coste efectivo de 741,9 unidades.
-        </p>
-
-        <p>[BAJAR EL PRESUPUESTO A 600]</p>
-
-        <p>
-            Por debajo del presupuesto mínimo
-            no existe ninguna solución que satisfaga
-            todas las restricciones.
-        </p>
-
-        <p>[SUBIR EL PRESUPUESTO A 900]</p>
-
-        <p>
-            Al aumentar el presupuesto podemos
-            seleccionar combinaciones de corredores
-            con mayor beneficio ecológico.
+            Para los presupuestos evaluados a partir de 700 unidades,
+            ambos grados mínimos alcanzan el mismo beneficio,
+            aunque pueden seleccionar redes distintas y presentar
+            diferentes costes físicos.
         </p>
 
         <p>
-            Con un presupuesto de 900 alcanzamos
-            el 100 por ciento del beneficio máximo.
-            Aumentarlo hasta 950 no aporta ninguna
-            mejora adicional según nuestro indicador.
+            Con un presupuesto de 800 unidades alcanzamos
+            el 95,2 por ciento del beneficio de referencia.
+            Con 900 unidades alcanzamos el máximo del indicador,
+            por lo que aumentar el presupuesto a 950 no aporta
+            una mejora adicional.
         </p>
 
         <p>
-            Este porcentaje es relativo al beneficio
-            máximo del modelo, no representa
-            una probabilidad de supervivencia del lince.
+            Mediante la optimización lexicográfica se minimiza
+            posteriormente el coste físico, manteniendo el
+            beneficio óptimo obtenido.
         </p>
 
         <p>
-            La utilidad práctica consiste en
-            identificar qué nivel de inversión
-            permite alcanzar los objetivos ecológicos
-            sin destinar recursos innecesarios.
+            Una vez identificadas las soluciones que proporcionan
+            un mayor beneficio ecológico, cabe preguntarse si
+            estas configuraciones son también resistentes ante
+            la pérdida de algún elemento físico de la red.
         </p>
 
     </aside>
 
 </section>
+
 
 
     <!-- =========================================
      13. RESULTADOS. ROBUSTEZ ANTE FALLOS
      ========================================= -->
 
+
 <section id="fragilidad">
 
     <div class="numero-seccion">
-        12 / RESULTADOS · ROBUSTEZ
+        12 / RESULTADOS · EVALUACIÓN DEL MODELO III
     </div>
 
-    <h2>Robustez ante fallos físicos</h2>
+    <h2>Robustez de la solución óptima</h2>
 
     <p class="rb-subtitulo">
-        ¿Qué ocurre si un tramo de la red
-        deja de estar disponible?
+        ¿Cómo responde la red de máximo beneficio
+        ante posibles fallos físicos?
     </p>
 
-    <div class="rb-layout">
+    <!-- SELECTORES -->
 
-        <!-- METODOLOGÍA -->
+    <div class="rb4-controles">
 
-        <div class="rb-metodologia">
-
-            <div class="rb-etiqueta">
-                METODOLOGÍA DEL ANÁLISIS
-            </div>
-
-            <div class="rb-proceso">
-
-                <div class="rb-paso">
-
-                    <svg viewBox="0 0 48 48"
-                         class="rb-icono">
-
-                        <g stroke="#527B60"
-                           stroke-width="2.5"
-                           fill="none">
-
-                            <path d="M24 8 L8 25 L24 40
-                                     L40 25 Z"/>
-
-                            <path d="M8 25 H40 M24 8 V40"/>
-
-                        </g>
-
-                        <g fill="#527B60">
-
-                            <circle cx="24" cy="8" r="5"/>
-                            <circle cx="8" cy="25" r="5"/>
-                            <circle cx="40" cy="25" r="5"/>
-                            <circle cx="24" cy="40" r="5"/>
-
-                        </g>
-
-                    </svg>
-
-                    <span>Red óptima inicial</span>
-
-                </div>
-
-                <div class="rb-flecha">→</div>
-
-                <div class="rb-paso">
-
-                    <svg viewBox="0 0 48 48"
-                         class="rb-icono">
-
-                        <circle cx="8" cy="24" r="5"
-                                fill="#527B60"/>
-
-                        <circle cx="40" cy="24" r="5"
-                                fill="#527B60"/>
-
-                        <path d="M13 24 H19 M29 24 H35"
-                              stroke="#527B60"
-                              stroke-width="4"/>
-
-                        <path d="M20 17 L28 31
-                                 M28 17 L20 31"
-                              stroke="#A95645"
-                              stroke-width="3.5"
-                              stroke-linecap="round"/>
-
-                    </svg>
-
-                    <span>Eliminar un tramo</span>
-
-                </div>
-
-                <div class="rb-flecha">→</div>
-
-                <div class="rb-paso">
-
-                    <svg viewBox="0 0 48 48"
-                         class="rb-icono">
-
-                        <path d="M7 6 V41 H44"
-                              fill="none"
-                              stroke="#527B60"
-                              stroke-width="2"/>
-
-                        <rect x="13" y="12"
-                              width="8" height="25"
-                              rx="2" fill="#527B60"/>
-
-                        <rect x="25" y="21"
-                              width="8" height="16"
-                              rx="2" fill="#A95645"/>
-
-                        <path d="M18 5 L39 17
-                                 M32 17 H39 V10"
-                              fill="none"
-                              stroke="#A95645"
-                              stroke-width="2.5"/>
-
-                    </svg>
-
-                    <span>Medir la pérdida</span>
-
-                </div>
-
-                <div class="rb-flecha">→</div>
-
-                <div class="rb-paso">
-
-                    <svg viewBox="0 0 48 48"
-                         class="rb-icono">
-
-                        <circle cx="21" cy="21" r="13"
-                                fill="none"
-                                stroke="#527B60"
-                                stroke-width="3"/>
-
-                        <path d="M31 31 L43 43"
-                              stroke="#527B60"
-                              stroke-width="4"
-                              stroke-linecap="round"/>
-
-                        <circle cx="21" cy="21" r="5"
-                                fill="#A95645"/>
-
-                    </svg>
-
-                    <span>Identificar el peor caso</span>
-
-                </div>
-
-            </div>
-
-            <div class="rb-metodologia-pie">
-                Se simula el fallo individual de cada
-                tramo físico y se identifica el más crítico.
-            </div>
-
+        <div class="rb4-modelo">
+            MODELO III · L = 4
         </div>
 
-        <!-- COMPARACIÓN DE LAS REDES -->
-
-        <div class="rb-redes">
-
-            <!-- MODELO I -->
-
-            <div class="rb-red">
-
-                <div class="rb-etiqueta">
-                    MODELO I · L = 4
-                </div>
-
-                <div class="rb-red-titulo">
-                    Costes individuales
-                </div>
-
-                <div class="rb-red-contenido">
-
-                    <div class="lienzo-mapa">
-
-                        <img src="assets/mapa_habitats.png"
-                             alt="Hábitats">
-
-                        <svg id="svg-fragil-ind"
-                             viewBox="0 0 814 780">
-                        </svg>
-
-                        <svg id="svg-fallo-ind"
-                             viewBox="0 0 814 780"
-                             class="fragment"
-                             data-fragment-index="1">
-                        </svg>
-
-                    </div>
-
-                    <div class="rb-datos">
-
-                        <div class="rb-dato">
-
-                            <div class="rb-dato-etiqueta">
-                                COSTE FÍSICO
-                            </div>
-
-                            <div class="rb-coste">
-                                802
-                            </div>
-
-                            <div class="rb-unidades">
-                                Unidades de coste
-                            </div>
-
-                        </div>
-
-                        <div class="rb-separador"></div>
-
-                        <div class="rb-dato fragment"
-                             data-fragment-index="1">
-
-                            <div class="rb-dato-etiqueta">
-                                PÉRDIDA MÁXIMA
-                            </div>
-
-                            <div class="rb-perdida">
-                                −28 %
-                            </div>
-
-                            <div class="rb-unidades">
-                                Del beneficio inicial
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- BENEFICIO CONSERVADO Y PERDIDO -->
-
-                <div class="rb-resultado fragment"
-                     data-fragment-index="1">
-
-                    <div class="rb-barra">
-
-                        <div class="rb-conservado"
-                             style="width: 72%;">
-                            72 %
-                        </div>
-
-                        <div class="rb-perdido"
-                             style="width: 28%;">
-                            28 %
-                        </div>
-
-                    </div>
-
-                    <div class="rb-corredores">
-
-                        <strong>4 de 17</strong>
-                        corredores inutilizados
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- MODELO II -->
-
-            <div class="rb-red rb-red-compartida">
-
-                <div class="rb-etiqueta">
-                    MODELO II · L = 4
-                </div>
-
-                <div class="rb-red-titulo">
-                    Costes compartidos
-                </div>
-
-                <div class="rb-red-contenido">
-
-                    <div class="lienzo-mapa">
-
-                        <img src="assets/mapa_habitats.png"
-                             alt="Hábitats">
-
-                        <svg id="svg-fragil-com"
-                             viewBox="0 0 814 780">
-                        </svg>
-
-                        <svg id="svg-fallo-com"
-                             viewBox="0 0 814 780"
-                             class="fragment"
-                             data-fragment-index="1">
-                        </svg>
-
-                    </div>
-
-                    <div class="rb-datos">
-
-                        <div class="rb-dato">
-
-                            <div class="rb-dato-etiqueta">
-                                COSTE FÍSICO
-                            </div>
-
-                            <div class="rb-coste">
-                                650
-                            </div>
-
-                            <div class="rb-unidades">
-                                Unidades de coste
-                            </div>
-
-                        </div>
-
-                        <div class="rb-separador"></div>
-
-                        <div class="rb-dato fragment"
-                             data-fragment-index="1">
-
-                            <div class="rb-dato-etiqueta">
-                                PÉRDIDA MÁXIMA
-                            </div>
-
-                            <div class="rb-perdida">
-                                −56 %
-                            </div>
-
-                            <div class="rb-unidades">
-                                Del beneficio inicial
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- BENEFICIO CONSERVADO Y PERDIDO -->
-
-                <div class="rb-resultado fragment"
-                     data-fragment-index="1">
-
-                    <div class="rb-barra">
-
-                        <div class="rb-conservado"
-                             style="width: 44%;">
-                            44 %
-                        </div>
-
-                        <div class="rb-perdido"
-                             style="width: 56%;">
-                            56 %
-                        </div>
-
-                    </div>
-
-                    <div class="rb-corredores">
-
-                        <strong>8 de 16</strong>
-                        corredores inutilizados
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- LEYENDAS -->
-
-        <div class="rb-leyendas">
-
-            <div class="rb-leyenda">
-
-                <span class="rb-color-corredor"></span>
-                Corredores de la red inicial
-
-            </div>
-
-            <div class="rb-leyenda">
-
-                <span class="rb-color-fallo"></span>
-                Corredores inutilizados
-
-            </div>
-
-            <div class="rb-leyenda">
-
-                <span class="rb-color-conservado"></span>
-                Beneficio conservado
-
-            </div>
-
-            <div class="rb-leyenda">
-
-                <span class="rb-color-critico"></span>
-                Tramo crítico
-
-            </div>
-
-        </div>
-
-        <!-- RESULTADOS PRINCIPALES -->
-
-        <div class="rb-conclusiones">
-
-            <div class="rb-conclusion rb-ahorro">
-
-                <div class="rb-porcentaje">
-                    −19 %
-                </div>
-
-                <div class="rb-conclusion-texto">
-
-                    <strong>Mayor eficiencia económica</strong>
-
-                    <span>
-                        Reducción del coste físico.
-                    </span>
-
-                </div>
-
-            </div>
-
-            <div class="rb-conclusion rb-vulnerabilidad
-                        fragment"
-                 data-fragment-index="1">
-
-                <div class="rb-porcentaje">
-                    +28 p.p.
-                </div>
-
-                <div class="rb-conclusion-texto">
-
-                    <strong>Mayor vulnerabilidad física</strong>
-
-                    <span>
-                        Incremento de la pérdida máxima
-                        de beneficio.
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- MATIZ SOBRE LA CONECTIVIDAD -->
-
-        <div class="rb-observacion fragment"
-             data-fragment-index="1">
-
-            <strong>Conectividad tras el fallo:</strong>
-
-            los ocho hábitats siguen conectados,
-            pero algunos pierden alternativas de conexión.
-
-        </div>
-
-        <!-- MENSAJE FINAL -->
-
-        <div class="rb-mensaje fragment"
-             data-fragment-index="1">
-
-            La eficiencia económica no garantiza
-            la robustez física de la red.
+        <div class="rb4-selector">
+
+            <label for="rb4-presupuesto">
+                Presupuesto disponible
+            </label>
+
+            <select id="rb4-presupuesto">
+                <option value="750">750 ud.</option>
+                <option value="800">800 ud.</option>
+                <option value="900" selected>900 ud.</option>
+            </select>
 
         </div>
 
     </div>
 
-    <!-- NOTAS DEL PRESENTADOR -->
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <div class="rb4-grid">
+
+        <!-- COLUMNA IZQUIERDA -->
+
+        <article class="rb4-lateral rb4-inicial">
+
+            <div class="rb4-etiqueta">
+                RED ÓPTIMA INICIAL
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span>Coste físico</span>
+
+                <strong id="rb4-coste"></strong>
+
+                <small>Unidades de coste</small>
+
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span>Beneficio relativo</span>
+
+                <strong id="rb4-beneficio"></strong>
+
+                <small>Respecto al máximo de referencia</small>
+
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span>Corredores seleccionados</span>
+
+                <strong id="rb4-corredores"></strong>
+
+                <small>De los 26 corredores candidatos</small>
+
+            </div>
+
+        </article>
+
+        <!-- MAPA CENTRAL -->
+
+        <article class="rb4-central">
+
+            <div class="rb4-titulo-mapa">
+                Configuración territorial
+            </div>
+
+            <div class="lienzo-mapa rb4-mapa">
+
+                <img src="assets/mapa_habitats.png"
+                     alt="Distribución territorial de los hábitats">
+
+                <svg id="rb4-svg"
+                     viewBox="0 0 814 780">
+                </svg>
+
+            </div>
+
+            <div class="rb4-botones">
+
+                <button type="button"
+                        class="rb4-boton activo"
+                        data-rb4-fallo="inicial">
+                    Red inicial
+                </button>
+
+                <button type="button"
+                        class="rb4-boton"
+                        data-rb4-fallo="peor">
+                    Peor fallo ecológico
+                </button>
+
+                <button type="button"
+                        class="rb4-boton"
+                        data-rb4-fallo="desconexion">
+                    Fallo de conectividad
+                </button>
+
+            </div>
+
+            <div class="rb4-leyenda">
+
+                <span>
+                    <i class="rb4-color-red"></i>
+                    Corredores disponibles
+                </span>
+
+                <span>
+                    <i class="rb4-color-fallo"></i>
+                    Corredores inutilizados
+                </span>
+
+            </div>
+
+        </article>
+
+        <!-- COLUMNA DERECHA -->
+
+        <article class="rb4-lateral rb4-vulnerabilidad">
+
+            <div class="rb4-etiqueta">
+                VULNERABILIDAD FÍSICA
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span id="rb4-perdida-titulo">
+                    Pérdida máxima de beneficio
+                </span>
+
+                <strong id="rb4-perdida"
+                        class="rb4-rojo">
+                </strong>
+
+                <small>Del beneficio inicial</small>
+
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span id="rb4-afectados-titulo">
+                    Máximo de corredores inutilizados
+                </span>
+
+                <strong id="rb4-afectados"></strong>
+
+                <small>Por el fallo de un segmento</small>
+
+            </div>
+
+            <div class="rb4-indicador">
+
+                <span>Segmentos críticos</span>
+
+                <strong id="rb4-criticos"
+                        class="rb4-rojo">
+                </strong>
+
+                <small>Su fallo desconecta la red</small>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- BARRA DE BENEFICIO -->
+
+    <div class="rb4-panel-barra">
+
+        <div class="rb4-etiqueta"
+             id="rb4-barra-titulo">
+            BENEFICIO ECOLÓGICO INICIAL
+        </div>
+
+        <div class="rb4-barra">
+
+            <div id="rb4-conservado">
+                100 %
+            </div>
+
+            <div id="rb4-perdido">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INTERPRETACIÓN DEL FALLO -->
+
+    <div class="rb4-estado"
+         aria-live="polite">
+
+        <strong id="rb4-estado-titulo"></strong>
+
+        <span id="rb4-estado-texto"></span>
+
+    </div>
+
+    <div class="rb-mensaje">
+
+        Maximizar el beneficio ecológico no garantiza
+        la robustez física de la red.
+
+    </div>
+
+    <!-- AVANCES DE LA SIMULACIÓN CON EL MANDO -->
+
+<div id="rb4-paso-ecologico"
+     class="fragment rb4-avance"
+     data-fragment-index="0"
+     aria-hidden="true">
+</div>
+
+<div id="rb4-paso-conectividad"
+     class="fragment rb4-avance"
+     data-fragment-index="1"
+     aria-hidden="true">
+</div>
 
     <aside class="notes">
 
-        <p>[1:15] UN CLIC PARA SIMULAR EL FALLO.</p>
-
         <p>
-            La incorporación de costes compartidos
-            permite reducir el coste de la red.
-            Sin embargo, también puede generar
-            dependencias físicas entre corredores.
+            Una vez estudiado el compromiso entre el presupuesto
+            y el beneficio ecológico, analizo la robustez de las
+            soluciones obtenidas con el modelo III.
         </p>
 
         <p>
-            Para evaluar este efecto, simulamos
-            individualmente el fallo de cada tramo
-            físico de las redes seleccionadas.
+            Para ello simulo individualmente la pérdida de cada
+            segmento físico, inutilizando todos los corredores
+            que dependen de él.
         </p>
 
         <p>
-            Identificamos, para cada red, el tramo
-            cuyo fallo produce la mayor pérdida
-            de beneficio ecológico.
+            Comparo diferentes presupuestos manteniendo el
+            grado mínimo igual a cuatro.
         </p>
 
         <p>
-            Comparamos las soluciones de los modelos
-            I y II para L igual a cuatro.
-        </p>
-
-        <p>[CLIC: MOSTRAR LOS FALLOS]</p>
-
-        <p>
-            En la solución del modelo I,
-            el fallo más desfavorable inutiliza
-            cuatro de los diecisiete corredores,
-            lo que representa una pérdida del
-            28 por ciento del beneficio inicial.
+            Distingo entre el fallo que provoca la mayor
+            pérdida de beneficio ecológico y aquel que
+            provoca la desconexión de la red.
         </p>
 
         <p>
-            En la solución del modelo II,
-            quedan inutilizados ocho de los
-            dieciséis corredores, perdiéndose
-            el 56 por ciento del beneficio.
+            Para un presupuesto de 900 unidades, el peor fallo
+            ecológico inutiliza diez corredores, con una pérdida
+            del 43,7 por ciento del beneficio inicial, aunque
+            los ocho hábitats permanecen conectados.
         </p>
 
         <p>
-            Aunque el modelo II reduce el coste
-            físico un 19 por ciento,
-            la pérdida máxima de beneficio
-            aumenta 28 puntos porcentuales.
+            Sin embargo, existe otro segmento cuya pérdida
+            inutiliza cuatro corredores y provoca el aislamiento
+            de N08.
         </p>
 
         <p>
-            Es importante señalar que los ocho
-            hábitats siguen conectados en ambos
-            casos, aunque algunos pierden
-            alternativas de conexión.
-        </p>
-
-        <p>
-            Por tanto, garantizar la conectividad
-            matemática de la red no implica
-            garantizar su robustez física.
-        </p>
-
-        <p>
-            Estos resultados permiten identificar
-            los tramos prioritarios para actuaciones
-            de refuerzo o para estudiar rutas
-            alternativas.
+            Esto demuestra que la maximización del beneficio
+            ecológico no garantiza la robustez física y que
+            ambos tipos de vulnerabilidad deben distinguirse.
         </p>
 
     </aside>
 
 </section>
 
-    <!-- =========================================
-     14. SENSIBILIDAD Y CRUCES CRÍTICOS
+
+<!-- =========================================
+     14. CONCLUSIONES
      ========================================= -->
 
-<section id="sensibilidad-criticos">
-
-    <div class="numero-seccion">
-        13 / RESULTADOS · SENSIBILIDAD Y FACTIBILIDAD
-    </div>
-
-    <h2>Sensibilidad y cruces críticos</h2>
-
-    <p class="sc-subtitulo">
-        Evaluación de las soluciones ante cambios
-        en los costes y en las restricciones territoriales.
-    </p>
-
-    <div class="sc-layout">
-
-        <div class="sc-columnas">
-
-            <!-- =================================
-                 SENSIBILIDAD DE LOS COSTES
-                 ================================= -->
-
-            <div class="sc-panel sc-panel-costes">
-
-                <div class="sc-etiqueta">
-                    01 / SENSIBILIDAD DE LOS COSTES
-                </div>
-
-                <h3>¿Y si cambian los parámetros?</h3>
-
-                <p class="sc-intro">
-                    Variación individual de los coeficientes
-                    de coste del modelo II.
-                </p>
-
-                <!-- VARIACIÓN DE PARÁMETROS -->
-
-                <div class="sc-parametros">
-
-                    <div class="sc-parametros-fila
-                                sc-parametros-cabecera">
-
-                        <span>Parámetro</span>
-                        <span>−50 %</span>
-                        <span>Original</span>
-                        <span>+100 %</span>
-
-                    </div>
-
-                    <div class="sc-parametros-fila">
-
-                        <span>Longitud</span>
-
-                        <span class="sc-variacion">
-                            0,5
-                        </span>
-
-                        <span class="sc-original">
-                            1
-                        </span>
-
-                        <span class="sc-variacion">
-                            2
-                        </span>
-
-                    </div>
-
-                    <div class="sc-parametros-fila">
-
-                        <span>Carreteras</span>
-
-                        <span class="sc-variacion">
-                            1,5
-                        </span>
-
-                        <span class="sc-original">
-                            3
-                        </span>
-
-                        <span class="sc-variacion">
-                            6
-                        </span>
-
-                    </div>
-
-                    <div class="sc-parametros-fila">
-
-                        <span>Autovías</span>
-
-                        <span class="sc-variacion">
-                            10
-                        </span>
-
-                        <span class="sc-original">
-                            20
-                        </span>
-
-                        <span class="sc-variacion">
-                            40
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <div class="sc-nota">
-
-                    Se modifica un único coeficiente cada vez,
-                    manteniendo constantes los restantes.
-
-                </div>
-
-                <!-- RESULTADOS -->
-
-                <div class="sc-etiqueta
-                            sc-etiqueta-resultados">
-
-                    RESULTADOS DE OPTIMIZACIÓN
-
-                </div>
-
-                <table class="sc-tabla">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Resultado</th>
-                            <th>L = 3</th>
-                            <th>L = 4</th>
-                            <th>L = 5</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-
-                            <td>Misma red seleccionada</td>
-                            <td>6/6</td>
-                            <td>2/6</td>
-                            <td>6/6</td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>Empate óptimo</td>
-                            <td>0/6</td>
-                            <td>4/6</td>
-                            <td>0/6</td>
-
-                        </tr>
-
-                        <tr class="sc-fila-final">
-
-                            <td>Red base óptima</td>
-                            <td>6/6</td>
-                            <td>6/6</td>
-                            <td>6/6</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-                <div class="sc-nota">
-
-                    Para L = 4 aparecen soluciones equivalentes
-                    al incorporar CE15 sin coste adicional.
-
-                </div>
-
-                <!-- CONCLUSIÓN SENSIBILIDAD -->
-
-                <div class="sc-resultado-sensibilidad">
-
-                    <div class="sc-cifra-grande">
-                        18 de 18
-                    </div>
-
-                    <div class="sc-resultado-texto">
-
-                        <strong>
-                            Estabilidad de la solución
-                        </strong>
-
-                        <span>
-                            La red base mantiene su optimalidad
-                            en todos los escenarios estudiados.
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- =================================
-                 CRUCES CRÍTICOS
-                 ================================= -->
-
-            <div class="sc-panel sc-panel-cruces">
-
-                <div class="sc-etiqueta">
-                    02 / CRUCES CRÍTICOS
-                </div>
-
-                <h3>¿Y si se cierran P01 y P02?</h3>
-
-                <p class="sc-intro">
-
-                    Análisis de la disponibilidad de los
-                    corredores incidentes en N08.
-
-                </p>
-
-                <!-- GRAFO ORIGINAL -->
-
-                <div class="lienzo-mapa sc-grafo">
-
-                    <svg id="svg-estrella"
-                         viewBox="0 0 814 780">
-                    </svg>
-
-                    <svg id="svg-estrella-corte"
-                         viewBox="0 0 814 780"
-                         class="fragment"
-                         data-fragment-index="1">
-                    </svg>
-
-                </div>
-
-                <!-- LEYENDA -->
-
-                <div class="sc-leyenda">
-
-                    <span>
-
-                        <i class="sc-linea-disponible"></i>
-
-                        Corredor disponible
-
-                    </span>
-
-                    <span>
-
-                        <i class="sc-linea-bloqueada"></i>
-
-                        Corredor inutilizado
-
-                    </span>
-
-                </div>
-
-                <!-- CAMBIO DEL GRADO -->
-
-                <div class="sc-grados">
-
-                    <div class="sc-grado">
-
-                        <div class="sc-grado-cifra">
-                            6
-                        </div>
-
-                        <span>
-                            Conexiones iniciales
-                        </span>
-
-                    </div>
-
-                    <div class="sc-grado-flecha">
-                        →
-                    </div>
-
-                    <div class="sc-grado sc-grado-final
-                                fragment"
-                         data-fragment-index="1">
-
-                        <div class="sc-grado-cifra">
-                            3
-                        </div>
-
-                        <span>
-                            Conexiones disponibles
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <!-- JUSTIFICACIÓN MATEMÁTICA -->
-
-                <div class="sc-infactibilidad fragment"
-                     data-fragment-index="1">
-
-                    <div class="sc-etiqueta">
-                        RESTRICCIÓN DE GRADO MÍNIMO
-                    </div>
-
-                    <div class="sc-formula">
-
-                        <span class="formula"
-                              data-tex="\deg_{\max}(N08)=3<4=L">
-                        </span>
-
-                    </div>
-
-                    <strong>
-                        Problema infactible para L = 4
-                    </strong>
-
-                    <p>
-
-                        No existe una solución,
-                        independientemente del presupuesto.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- CONCLUSIÓN GENERAL -->
-
-        <div class="sc-mensaje">
-
-            Estabilidad frente a cambios de coste,
-            pero dependencia de determinadas
-            infraestructuras críticas.
-
-        </div>
-
-    </div>
-
-    <!-- NOTAS DEL PRESENTADOR -->
-
-    <aside class="notes">
-
-        <p>[1:00] UN CLIC PARA MOSTRAR EL CIERRE.</p>
-
-        <p>
-            Dado que los coeficientes de coste utilizados
-            son hipotéticos, realizamos un análisis
-            de sensibilidad sobre el modelo II.
-        </p>
-
-        <p>
-            Reducimos a la mitad y duplicamos
-            cada coeficiente de forma independiente,
-            manteniendo constantes los otros dos.
-        </p>
-
-        <p>
-            Esto genera seis escenarios para cada
-            uno de los tres valores de L estudiados.
-        </p>
-
-        <p>
-            En los dieciocho escenarios,
-            la solución base sigue siendo óptima.
-            Para L igual a cuatro aparecen algunas
-            soluciones alternativas de igual coste
-            al incorporar CE15 sin coste adicional.
-        </p>
-
-        <p>
-            Por otro lado, analizamos la importancia
-            de determinados cruces de autovía.
-        </p>
-
-        <p>
-            El nodo N08 tiene inicialmente seis
-            corredores candidatos incidentes.
-        </p>
-
-        <p>[CLIC: CIERRE DE P01 Y P02]</p>
-
-        <p>
-            Si impedimos utilizar P01 y P02,
-            quedan inutilizados los corredores
-            CE19, CE25 y CE26.
-        </p>
-
-        <p>
-            Por tanto, solo quedan tres conexiones
-            posibles: CE06, CE08 y CE21.
-        </p>
-
-        <p>
-            Esto hace imposible satisfacer
-            la restricción de grado mínimo
-            para L igual a cuatro,
-            independientemente del presupuesto.
-        </p>
-
-        <p>
-            El modelo permite así identificar
-            infraestructuras determinantes
-            para la factibilidad del problema.
-        </p>
-
-        <p>
-            RESULTADO ADICIONAL, SOLO SI PREGUNTAN:
-            si se cierra P03, utilizado por CE21,
-            para L igual a tres y un presupuesto
-            de 450 no existe solución factible.
-            Con un presupuesto de 550,
-            el beneficio disminuye un 4,5 %.
-        </p>
-
-        <p>
-            LIMITACIONES:
-            el análisis de sensibilidad modifica
-            los coeficientes individualmente
-            y se realiza sobre el modelo II,
-            no sobre el modelo III.
-        </p>
-
-    </aside>
-
-</section>
-
-    
     <!-- =========================================
-     15. CONCLUSIONES
+     14. CONCLUSIONES
      ========================================= -->
 
 <section id="conclusiones"
-         data-background-color="#233C30">
+         data-background-color="#27382E">
 
     <div class="numero-seccion">
-        14 / CONCLUSIONES
+        13 / CONCLUSIONES
     </div>
 
-    <h2>De la optimización matemática a la conservación</h2>
+    <h2>Del modelo original a la aportación propia</h2>
 
-    <p class="con-subtitulo">
-        Diseño de redes ecológicas eficientes
-        sobre un territorio real.
-    </p>
 
-    <div class="con-layout">
+    <!-- COMPARACIÓN DE LAS FORMULACIONES -->
 
-        <!-- APORTACIONES PRINCIPALES -->
+    <div class="cf2-comparacion">
 
-        <div class="con-aportaciones">
+        <!-- ARTÍCULO ORIGINAL -->
 
-            <!-- APORTACIÓN METODOLÓGICA -->
+        <div class="cf2-modelo">
 
-            <div class="con-tarjeta">
+            <div class="cf2-etiqueta">
+                WANG ET AL. (2023)
+            </div>
 
-                <svg class="con-icono"
-                     viewBox="0 0 64 64">
+            <div class="cf2-titulo-modelo">
+                Minimización del coste
+            </div>
 
-                    <g fill="none"
-                       stroke="#B3A1D4"
-                       stroke-width="2.5">
+            <div class="cf2-formula">
 
-                        <path d="M32 9 L10 29 L19 53
-                                 L47 53 L54 29 Z"/>
-
-                        <path d="M10 29 L47 53
-                                 M54 29 L19 53
-                                 M32 9 L32 35
-                                 M10 29 L54 29"/>
-
-                    </g>
-
-                    <g fill="#B3A1D4">
-
-                        <circle cx="32" cy="9" r="5"/>
-                        <circle cx="10" cy="29" r="5"/>
-                        <circle cx="54" cy="29" r="5"/>
-                        <circle cx="19" cy="53" r="5"/>
-                        <circle cx="47" cy="53" r="5"/>
-                        <circle cx="32" cy="35" r="5"/>
-
-                    </g>
-
-                </svg>
-
-                <div class="con-etiqueta">
-                    APORTACIÓN METODOLÓGICA
-                </div>
-
-                <div class="con-cifra">
-                    3 modelos
-                </div>
-
-                <div class="con-titulo-tarjeta">
-                    Del territorio a la red óptima
-                </div>
-
-                <p>
-                    Integración de datos geográficos,
-                    restricciones de conectividad
-                    y costes físicos compartidos.
-                </p>
+                <span class="formula"
+                      data-tex="\min \sum_k c_k U_k">
+                </span>
 
             </div>
 
-            <!-- EFICIENCIA MATEMÁTICA -->
-
-            <div class="con-tarjeta">
-
-                <svg class="con-icono"
-                     viewBox="0 0 64 64">
-
-                    <path d="M9 8 V55 H58"
-                          fill="none"
-                          stroke="#B3A1D4"
-                          stroke-width="2.5"/>
-
-                    <rect x="17" y="31"
-                          width="9" height="19"
-                          rx="2" fill="#B3A1D4"/>
-
-                    <rect x="31" y="22"
-                          width="9" height="28"
-                          rx="2" fill="#B3A1D4"/>
-
-                    <rect x="45" y="12"
-                          width="9" height="38"
-                          rx="2" fill="#B3A1D4"/>
-
-                    <path d="M15 23 L29 13 L40 16 L55 4
-                             M45 4 H55 V14"
-                          fill="none"
-                          stroke="#F5F2E9"
-                          stroke-width="2.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
-
-                </svg>
-
-                <div class="con-etiqueta">
-                    EFICIENCIA DE LA RED
-                </div>
-
-                <div class="con-cifra">
-                    −19 %
-                </div>
-
-                <div class="con-titulo-tarjeta">
-                    Menor coste físico
-                </div>
-
-                <p>
-                    Aprovechamiento de tramos compartidos
-                    para L = 4 y maximización del beneficio
-                    ecológico bajo presupuesto.
-                </p>
-
-            </div>
-
-            <!-- EVALUACIÓN CRÍTICA -->
-
-            <div class="con-tarjeta con-tarjeta-robustez">
-
-                <svg class="con-icono"
-                     viewBox="0 0 64 64">
-
-                    <path d="M32 6 L54 15 V32
-                             Q54 49 32 59
-                             Q10 49 10 32 V15 Z"
-                          fill="none"
-                          stroke="#DBA37B"
-                          stroke-width="3"/>
-
-                    <path d="M32 19 V34"
-                          stroke="#DBA37B"
-                          stroke-width="4"
-                          stroke-linecap="round"/>
-
-                    <circle cx="32" cy="43" r="2.8"
-                            fill="#DBA37B"/>
-
-                </svg>
-
-                <div class="con-etiqueta">
-                    EVALUACIÓN CRÍTICA
-                </div>
-
-                <div class="con-cifra">
-                    Robustez
-                </div>
-
-                <div class="con-titulo-tarjeta">
-                    Más allá del óptimo
-                </div>
-
-                <p>
-                    Identificación de vulnerabilidades,
-                    estabilidad de las soluciones
-                    e infraestructuras críticas.
-                </p>
-
-            </div>
+            <p>
+                Seleccionar una red de coste mínimo
+                que satisfaga las restricciones
+                de conectividad.
+            </p>
 
         </div>
 
-        <!-- LIMITACIONES Y LÍNEAS FUTURAS -->
 
-        <div class="con-perspectivas">
+        <!-- TRANSICIÓN -->
 
-            <div class="con-perspectiva">
+        <div class="cf2-flecha">
+            →
+        </div>
 
-                <div class="con-etiqueta">
-                    LIMITACIONES
-                </div>
 
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Coeficientes de coste hipotéticos.
-                </div>
+        <!-- MODELO PROPIO -->
 
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Representación simplificada del territorio.
-                </div>
+        <div class="cf2-modelo cf2-modelo-propio">
 
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Indicador ecológico aproximado.
-                </div>
+            <div class="cf2-etiqueta">
+                DESARROLLO PROPIO · MODELO III
+            </div>
+
+            <div class="cf2-titulo-modelo">
+                Maximización del beneficio
+            </div>
+
+            <div class="cf2-formula">
+
+                <span class="formula"
+                      data-tex="\max \sum_{e\in E} b_e x_e">
+                </span>
 
             </div>
 
-            <div class="con-perspectiva">
+            <p>
+                Seleccionar la red de mayor beneficio
+                ecológico bajo una restricción presupuestaria
+                que incorpora los costes físicos compartidos.
+            </p>
 
-                <div class="con-etiqueta">
-                    LÍNEAS FUTURAS
-                </div>
-
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Calibración de los parámetros del modelo.
-                </div>
-
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Validación ecológica y trabajo de campo.
-                </div>
-
-                <div class="con-punto">
-                    <span class="con-punto-icono"></span>
-                    Incorporación de la optimización robusta.
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- MENSAJE FINAL -->
-
-        <div class="con-cierre">
-
-            No se trata solo de conectar hábitats,
-            sino de decidir cómo conectarlos
-            de forma eficiente y resiliente.
-
-        </div>
-
-        <div class="con-gracias">
-            Gracias por vuestra atención
         </div>
 
     </div>
+
+
+    <!-- CONCLUSIONES DEL ANÁLISIS -->
+
+    <div class="cf2-encabezado">
+        CONCLUSIONES DEL ANÁLISIS MATEMÁTICO
+    </div>
+
+    <div class="cf2-resultados">
+
+    <!-- FORMULACIÓN MATEMÁTICA -->
+
+    <div class="cf2-fila">
+
+        <svg class="cf2-icono"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <rect x="9" y="2"
+                  width="6" height="6" rx="1"/>
+
+            <rect x="2" y="16"
+                  width="6" height="6" rx="1"/>
+
+            <rect x="16" y="16"
+                  width="6" height="6" rx="1"/>
+
+            <path d="M12 8 V12
+                     M5 16 V12 H19 V16"/>
+
+        </svg>
+
+        <div class="cf2-texto">
+
+            <strong>
+                La formulación condiciona la solución óptima
+            </strong>
+
+            <p>
+                La representación de los costes compartidos
+                puede modificar la selección de corredores
+                y el aprovechamiento de los recursos.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SENSIBILIDAD -->
+
+    <div class="cf2-fila">
+
+        <svg class="cf2-icono"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M3 21 V15
+                     M9 21 V12
+                     M15 21 V15
+                     M21 21 V8"/>
+
+            <path d="M2 12 L8 6 L14 11 L22 3"/>
+
+            <path d="M17 3 H22 V8"/>
+
+        </svg>
+
+        <div class="cf2-texto">
+
+            <strong>
+                Estabilidad frente a la incertidumbre económica
+            </strong>
+
+            <p>
+                La red base del modelo II mantiene
+                su optimalidad en los 18 escenarios
+                de variación de costes estudiados.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ROBUSTEZ -->
+
+    <div class="cf2-fila">
+
+        <svg class="cf2-icono cf2-icono-alerta"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M12 2 L21 6 V12
+                     C21 17 17 21 12 23
+                     C7 21 3 17 3 12 V6 Z"/>
+
+            <path d="M12 7 V13"/>
+
+            <circle cx="12" cy="17"
+                    r="0.8"
+                    fill="currentColor"
+                    stroke="none"/>
+
+        </svg>
+
+        <div class="cf2-texto">
+
+            <strong>
+                Conectividad y robustez son propiedades diferentes
+            </strong>
+
+            <p>
+                Un grado mínimo elevado no garantiza
+                la independencia física de los corredores
+                ni la conservación del beneficio ante un fallo.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FACTIBILIDAD TERRITORIAL -->
+
+    <div class="cf2-fila">
+
+        <svg class="cf2-icono cf2-icono-alerta"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <circle cx="6" cy="19" r="3"/>
+
+            <circle cx="18" cy="5" r="3"/>
+
+            <path d="M6 3 V16"/>
+
+            <path d="M9 19
+                     C16 19 18 13 18 8"/>
+
+        </svg>
+
+        <div class="cf2-texto">
+
+            <strong>
+                El territorio condiciona la factibilidad
+            </strong>
+
+            <p>
+                La indisponibilidad de determinados cruces
+                reduce el grado máximo de N08 de seis a tres,
+                haciendo infactible L = 4 con cualquier presupuesto.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- MENSAJE FINAL -->
+
+    <div class="cf2-cierre">
+
+        La optimización permite seleccionar y evaluar
+        redes ecológicas en función de los objetivos
+        y las restricciones del territorio.
+
+    </div>
+
+    <div class="cf2-gracias">
+        Gracias por vuestra atención
+    </div>
+
 
     <!-- NOTAS DEL PRESENTADOR -->
 
     <aside class="notes">
 
-        <p>[0:55] CONCLUSIONES DEL TRABAJO.</p>
-
         <p>
-            Como conclusión, este trabajo ha permitido
-            adaptar un modelo de optimización de
-            corredores ecológicos de la literatura
-            científica a un caso territorial real.
+            Como conclusión, este trabajo parte del modelo
+            de Wang y colaboradores, cuyo objetivo es minimizar
+            el coste de una red de corredores que satisfaga
+            determinadas condiciones de conectividad.
         </p>
 
         <p>
-            A través de tres formulaciones matemáticas
-            hemos estudiado la conectividad,
-            la minimización del coste y la
-            maximización del beneficio ecológico
+            A partir de este planteamiento, he adaptado
+            la formulación al territorio estudiado y he ampliado
+            el problema para maximizar el beneficio ecológico
             bajo restricciones presupuestarias.
         </p>
 
         <p>
-            Los resultados muestran que incorporar
-            costes compartidos permite obtener
-            soluciones más eficientes, aunque
-            también puede aumentar su vulnerabilidad
-            ante fallos físicos.
+            Los resultados muestran que la forma de representar
+            los costes condiciona la selección óptima de corredores
+            y que las soluciones pueden ser estables frente
+            a variaciones económicas sin ser necesariamente
+            robustas frente a fallos físicos.
         </p>
 
         <p>
-            Además, el análisis de sensibilidad
-            y de factibilidad permite identificar
-            tanto la estabilidad de las soluciones
-            como determinadas infraestructuras críticas.
+            En el análisis de sensibilidad del modelo II,
+            la red base conserva su optimalidad en los 18
+            escenarios estudiados, aunque en cuatro de ellos
+            existen soluciones alternativas igualmente óptimas.
         </p>
 
         <p>
-            Aunque existen limitaciones relacionadas
-            con la estimación de los parámetros
-            y la representación del territorio,
-            el modelo constituye una herramienta
-            de apoyo a la toma de decisiones
-            en la conservación de la biodiversidad.
+            Además, el análisis de factibilidad permite identificar
+            restricciones territoriales que impiden alcanzar
+            determinados grados de conectividad,
+            independientemente del presupuesto disponible.
         </p>
 
-        <p>Muchas gracias por vuestra atención.</p>
+        <p>
+            Por tanto, la principal aportación del trabajo
+            es haber desarrollado una metodología que permite
+            obtener una red óptima dentro del conjunto candidato,
+            evaluar su comportamiento y comprender
+            las limitaciones de la solución obtenida.
+        </p>
+
+        <p>
+            Muchas gracias por vuestra atención.
+        </p>
 
     </aside>
 
 </section>
+
 
 <!-- =========================================
      LIBRERÍAS JAVASCRIPT

@@ -1188,7 +1188,9 @@ function etiquetasMapa() {
 
     return Object.entries(DATOS.nodos).map(([id, [x, y]]) =>
 
-        `<text x="${x}" y="${y}" class="texto-mapa">${id}</text>`
+        `<text x="${x}" y="${y}"
+            class="texto-mapa"
+            data-nodo="${id}">${id}</text>`
 
     ).join("");
 
@@ -2195,3 +2197,1380 @@ dibujarRedes();
 iniciarSelector();
 
 
+
+/* =========================================
+   11. COMPARACIÓN INTERACTIVA DE MODELOS
+   ========================================= */
+
+/* RESULTADOS DE LOS MODELOS I Y II */
+
+const RC3_BASE = {
+    3: [
+        {
+            red: "L3_MIN",
+            objetivo: 596.5462,
+            coste: 387.8221,
+            beneficio: 918.1954
+        },
+        {
+            red: "L3_MIN",
+            objetivo: 387.8221,
+            coste: 387.8221,
+            beneficio: 918.1954
+        }
+    ],
+
+    4: [
+        {
+            red: "L4_INDEPENDIENTE",
+            objetivo: 1261.9938,
+            coste: 801.6889,
+            beneficio: 1225.4368
+        },
+        {
+            red: "L4_MIN",
+            objetivo: 650.2227,
+            coste: 650.2227,
+            beneficio: 1238.8877
+        }
+    ]
+};
+
+/* RESULTADOS DEL MODELO III */
+
+const RC3_EXACT = {
+
+    "3-400": { coste: 390.6328, beneficio: 1018.1954 },
+    "3-450": { coste: 390.6328, beneficio: 1018.1954 },
+    "3-500": { coste: 491.6198, beneficio: 1204.3900 },
+    "3-550": { coste: 549.0003, beneficio: 1288.7961 },
+    "3-600": { coste: 593.2962, beneficio: 1488.7962 },
+    "3-650": { coste: 646.4488, beneficio: 1582.4774 },
+    "3-700": { coste: 688.1503, beneficio: 1709.8194 },
+    "3-750": { coste: 737.7496, beneficio: 1834.2340 },
+    "3-800": { coste: 790.9021, beneficio: 1927.9152 },
+    "3-850": { coste: 836.1981, beneficio: 1932.2049 },
+    "3-900": { coste: 889.3506, beneficio: 2025.8861 },
+    "3-950": { coste: 889.3506, beneficio: 2025.8861 },
+
+    "4-700": { coste: 692.8574, beneficio: 1709.8194 },
+    "4-750": { coste: 741.8531, beneficio: 1834.2340 },
+    "4-800": { coste: 795.0057, beneficio: 1927.9152 },
+    "4-850": { coste: 840.3016, beneficio: 1932.2049 },
+    "4-900": { coste: 893.4541, beneficio: 2025.8861 },
+    "4-950": { coste: 893.4541, beneficio: 2025.8861 }
+
+};
+
+const RC3_REFERENCIA = 2025.8861;
+
+let rc3Grado = 3;
+let rc3Vista = "map";
+
+/* FORMATO NUMÉRICO */
+
+function rc3Num(valor, decimales = 2) {
+
+    return new Intl.NumberFormat("es-ES", {
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+    }).format(valor);
+
+}
+
+/* ACTUALIZAR COMPARACIÓN */
+
+function actualizarComparacionModelos() {
+
+    const root = document.getElementById("resultados-costes");
+
+    if (!root || !root.querySelector("#rc3-budget")) return;
+
+    const presupuesto = Number(
+        root.querySelector("#rc3-budget").value
+    );
+
+    const base = RC3_BASE[rc3Grado].map(m => ({
+        ...m,
+        corredores: DATOS.redes[m.red].corredores
+    }));
+
+    const escenario = DATOS.escenarios.find(e =>
+        e.L === rc3Grado &&
+        e.presupuesto === presupuesto
+    );
+
+    const exacto = RC3_EXACT[rc3Grado + "-" + presupuesto];
+
+    const tercero = escenario && exacto
+        ? {
+            ...escenario,
+            ...exacto,
+            objetivo: exacto.beneficio
+        }
+        : null;
+
+    const colores = [
+        "#527B60",
+        "#8A72B8",
+        "#193D30"
+    ];
+
+    [...base, tercero].forEach((m, k) => {
+
+        const i = k + 1;
+
+        const tarjeta = root.querySelector(".rc3-m" + i);
+
+        const img = tarjeta.querySelector("img");
+
+        const aviso = tarjeta.querySelector(".rc3-no-solution");
+
+        img.hidden = rc3Vista === "graph" || !m;
+        aviso.hidden = !!m;
+
+        tarjeta.classList.toggle("rc3-infactible", !m);
+
+        const labels = {
+
+            obj: m ? rc3Num(m.objetivo) : "—",
+
+            n: m ? m.corredores.length + " / 26" : "—",
+
+            cost: m ? rc3Num(m.coste) : "—",
+
+            benefit: m
+                ? rc3Num(
+                    m.beneficio / RC3_REFERENCIA * 100, 1
+                ) + " %"
+                : "—"
+
+        };
+
+        for (const [id, val] of Object.entries(labels)) {
+
+            root.querySelector(
+                "#rc3-" + id + "-" + i
+            ).textContent = val;
+
+        }
+
+        pintar(
+
+            "rc3-svg-" + i,
+
+            m
+                ? (
+                    rc3Vista === "map"
+
+                    ? recorridos(m.corredores, colores[k], 8)
+                      + etiquetasMapa()
+
+                    : aristas(m.corredores, colores[k], 7)
+                      + nodosGrafo(
+                          POSICION,
+                          "#193D30",
+                          "#FFFFFF",
+                          29
+                      )
+                )
+                : ""
+
+        );
+
+    });
+
+    /* COMPARACIÓN MODELO I Y MODELO II */
+
+    const a = base[0];
+    const b = base[1];
+
+    const comunes = a.corredores.filter(c =>
+        b.corredores.includes(c)
+    ).length;
+
+    const ahorro = (a.coste - b.coste) / a.coste * 100;
+
+    root.querySelector("#rc3-summary12").innerHTML =
+
+        rc3Grado === 3
+
+        ? `<strong>I y II: misma red</strong>
+           <span>13 corredores en común, mismo coste físico.</span>`
+
+        : `<strong>I y II: redes distintas</strong>
+           <span>
+               ${comunes} corredores en común.
+               II reduce el coste físico un
+               ${rc3Num(ahorro, 1)} %.
+           </span>`;
+
+    /* COMPARACIÓN MODELO II Y MODELO III */
+
+    if (tercero) {
+
+        const ncomun = b.corredores.filter(c =>
+            tercero.corredores.includes(c)
+        ).length;
+
+        const beneficioII = rc3Num(
+            b.beneficio / RC3_REFERENCIA * 100, 1
+        );
+
+        const beneficioIII = rc3Num(
+            tercero.beneficio / RC3_REFERENCIA * 100, 1
+        );
+
+        root.querySelector("#rc3-summary23").innerHTML =
+
+            `<strong>
+                II y III: ${ncomun} corredores en común
+             </strong>
+
+             <span>
+                Beneficio: ${beneficioII} %
+                a ${beneficioIII} %
+                con B = ${presupuesto}.
+             </span>`;
+
+    } else {
+
+        root.querySelector("#rc3-summary23").innerHTML =
+
+            `<strong>Modelo III: infactible</strong>
+
+             <span>
+                Presupuesto mínimo para L = ${rc3Grado}:
+                ${rc3Num(b.coste)} ud.
+             </span>`;
+
+    }
+
+}
+
+/* INICIALIZAR CONTROLES */
+
+function iniciarComparacionModelos() {
+
+    const root = document.getElementById("resultados-costes");
+
+    const select = root?.querySelector("#rc3-budget");
+
+    if (!select) return;
+
+    select.addEventListener("change", () => {
+
+        actualizarComparacionModelos();
+        select.blur();
+
+    });
+
+    root.querySelectorAll(
+        "[data-rc3-l], [data-rc3-view]"
+    ).forEach(b => {
+
+        b.addEventListener("click", () => {
+
+            const key = b.dataset.rc3L !== undefined
+                ? "rc3L"
+                : "rc3View";
+
+            if (key === "rc3L") {
+
+                rc3Grado = Number(b.dataset[key]);
+
+            } else {
+
+                rc3Vista = b.dataset[key];
+
+            }
+
+            root.querySelectorAll(
+
+                key === "rc3L"
+                    ? "[data-rc3-l]"
+                    : "[data-rc3-view]"
+
+            ).forEach(x => {
+
+                x.classList.toggle("activo", x === b);
+
+                x.setAttribute(
+                    "aria-pressed",
+                    String(x === b)
+                );
+
+            });
+
+            actualizarComparacionModelos();
+
+            b.blur();
+
+        });
+
+    });
+
+    actualizarComparacionModelos();
+
+}
+
+iniciarComparacionModelos();
+
+
+
+/* =========================================
+   12. GRÁFICA PRESUPUESTO - BENEFICIO
+   ========================================= */
+
+function dibujarCompromisoCosteBeneficio() {
+
+    const svg = document.getElementById("svg-compromiso");
+
+    if (!svg) return;
+
+    /* RESULTADOS DEL MODELO III */
+
+    const series = {
+        3: [{
+            presupuesto: 387.8222,
+            beneficio: 918.1954
+        }],
+
+        4: [{
+            presupuesto: 650.2227,
+            beneficio: 1335.5101
+        }]
+    };
+
+    Object.entries(RC3_EXACT).forEach(([clave, datos]) => {
+
+        const [L, presupuesto] = clave.split("-").map(Number);
+
+        series[L].push({
+            presupuesto: presupuesto,
+            beneficio: datos.beneficio
+        });
+
+    });
+
+    series[3].sort((a, b) => a.presupuesto - b.presupuesto);
+    series[4].sort((a, b) => a.presupuesto - b.presupuesto);
+
+    /* DIMENSIONES DE LA GRÁFICA */
+
+    const xInicio = 80;
+    const xFin = 1070;
+
+    const yInicio = 24;
+    const yFin = 235;
+
+    const presupuestoMin = 375;
+    const presupuestoMax = 975;
+
+    const beneficioMin = 40;
+    const beneficioMax = 100;
+
+    const colorL3 = "#527B60";
+    const colorL4 = "#8A72B8";
+
+    function x(valor) {
+
+        return xInicio +
+            (valor - presupuestoMin) /
+            (presupuestoMax - presupuestoMin) *
+            (xFin - xInicio);
+
+    }
+
+    function y(valor) {
+
+        return yFin -
+            (valor - beneficioMin) /
+            (beneficioMax - beneficioMin) *
+            (yFin - yInicio);
+
+    }
+
+    function beneficioRelativo(valor) {
+
+        return valor / RC3_REFERENCIA * 100;
+
+    }
+
+    let dibujo = "";
+
+    /* ZONA DE SATURACIÓN */
+
+    dibujo += `
+        <rect
+            x="${x(900)}"
+            y="${yInicio}"
+            width="${xFin - x(900)}"
+            height="${yFin - yInicio}"
+            fill="#EDF1EB"
+        />
+    `;
+
+    /* CUADRÍCULA HORIZONTAL Y EJE Y */
+
+    for (let valor = 40; valor <= 100; valor += 10) {
+
+        const py = y(valor);
+
+        dibujo += `
+            <line
+                x1="${xInicio}"
+                y1="${py}"
+                x2="${xFin}"
+                y2="${py}"
+                stroke="#D8DED3"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+            />
+
+            <text
+                x="${xInicio - 12}"
+                y="${py + 4}"
+                text-anchor="end"
+                font-size="13"
+                fill="#64736B"
+            >
+                ${valor} %
+            </text>
+        `;
+
+    }
+
+    /* CUADRÍCULA VERTICAL Y EJE X */
+
+    for (let valor = 400; valor <= 950; valor += 50) {
+
+        const px = x(valor);
+
+        dibujo += `
+            <line
+                x1="${px}"
+                y1="${yInicio}"
+                x2="${px}"
+                y2="${yFin}"
+                stroke="#EEF0EA"
+                stroke-width="1"
+            />
+
+            <text
+                x="${px}"
+                y="${yFin + 20}"
+                font-size="12"
+                text-anchor="middle"
+                fill="#64736B"
+            >
+                ${valor}
+            </text>
+        `;
+
+    }
+
+    /* EJES PRINCIPALES */
+
+    dibujo += `
+        <line
+            x1="${xInicio}"
+            y1="${yInicio}"
+            x2="${xInicio}"
+            y2="${yFin}"
+            stroke="#64736B"
+            stroke-width="1.5"
+        />
+
+        <line
+            x1="${xInicio}"
+            y1="${yFin}"
+            x2="${xFin}"
+            y2="${yFin}"
+            stroke="#64736B"
+            stroke-width="1.5"
+        />
+    `;
+
+    /* UMBRAL DE FACTIBILIDAD: L = 3 */
+
+    dibujo += `
+        <line
+            x1="${x(387.8222)}"
+            y1="${yInicio}"
+            x2="${x(387.8222)}"
+            y2="${yFin}"
+            stroke="${colorL3}"
+            stroke-width="1.8"
+            stroke-dasharray="5 6"
+            opacity="0.5"
+        />
+    `;
+
+    /* UMBRAL DE FACTIBILIDAD: L = 4 */
+
+    dibujo += `
+        <line
+            x1="${x(650.2227)}"
+            y1="${yInicio}"
+            x2="${x(650.2227)}"
+            y2="${yFin}"
+            stroke="${colorL4}"
+            stroke-width="1.8"
+            stroke-dasharray="5 6"
+            opacity="0.5"
+        />
+
+        <text
+            x="${x(650.2227) - 9}"
+            y="${yFin - 12}"
+            font-size="12"
+            font-weight="600"
+            text-anchor="end"
+            fill="${colorL4}"
+        >
+            L = 4: no factible
+        </text>
+    `;
+
+    /* REPRESENTACIÓN DE LOS ESCENARIOS */
+
+    [3, 4].forEach(L => {
+
+        const color = L === 3 ? colorL3 : colorL4;
+
+        const puntos = series[L].map(d => [
+
+            x(d.presupuesto),
+
+            y(beneficioRelativo(d.beneficio))
+
+        ]);
+
+        const caminoSvg = puntos.map((p, i) =>
+
+            `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`
+
+        ).join(" ");
+
+        dibujo += `
+            <path
+                d="${caminoSvg}"
+                fill="none"
+                stroke="${color}"
+                stroke-width="${L === 3 ? 3.5 : 2.5}"
+                stroke-dasharray="${L === 4 ? "7 5" : "none"}"
+                stroke-linejoin="round"
+                opacity="0.9"
+            />
+        `;
+
+        puntos.forEach(p => {
+
+            dibujo += `
+                <circle
+                    cx="${p[0]}"
+                    cy="${p[1]}"
+                    r="${L === 3 ? 5 : 3}"
+                    fill="${L === 3 ? "#FFFFFF" : color}"
+                    stroke="${color}"
+                    stroke-width="2"
+                />
+            `;
+
+        });
+
+    });
+
+    /* RESULTADO DESTACADO: B = 800 */
+
+    dibujo += `
+        <text
+            x="${x(800) - 12}"
+            y="${y(95.164) - 13}"
+            text-anchor="end"
+            font-size="15"
+            font-weight="bold"
+            fill="#233C30"
+        >
+            95,2 %
+        </text>
+    `;
+
+    /* RESULTADO DESTACADO: B = 900 */
+
+    dibujo += `
+        <text
+            x="${x(900) - 10}"
+            y="${y(100) - 9}"
+            text-anchor="end"
+            font-size="15"
+            font-weight="bold"
+            fill="#233C30"
+        >
+            100 %
+        </text>
+
+        <text
+            x="${(x(900) + xFin) / 2}"
+            y="${yInicio + 34}"
+            text-anchor="middle"
+            font-size="11"
+            font-weight="bold"
+            fill="#527B60"
+        >
+            SATURACIÓN
+        </text>
+    `;
+
+    /* ETIQUETAS DE LOS EJES */
+
+    dibujo += `
+        <text
+            x="${(xInicio + xFin) / 2}"
+            y="280"
+            text-anchor="middle"
+            font-size="14"
+            fill="#233C30"
+        >
+            Presupuesto disponible (unidades de coste)
+        </text>
+
+        <text
+            x="17"
+            y="${(yInicio + yFin) / 2}"
+            transform="rotate(-90 17 ${(yInicio + yFin) / 2})"
+            text-anchor="middle"
+            font-size="14"
+            fill="#233C30"
+        >
+            Beneficio ecológico relativo (%)
+        </text>
+    `;
+
+    svg.innerHTML = dibujo;
+
+}
+
+dibujarCompromisoCosteBeneficio();
+
+
+/* =========================================
+   ANIMACIÓN DE LA GRÁFICA PRESUPUESTO-BENEFICIO
+   ========================================= */
+
+function animarGraficaCompromiso() {
+
+    const svg = document.getElementById("svg-compromiso");
+
+    if (!svg) return;
+
+    const ns = "http://www.w3.org/2000/svg";
+
+    /* DURACIÓN DE LA ANIMACIÓN */
+
+    const DURACION = 12000;
+
+    /* CREAR MÁSCARA PARA REVELAR LA GRÁFICA */
+
+    const defs = document.createElementNS(ns, "defs");
+
+    const clip = document.createElementNS(ns, "clipPath");
+
+    clip.setAttribute("id", "cb-animacion-clip");
+
+    const rect = document.createElementNS(ns, "rect");
+
+    rect.setAttribute("x", "0");
+    rect.setAttribute("y", "0");
+    rect.setAttribute("width", "1100");
+    rect.setAttribute("height", "290");
+
+    clip.appendChild(rect);
+    defs.appendChild(clip);
+    svg.appendChild(defs);
+
+    /* AGRUPAR LAS CURVAS, PUNTOS Y RESULTADOS */
+
+    const grupo = document.createElementNS(ns, "g");
+
+    grupo.setAttribute(
+        "clip-path",
+        "url(#cb-animacion-clip)"
+    );
+
+    const elementos = Array.from(
+
+        svg.querySelectorAll(
+            'path, circle, text[font-weight="bold"]'
+        )
+
+    );
+
+    elementos.forEach(elemento => {
+
+        grupo.appendChild(elemento);
+
+    });
+
+    svg.appendChild(grupo);
+
+    let fotograma = null;
+
+    /* INICIAR ANIMACIÓN */
+
+    function iniciar() {
+
+        if (fotograma !== null) {
+
+            cancelAnimationFrame(fotograma);
+
+        }
+
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+
+            rect.setAttribute("width", "1100");
+            return;
+
+        }
+
+        rect.setAttribute("width", "80");
+
+        let inicio = null;
+
+        function animar(tiempo) {
+
+            if (inicio === null) inicio = tiempo;
+
+            const transcurrido = tiempo - inicio;
+
+            const progreso = Math.min(
+                transcurrido / DURACION,
+                1
+            );
+
+            const anchura = 80 + progreso * 1020;
+
+            rect.setAttribute("width", anchura);
+
+            if (progreso < 1) {
+
+                fotograma = requestAnimationFrame(animar);
+
+            } else {
+
+                fotograma = null;
+
+            }
+
+        }
+
+        fotograma = requestAnimationFrame(animar);
+
+    }
+
+    /* ACTIVAR AL ENTRAR EN LA DIAPOSITIVA */
+
+    function comprobarDiapositiva(diapositiva) {
+
+        if (diapositiva?.id === "escenarios") {
+
+            iniciar();
+
+        } else {
+
+            if (fotograma !== null) {
+
+                cancelAnimationFrame(fotograma);
+                fotograma = null;
+
+            }
+
+            rect.setAttribute("width", "1100");
+
+        }
+
+    }
+
+    Reveal.on("slidechanged", evento => {
+
+        comprobarDiapositiva(evento.currentSlide);
+
+    });
+
+    Reveal.on("ready", evento => {
+
+        comprobarDiapositiva(evento.currentSlide);
+
+    });
+
+    if (Reveal.isReady()) {
+
+        comprobarDiapositiva(Reveal.getCurrentSlide());
+
+    }
+
+}
+
+animarGraficaCompromiso();
+
+
+
+/* =========================================
+   13. ROBUSTEZ DEL MODELO III
+   L = 4 · B = 900
+   ========================================= */
+
+const ROBUSTEZ_MODELO_III = {
+
+    L: 4,
+
+    presupuesto: 900,
+
+    coste: 893.4541481883506,
+
+    beneficio: 2025.886109833818,
+
+    peorFallo: {
+
+        segmento: "S000217",
+
+        punto: [87.1, 444.7],
+
+        perdidos: [
+
+            "CE12",
+            "CE13",
+            "CE15",
+            "CE16",
+            "CE20",
+            "CE22",
+            "CE23",
+            "CE24",
+            "CE25",
+            "CE26"
+
+        ],
+
+        porc: 43.699651985451155,
+
+        conectado: true,
+
+        gradoMinimoRestante: 2
+
+    },
+
+    falloDesconexion: {
+
+        segmento: "S000015",
+
+        punto: [434.0, 663.6],
+
+        perdidos: [
+
+            "CE08",
+            "CE19",
+            "CE25",
+            "CE26"
+
+        ],
+
+        porc: 7.355721598263363,
+
+        conectado: false,
+
+        nodoAislado: "N08"
+
+    }
+
+};
+
+/* DIBUJAR RED ÓPTIMA DEL MODELO III */
+
+function dibujarRobustezModeloIII() {
+
+    const escenario = DATOS.escenarios.find(e =>
+
+        e.L === 4 &&
+        e.presupuesto === 900
+
+    );
+
+    if (!escenario) return;
+
+    pintar(
+
+        "svg-fragil-beneficio",
+
+        recorridos(
+            escenario.corredores,
+            COLOR.lavanda,
+            7
+        )
+
+        + etiquetasMapa()
+
+    );
+
+    /* DIBUJAR CORREDORES AFECTADOS POR EL PEOR FALLO */
+
+    const fallo = ROBUSTEZ_MODELO_III.peorFallo;
+
+    pintar(
+
+        "svg-fallo-beneficio",
+
+        recorridos(
+            fallo.perdidos,
+            COLOR.fallo,
+            8
+        )
+
+        + `
+            <circle
+                cx="${fallo.punto[0]}"
+                cy="${fallo.punto[1]}"
+                r="24"
+                fill="none"
+                stroke="${COLOR.oscuro}"
+                stroke-width="6"
+            >
+
+                <animate
+                    attributeName="r"
+                    values="18;34;18"
+                    dur="2s"
+                    repeatCount="indefinite"
+                />
+
+            </circle>
+        `
+
+    );
+
+}
+
+dibujarRobustezModeloIII();
+
+
+const RB4_DATOS = {"750": {"coste": 741.8531201147041, "beneficio": 1834.234041427795, "corredores": ["CE01", "CE02", "CE03", "CE04", "CE05", "CE07", "CE08", "CE09", "CE11", "CE12", "CE13", "CE15", "CE16", "CE17", "CE18", "CE19", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_criticos": 1, "max_corredores_perdidos": 10, "peor": {"segmento": "S000217", "perdidos": ["CE12", "CE13", "CE15", "CE16", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_perdidos": 10, "porc": 48.26566074031852, "conectado": true, "grado": 2, "aislados": "", "punto": [87.1, 444.6]}, "desconexion": {"segmento": "S000015", "perdidos": ["CE08", "CE19", "CE25", "CE26"], "numero_perdidos": 4, "porc": 8.124292689566776, "conectado": false, "grado": 0, "aislados": "N08", "punto": [434.0, 663.6]}}, "800": {"coste": 795.0056633785175, "beneficio": 1927.9152442944398, "corredores": ["CE01", "CE02", "CE03", "CE04", "CE05", "CE07", "CE08", "CE09", "CE10", "CE11", "CE12", "CE13", "CE15", "CE16", "CE17", "CE18", "CE19", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_criticos": 1, "max_corredores_perdidos": 10, "peor": {"segmento": "S000217", "perdidos": ["CE12", "CE13", "CE15", "CE16", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_perdidos": 10, "porc": 45.92033712265026, "conectado": true, "grado": 2, "aislados": "", "punto": [87.1, 444.6]}, "desconexion": {"segmento": "S000015", "perdidos": ["CE08", "CE19", "CE25", "CE26"], "numero_perdidos": 4, "porc": 7.729517289635831, "conectado": false, "grado": 0, "aislados": "N08", "punto": [434.0, 663.6]}}, "900": {"coste": 893.4541481883506, "beneficio": 2025.886109833818, "corredores": ["CE01", "CE02", "CE03", "CE04", "CE05", "CE07", "CE08", "CE09", "CE10", "CE11", "CE12", "CE13", "CE14", "CE15", "CE16", "CE17", "CE18", "CE19", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_criticos": 1, "max_corredores_perdidos": 10, "peor": {"segmento": "S000217", "perdidos": ["CE12", "CE13", "CE15", "CE16", "CE20", "CE22", "CE23", "CE24", "CE25", "CE26"], "numero_perdidos": 10, "porc": 43.699651985451155, "conectado": true, "grado": 2, "aislados": "", "punto": [87.1, 444.6]}, "desconexion": {"segmento": "S000015", "perdidos": ["CE08", "CE19", "CE25", "CE26"], "numero_perdidos": 4, "porc": 7.355721598263363, "conectado": false, "grado": 0, "aislados": "N08", "punto": [434.0, 663.6]}}};
+
+
+/* =========================================
+   EVALUACIÓN INTERACTIVA DE ROBUSTEZ
+   ========================================= */
+
+let rb4Modo = "inicial";
+
+function rb4Formato(valor, decimales = 2) {
+
+    return Number(valor).toLocaleString("es-ES", {
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+    });
+
+}
+
+function rb4Actualizar() {
+
+    const root = document.getElementById("fragilidad");
+
+    const control = root?.querySelector("#rb4-presupuesto");
+
+    if (!control) return;
+
+    const presupuesto = control.value;
+
+    const datos = RB4_DATOS[presupuesto];
+
+    if (!datos) return;
+
+    const total = datos.corredores.length;
+
+    const fallo = rb4Modo === "inicial"
+        ? null
+        : datos[rb4Modo];
+
+    function escribir(id, texto) {
+
+        document.getElementById(id).textContent = texto;
+
+    }
+
+    /* RESULTADOS DE LA RED INICIAL */
+
+    escribir(
+        "rb4-coste",
+        rb4Formato(datos.coste)
+    );
+
+    escribir(
+        "rb4-beneficio",
+        rb4Formato(
+            datos.beneficio / RC3_REFERENCIA * 100,
+            1
+        ) + " %"
+    );
+
+    escribir(
+        "rb4-corredores",
+        total + " / 26"
+    );
+
+    escribir(
+        "rb4-criticos",
+        datos.numero_criticos
+    );
+
+    /* RESULTADOS DE VULNERABILIDAD */
+
+    const perdida = fallo
+        ? fallo.porc
+        : datos.peor.porc;
+
+    const afectados = fallo
+        ? fallo.numero_perdidos
+        : datos.max_corredores_perdidos;
+
+    escribir(
+        "rb4-perdida-titulo",
+        fallo
+            ? "Pérdida de beneficio"
+            : "Pérdida máxima de beneficio"
+    );
+
+    escribir(
+        "rb4-afectados-titulo",
+        fallo
+            ? "Corredores inutilizados"
+            : "Máximo de corredores inutilizados"
+    );
+
+    escribir(
+        "rb4-perdida",
+        "−" + rb4Formato(perdida, 1) + " %"
+    );
+
+    escribir(
+        "rb4-afectados",
+        afectados + " / " + total
+    );
+
+    /* DIBUJAR RED ÓPTIMA */
+
+    let dibujo = recorridos(
+
+        datos.corredores,
+
+        COLOR.lavanda,
+
+        7
+
+    );
+
+    /* REPRESENTAR FALLO SELECCIONADO */
+
+    if (fallo) {
+
+        dibujo += recorridos(
+
+            fallo.perdidos,
+
+            COLOR.fallo,
+
+            9
+
+        );
+
+        dibujo += `
+            <circle
+                cx="${fallo.punto[0]}"
+                cy="${fallo.punto[1]}"
+                r="24"
+                fill="none"
+                stroke="#233C30"
+                stroke-width="6"
+            >
+
+                <animate
+                    attributeName="r"
+                    values="18;34;18"
+                    dur="2s"
+                    repeatCount="indefinite"
+                />
+
+            </circle>
+        `;
+
+        /* RESALTAR LOS HÁBITATS AISLADOS */
+
+        if (fallo.aislados) {
+
+            const aislados = fallo.aislados
+                .split(",")
+                .map(n => n.trim());
+
+            aislados.forEach(n => {
+
+                const punto = DATOS.nodos[n];
+
+                if (!punto) return;
+
+                dibujo += `
+                    <circle
+                        cx="${punto[0]}"
+                        cy="${punto[1]}"
+                        r="32"
+                        fill="#B25849"
+                        fill-opacity="0.15"
+                        stroke="#B25849"
+                        stroke-width="5"
+                        stroke-dasharray="7 5"
+                    />
+                `;
+
+            });
+
+        }
+
+    }
+
+    dibujo += etiquetasMapa();
+
+    pintar("rb4-svg", dibujo);
+
+    /* BARRA DE BENEFICIO */
+
+    const perdido = fallo ? fallo.porc : 0;
+
+    const conservado = 100 - perdido;
+
+    document.getElementById(
+        "rb4-conservado"
+    ).style.width = conservado + "%";
+
+    document.getElementById(
+        "rb4-perdido"
+    ).style.width = perdido + "%";
+
+    escribir(
+        "rb4-conservado",
+        rb4Formato(conservado, 1) + " %"
+    );
+
+    escribir(
+        "rb4-perdido",
+        perdido > 0
+            ? rb4Formato(perdido, 1) + " %"
+            : ""
+    );
+
+    escribir(
+        "rb4-barra-titulo",
+        fallo
+            ? "BENEFICIO CONSERVADO Y PERDIDO TRAS EL FALLO"
+            : "BENEFICIO INICIAL DE LA SOLUCIÓN"
+    );
+
+    /* ESTADO DE LA RED */
+
+    const panelEstado = document.querySelector(".rb4-estado");
+
+    panelEstado.classList.toggle(
+        "desconectada",
+        !!fallo && !fallo.conectado
+    );
+
+    if (!fallo) {
+
+        escribir(
+            "rb4-estado-titulo",
+            "Red óptima inicial"
+        );
+
+        escribir(
+            "rb4-estado-texto",
+            "Los ocho hábitats están conectados y se cumple "
+            + "el grado mínimo L = 4."
+        );
+
+    } else if (fallo.conectado) {
+
+        escribir(
+            "rb4-estado-titulo",
+            "Conectividad conservada"
+        );
+
+        escribir(
+            "rb4-estado-texto",
+            "Fallo del segmento " + fallo.segmento
+            + ". La red permanece conectada. Grado mínimo restante: "
+            + fallo.grado + "."
+        );
+
+    } else {
+
+        escribir(
+            "rb4-estado-titulo",
+            "Red desconectada"
+        );
+
+        escribir(
+            "rb4-estado-texto",
+            "Fallo del segmento " + fallo.segmento
+            + ". Hábitats aislados: "
+            + (fallo.aislados || "ninguno")
+            + ". Grado mínimo restante: "
+            + fallo.grado + "."
+        );
+
+    }
+
+    /* DESACTIVAR OPCIÓN SI NO EXISTE DESCONEXIÓN */
+
+    const botonDesconexion = root.querySelector(
+
+        '[data-rb4-fallo="desconexion"]'
+
+    );
+
+    botonDesconexion.disabled = !datos.desconexion;
+
+    /* ACTUALIZAR BOTONES */
+
+    root.querySelectorAll(
+        "[data-rb4-fallo]"
+    ).forEach(boton => {
+
+        const activo = boton.dataset.rb4Fallo === rb4Modo;
+
+        boton.classList.toggle("activo", activo);
+
+        boton.setAttribute(
+            "aria-pressed",
+            String(activo)
+        );
+
+    });
+
+}
+
+/* INICIALIZAR SELECTORES */
+
+function iniciarRobustezInteractiva() {
+
+    const selector = document.getElementById(
+        "rb4-presupuesto"
+    );
+
+    if (!selector) return;
+
+    selector.addEventListener("change", () => {
+
+        rb4Actualizar();
+
+        selector.blur();
+
+    });
+
+    document.querySelectorAll(
+
+        "#fragilidad [data-rb4-fallo]"
+
+    ).forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            rb4Modo = boton.dataset.rb4Fallo;
+
+            rb4Actualizar();
+
+            boton.blur();
+
+        });
+
+    });
+
+    rb4Actualizar();
+
+}
+
+iniciarRobustezInteractiva();
+
+
+
+/* =========================================
+   CONTROL DE FALLOS MEDIANTE EL MANDO
+   ========================================= */
+
+function sincronizarRobustezConFragmentos() {
+
+    const diapositiva = Reveal.getCurrentSlide();
+
+    if (diapositiva?.id !== "fragilidad") return;
+
+    const pasoEcologico = document.getElementById(
+        "rb4-paso-ecologico"
+    );
+
+    const pasoConectividad = document.getElementById(
+        "rb4-paso-conectividad"
+    );
+
+    if (!pasoEcologico || !pasoConectividad) return;
+
+    if (pasoConectividad.classList.contains("visible")) {
+
+        rb4Modo = "desconexion";
+
+    } else if (pasoEcologico.classList.contains("visible")) {
+
+        rb4Modo = "peor";
+
+    } else {
+
+        rb4Modo = "inicial";
+
+    }
+
+    rb4Actualizar();
+
+}
+
+/* AVANZAR EN LA SIMULACIÓN */
+
+Reveal.on("fragmentshown", () => {
+
+    sincronizarRobustezConFragmentos();
+
+});
+
+/* RETROCEDER EN LA SIMULACIÓN */
+
+Reveal.on("fragmenthidden", () => {
+
+    sincronizarRobustezConFragmentos();
+
+});
+
+/* ENTRAR EN LA DIAPOSITIVA */
+
+Reveal.on("slidechanged", () => {
+
+    sincronizarRobustezConFragmentos();
+
+});
+
+Reveal.on("ready", () => {
+
+    sincronizarRobustezConFragmentos();
+
+});
+
+if (Reveal.isReady()) {
+
+    sincronizarRobustezConFragmentos();
+
+}
