@@ -8279,3 +8279,922 @@ body {
     margin: 0 auto !important;
 
 }
+
+/* =========================================
+   FUNDAMENTO CIENTÍFICO - DISEÑO FINAL
+   ========================================= */
+
+.articulo-v2 .articulo-layout {
+    grid-template-columns:
+        minmax(0, 1.5fr) 40px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* Imagen y función objetivo */
+
+.articulo-modelo-superior {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.articulo-v2 .articulo-imagen-original {
+    height: 145px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.articulo-subtitulo {
+    display: block;
+    font-size: 0.4em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--verde);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.articulo-v2 .articulo-objetivo {
+    padding: 14px 10px;
+}
+
+.articulo-v2 .articulo-objetivo .formula {
+    font-size: 0.78em;
+}
+
+/* Fundamentos matemáticos del artículo */
+
+.articulo-fundamentos {
+    margin-top: 12px;
+}
+
+.articulo-fundamento {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+    border-top: 1px solid var(--borde);
+}
+
+.articulo-fundamento strong {
+    color: var(--bosque);
+    font-size: 0.55em;
+}
+
+.articulo-fundamento span {
+    color: #64736B;
+    font-size: 0.47em;
+    line-height: 1.3;
+}
+
+/* Aplicación empírica del artículo */
+
+.articulo-caso {
+    background: #EDF1EB;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin-top: 10px;
+}
+
+.articulo-caso-titulo {
+    font-size: 0.37em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--verde);
+}
+
+.articulo-caso-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 7px;
+    gap: 15px;
+}
+
+.articulo-caso-datos > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.articulo-caso-datos strong {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 1.2em;
+    color: var(--bosque);
+}
+
+.articulo-caso-datos span {
+    font-size: 0.45em;
+    color: #64736B;
+}
+
+/* Desarrollo propio simplificado */
+
+.articulo-v2 .articulo-aportaciones {
+    display: flex;
+    flex-direction: column;
+}
+
+.articulo-v2 .aportacion {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+}
+
+.articulo-v2 .aportacion h4 {
+    font-size: 0.68em;
+    line-height: 1.35;
+    margin: 0;
+}
+
+
+/* =========================================
+   ARTÍCULO - APORTACIÓN PROPIA SIMPLIFICADA
+   ========================================= */
+
+.articulo-v2 .articulo-aportaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.articulo-transferencia {
+    padding: 8px 0;
+}
+
+.reveal .articulo-transferencia h3 {
+    font-family: Georgia, serif;
+    font-size: 0.83em;
+    color: var(--bosque);
+    margin: 0 0 14px;
+}
+
+.articulo-elemento-conservado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 0.55em;
+    color: var(--grafito);
+}
+
+.articulo-elemento-conservado > span {
+    color: var(--verde);
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+/* Nueva función objetivo */
+
+.articulo-nuevo-objetivo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    background: #EEEAF5;
+    border-left: 4px solid var(--lavanda);
+    border-radius: 7px;
+    padding: 15px 12px;
+}
+
+.articulo-nuevo-objetivo .articulo-subtitulo {
+    color: #806EA3;
+    text-align: center;
+    margin: 0;
+}
+
+.reveal .articulo-nuevo-objetivo h3 {
+    font-family: Georgia, serif;
+    font-size: 0.8em;
+    text-align: center;
+    line-height: 1.2;
+    color: var(--bosque);
+    margin: 3px 0;
+}
+
+.reveal .articulo-nuevo-objetivo .formula {
+    font-size: 0.8em;
+    width: 100%;
+}
+
+.reveal .articulo-nuevo-objetivo .katex-display {
+    text-align: center;
+    margin: 3px 0;
+}
+
+.reveal .articulo-nuevo-objetivo .katex-display > .katex {
+    text-align: center;
+}
+
+.articulo-sujeto-a {
+    font-size: 0.45em;
+    text-align: center;
+    color: #64736B;
+    margin-top: 5px;
+}
+
+/* =========================================
+   DIAPOSITIVA 3 - FUNDAMENTO CIENTÍFICO
+   DISEÑO COMPACTO
+   ========================================= */
+
+.reveal .slides section#fundamento-cientifico {
+    padding: 24px 65px 20px !important;
+    box-sizing: border-box;
+}
+
+/* CABECERA */
+
+#fundamento-cientifico .numero-seccion {
+    margin: 0 0 14px;
+    font-size: 13px;
+}
+
+.reveal #fundamento-cientifico h2 {
+    font-size: 48px;
+    line-height: 1.08;
+    margin: 0 0 12px;
+}
+
+#fundamento-cientifico .articulo-cita {
+    padding: 10px 18px;
+    margin-bottom: 12px;
+}
+
+.reveal #fundamento-cientifico .articulo-cita h3 {
+    font-size: 25px;
+    margin: 0 0 4px;
+}
+
+.reveal #fundamento-cientifico .articulo-cita p {
+    font-size: 15px;
+    margin: 0;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+#fundamento-cientifico .articulo-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr) 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+#fundamento-cientifico .articulo-origen,
+#fundamento-cientifico .articulo-aportaciones {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+}
+
+#fundamento-cientifico .articulo-etiqueta {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    margin: 0 0 10px;
+}
+
+/* GRAFO Y FUNCIÓN OBJETIVO ORIGINAL */
+
+#fundamento-cientifico .articulo-modelo-superior {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+#fundamento-cientifico .articulo-imagen-original {
+    display: block;
+    height: 110px;
+    width: 100%;
+    object-fit: contain;
+    margin: 0;
+}
+
+.reveal #fundamento-cientifico .articulo-pie-imagen {
+    font-size: 9px;
+    line-height: 1.2;
+    margin: 4px 0 0;
+    text-align: center;
+}
+
+#fundamento-cientifico .articulo-objetivo {
+    padding: 10px 8px;
+    background: #EDF1EB;
+    border-radius: 6px;
+}
+
+#fundamento-cientifico .articulo-subtitulo {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    color: var(--verde);
+    margin: 0 0 6px;
+}
+
+.reveal #fundamento-cientifico
+.articulo-objetivo .formula {
+    font-size: 23px;
+}
+
+.reveal #fundamento-cientifico
+.articulo-objetivo p {
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    margin: 7px 0 0;
+}
+
+/* RESTRICCIONES DEL ARTÍCULO */
+
+#fundamento-cientifico .articulo-fundamentos {
+    margin-top: 10px;
+}
+
+#fundamento-cientifico .articulo-restricciones-titulo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: var(--verde);
+    margin: 0 0 7px;
+}
+
+#fundamento-cientifico .articulo-restricciones {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+#fundamento-cientifico .articulo-restriccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-width: 0;
+    min-height: 64px;
+
+    background: #F7F9F6;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 6px 5px;
+    box-sizing: border-box;
+}
+
+#fundamento-cientifico .articulo-restriccion strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.reveal #fundamento-cientifico
+.articulo-restriccion .formula {
+    display: block;
+    font-size: 16px !important;
+    width: 100%;
+    margin: 0;
+}
+
+/* CENTRAR LAS FÓRMULAS */
+
+.reveal #fundamento-cientifico .katex-display {
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.reveal #fundamento-cientifico
+.katex-display > .katex {
+    text-align: center !important;
+}
+
+/* NOTACIÓN MATEMÁTICA */
+
+#fundamento-cientifico .articulo-variables {
+    font-size: 10px;
+    line-height: 1.2;
+    color: #64736B;
+    text-align: center;
+    margin: 6px 0 0;
+}
+
+/* APLICACIÓN EMPÍRICA */
+
+#fundamento-cientifico .articulo-caso {
+    background: #EDF1EB;
+    padding: 7px 12px;
+    border-radius: 6px;
+    margin: 8px 0 0;
+}
+
+#fundamento-cientifico .articulo-caso-titulo {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--verde);
+}
+
+#fundamento-cientifico .articulo-caso-datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 3px;
+}
+
+#fundamento-cientifico .articulo-caso-datos > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#fundamento-cientifico .articulo-caso-datos strong {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    line-height: 1.15;
+    font-weight: normal;
+    color: var(--bosque);
+}
+
+#fundamento-cientifico .articulo-caso-datos span {
+    font-size: 12px;
+    color: #64736B;
+}
+
+/* BLOQUE DERECHO */
+
+#fundamento-cientifico .articulo-aportaciones {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#fundamento-cientifico .articulo-transferencia {
+    padding: 5px 0;
+}
+
+.reveal #fundamento-cientifico
+.articulo-transferencia h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1.2;
+    color: var(--bosque);
+    margin: 0 0 12px;
+}
+
+#fundamento-cientifico .articulo-elemento-conservado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.3;
+    margin: 9px 0;
+}
+
+#fundamento-cientifico
+.articulo-elemento-conservado > span {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+/* APORTACIÓN PRINCIPAL */
+
+#fundamento-cientifico .articulo-nuevo-objetivo {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+
+    background: #EEEAF5;
+    border-left: 4px solid var(--lavanda);
+    border-radius: 7px;
+    padding: 18px 12px;
+}
+
+#fundamento-cientifico
+.articulo-nuevo-objetivo .articulo-subtitulo {
+    color: #806EA3;
+    margin: 0;
+}
+
+.reveal #fundamento-cientifico
+.articulo-nuevo-objetivo h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--bosque);
+    margin: 0 0 5px;
+}
+
+.reveal #fundamento-cientifico
+.articulo-nuevo-objetivo .formula {
+    font-size: 24px;
+}
+
+#fundamento-cientifico .articulo-sujeto-a {
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    color: #64736B;
+    margin: 4px 0;
+}
+
+/* FLECHA CENTRAL */
+
+#fundamento-cientifico .articulo-flecha {
+    align-self: center;
+    font-size: 42px;
+}
+
+/* FRANJA INFERIOR */
+
+#fundamento-cientifico .articulo-etapas {
+    margin-top: 12px;
+    padding: 8px 16px;
+}
+
+#fundamento-cientifico .articulo-etapa {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+#fundamento-cientifico .articulo-etapa small {
+    font-size: 10px;
+    margin-bottom: 3px;
+}
+
+/* ANÁLISIS PARAMÉTRICO - AJUSTE DE CIFRAS */
+
+#escenarios .cb-rendimiento .cb-cifra,
+#escenarios .cb-saturacion .cb-cifra {
+    font-size: 1.3em;
+    line-height: 1.2;
+    margin: 8px 0 5px;
+}
+
+/* =========================================
+   ROBUSTEZ - ESCENARIO ÚNICO DE FALLO
+   ========================================= */
+
+/* Ocultar los controles auxiliares de JavaScript */
+
+#fragilidad .rb4-auxiliar {
+    display: none !important;
+}
+
+/* Identificación del escenario */
+
+#fragilidad .rb4-escenario-fijo {
+    font-size: 0.43em;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #A0604C;
+}
+
+/* Aprovechar el espacio del mapa */
+
+#fragilidad .rb4-central {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#fragilidad .rb4-mapa {
+    margin: 4px auto;
+}
+
+#fragilidad .rb4-titulo-mapa {
+    margin-bottom: 5px;
+}
+
+#fragilidad .rb4-leyenda {
+    justify-content: center;
+    margin-top: 8px;
+}
+
+/* Identificación del segmento físico */
+
+#fragilidad .rb4-segmento-fallo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    color: #64736B;
+    font-size: 0.36em;
+
+    margin-top: 9px;
+}
+
+#fragilidad .rb4-circulo-fallo {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--bosque);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FUNDAMENTO CIENTÍFICO - MODELO ORIGINAL
+   ========================================= */
+
+#fundamento-cientifico.articulo-solo
+.articulo-origen {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 22px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-solo-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.85fr) minmax(0, 1.4fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* COLUMNA IZQUIERDA */
+
+#fundamento-cientifico.articulo-solo
+.articulo-solo-izquierda {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-figura {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-imagen-original {
+    width: 100%;
+    height: 185px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.reveal #fundamento-cientifico.articulo-solo
+.articulo-pie-imagen {
+    font-size: 10px;
+    margin: 6px 0;
+}
+
+/* FUNCIÓN OBJETIVO */
+
+#fundamento-cientifico.articulo-solo
+.articulo-objetivo {
+    padding: 12px 15px;
+}
+
+.reveal #fundamento-cientifico.articulo-solo
+.articulo-objetivo .formula {
+    font-size: 32px;
+}
+
+.reveal #fundamento-cientifico.articulo-solo
+.articulo-objetivo p {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* COLUMNA DERECHA */
+
+#fundamento-cientifico.articulo-solo
+.articulo-solo-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-restricciones-titulo {
+    font-size: 12px;
+    margin: 0;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-restricciones {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    flex: 1;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-restriccion {
+    min-height: 100px;
+    padding: 10px;
+    gap: 6px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-restriccion strong {
+    font-size: 15px;
+}
+
+.reveal #fundamento-cientifico.articulo-solo
+.articulo-restriccion .formula {
+    font-size: 21px !important;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-variables {
+    font-size: 11px;
+    margin: 0;
+}
+
+/* APLICACIÓN DEL ARTÍCULO */
+
+#fundamento-cientifico.articulo-solo
+.articulo-caso {
+    margin: 0;
+    padding: 10px 15px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-caso-titulo {
+    font-size: 11px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-caso-datos strong {
+    font-size: 32px;
+}
+
+#fundamento-cientifico.articulo-solo
+.articulo-caso-datos span {
+    font-size: 14px;
+}
+
+/* =========================================
+   DIJKSTRA - FORMULACIÓN DEL PESO ENTRE CELDAS
+   ========================================= */
+
+#corredores .dijkstra-ampliado {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 10px 12px;
+}
+
+#corredores .dijkstra-contenido {
+    min-width: 0;
+}
+
+#corredores .dijkstra-contenido h4 {
+    margin-bottom: 5px;
+}
+
+#corredores .dijkstra-etiqueta {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.34em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #64736B;
+    margin-top: 5px;
+}
+
+/* Fórmula matemática */
+
+#corredores .dijkstra-formula {
+    padding: 6px 0;
+}
+
+#corredores .dijkstra-formula .formula {
+    font-size: 0.65em;
+    color: var(--bosque);
+}
+
+#corredores .dijkstra-formula .katex-display {
+    margin: 0;
+    text-align: left;
+}
+
+#corredores .dijkstra-formula .katex-display > .katex {
+    text-align: left;
+}
+
+/* Definición de los parámetros */
+
+#corredores .dijkstra-parametros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 16px;
+    font-size: 0.40em;
+    color: #64736B;
+    margin-bottom: 7px;
+}
+
+#corredores .dijkstra-parametros strong {
+    color: var(--bosque);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+/* Descripción del algoritmo */
+
+#corredores .dijkstra-descripcion {
+    font-size: 0.48em;
+    line-height: 1.25;
+    border-top: 1px solid #DCE3DA;
+    padding-top: 6px;
+}
+
+/* Ajustes verticales */
+
+#corredores .corredor-metodo {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#corredores .resistencia-leyenda {
+    margin-top: 9px;
+    gap: 6px 18px;
+}
+
+#corredores .resistencia-nota {
+    margin-top: 8px;
+    padding-top: 6px;
+}
+
+#corredores .corredor-flecha {
+    margin: 4px 0;
+}
+
+#corredores .corredor-cruces {
+    margin-top: 9px;
+}
+
+#corredores .corredor-mensaje {
+    margin-top: 10px;
+}
+
+/* DIJKSTRA - REPRESENTACIÓN DE LA VECINDAD */
+
+#corredores .dijkstra-peso-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 82px;
+    align-items: center;
+    gap: 12px;
+}
+
+#corredores .dijkstra-peso {
+    min-width: 0;
+}
+
+#corredores .dijkstra-vecindad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+#corredores .dijkstra-vecindad svg {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin: 0;
+}
+
+#corredores .dijkstra-vecindad > span {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.30em;
+    color: #64736B;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+#corredores .dijkstra-contenido .dijkstra-formula {
+    padding: 4px 0;
+}
+
+#corredores .dijkstra-contenido .dijkstra-descripcion {
+    margin-top: 4px;
+}

@@ -3574,3 +3574,63 @@ if (Reveal.isReady()) {
     sincronizarRobustezConFragmentos();
 
 }
+
+/* =========================================
+   MOSTRAR DIRECTAMENTE EL PEOR FALLO
+   ========================================= */
+
+function mostrarPeorFalloFijo() {
+
+    const diapositiva = document.getElementById("fragilidad");
+
+    if (!diapositiva) return;
+
+    const presupuesto = document.getElementById(
+        "rb4-presupuesto"
+    );
+
+    if (presupuesto) {
+        presupuesto.value = "900";
+    }
+
+    const botonPeorFallo = diapositiva.querySelector(
+        '[data-rb4-fallo="peor"]'
+    );
+
+    if (botonPeorFallo) {
+        botonPeorFallo.click();
+    }
+
+}
+
+Reveal.on("slidechanged", function (event) {
+
+    if (event.currentSlide.id === "fragilidad") {
+
+        requestAnimationFrame(mostrarPeorFalloFijo);
+
+    }
+
+});
+
+Reveal.on("ready", function (event) {
+
+    if (event.currentSlide.id === "fragilidad") {
+
+        requestAnimationFrame(mostrarPeorFalloFijo);
+
+    }
+
+});
+
+if (Reveal.isReady()) {
+
+    const diapositivaActual = Reveal.getCurrentSlide();
+
+    if (diapositivaActual?.id === "fragilidad") {
+
+        requestAnimationFrame(mostrarPeorFalloFijo);
+
+    }
+
+}

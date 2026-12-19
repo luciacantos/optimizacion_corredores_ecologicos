@@ -45,7 +45,7 @@
         <div class="portada-contenido">
 
             <div class="etiqueta">
-                UNIVERSIDAD COMPLUTENSE DE MADRID
+                UNIVERSIDAD ALFONSO X EL SABIOZ
             </div>
 
             <div class="linea-decorativa"></div>
@@ -233,13 +233,14 @@
      03. ARTÍCULO CIENTÍFICO Y APORTACIÓN
      ========================================= -->
 
-<section class="diapositiva-articulo articulo-v2">
+    <section id="fundamento-cientifico"
+         class="diapositiva-articulo articulo-v2 articulo-solo">
 
     <div class="numero-seccion">
         02 / FUNDAMENTO CIENTÍFICO
     </div>
 
-    <h2>Del modelo original a la aplicación real</h2>
+    <h2>Fundamento matemático del modelo original</h2>
 
     <div class="articulo-cita">
 
@@ -255,112 +256,155 @@
 
     </div>
 
-    <div class="articulo-layout">
+    <!-- MODELO ORIGINAL -->
 
-        <!-- MODELO ORIGINAL -->
+    <div class="articulo-origen">
 
-        <div class="articulo-origen">
-
-            <div class="articulo-etiqueta">
-                MODELO ORIGINAL
-            </div>
-
-            <img class="articulo-imagen-original"
-                 src="assets/grafo_articulo.png"
-                 alt="Grafo candidato de diez hábitats del artículo">
-
-            <p class="articulo-pie-imagen">
-                Figura 2.a · Wang et al. (2023), p. 6.
-                CC BY-NC-ND 4.0.
-            </p>
-
-            <div class="articulo-objetivo">
-
-                <span class="formula"
-                      data-tex="\min \sum_k c_k U_k">
-                </span>
-
-                <p>
-                    Minimización del coste de las
-                    parcelas seleccionadas.
-                </p>
-
-            </div>
-
-            <div class="articulo-conceptos">
-                <span>Grado mínimo</span>
-                <span>Flujos</span>
-                <span>Conectividad</span>
-            </div>
-
+        <div class="articulo-etiqueta">
+            MODELO ORIGINAL · PROGRAMACIÓN LINEAL ENTERA MIXTA (MILP)
         </div>
 
-        <!-- FLECHA CENTRAL -->
+        <div class="articulo-solo-grid">
 
-        <div class="articulo-flecha">
-            →
-        </div>
+            <!-- COLUMNA IZQUIERDA -->
 
-        <!-- ADAPTACIÓN Y DESARROLLO -->
+            <div class="articulo-solo-izquierda">
 
-        <div class="articulo-aportaciones">
+                <!-- GRAFO ORIGINAL -->
 
-            <div class="articulo-etiqueta">
-                ADAPTACIÓN Y DESARROLLO PROPIO
-            </div>
+                <div class="articulo-figura">
 
-            <div class="aportacion fragment">
+                    <img class="articulo-imagen-original"
+                         src="assets/grafo_articulo.png"
+                         alt="Grafo candidato de diez hábitats del artículo">
 
-                <span class="aportacion-numero">01</span>
-
-                <div>
-                    <h4>Generación de corredores</h4>
-                    <p>
-                        Datos geográficos, superficie de
-                        resistencia y algoritmo de Dijkstra.
+                    <p class="articulo-pie-imagen">
+                        Figura 2.a · Wang et al. (2023), p. 6.
+                        CC BY-NC-ND 4.0.
                     </p>
+
+                </div>
+
+                <!-- FUNCIÓN OBJETIVO -->
+
+                <div class="articulo-objetivo">
+
+                    <span class="articulo-subtitulo">
+                        FUNCIÓN OBJETIVO
+                    </span>
+
+                    <span class="formula"
+                          data-tex="\min \sum_k c_k U_k">
+                    </span>
+
+                    <p>
+                        Minimización del coste de las
+                        parcelas seleccionadas.
+                    </p>
+
                 </div>
 
             </div>
 
-            <div class="aportacion fragment">
+            <!-- COLUMNA DERECHA -->
 
-                <span class="aportacion-numero">02</span>
+            <div class="articulo-solo-derecha">
 
-                <div>
-                    <h4>Adaptación de la formulación</h4>
-                    <p>
-                        Grafo no dirigido y costes de tramos
-                        físicos y cruces viarios.
-                    </p>
+                <div class="articulo-restricciones-titulo">
+                    PRINCIPALES RESTRICCIONES
                 </div>
 
-            </div>
+                <div class="articulo-restricciones">
 
-            <div class="aportacion fragment">
+                    <!-- GRADO MÍNIMO -->
 
-                <span class="aportacion-numero">03</span>
+                    <div class="articulo-restriccion">
 
-                <div>
-                    <h4>Optimización bajo presupuesto</h4>
-                    <p>
-                        Maximización del beneficio ecológico
-                        con recursos limitados.
-                    </p>
+                        <strong>Grado mínimo</strong>
+
+                        <span class="formula"
+                              data-tex="\sum_{j\in N_i}(X_{ij}+X_{ji})\geq d_i">
+                        </span>
+
+                    </div>
+
+                    <!-- BALANCE DE FLUJO -->
+
+                    <div class="articulo-restriccion">
+
+                        <strong>Balance de flujo · i ≠ T</strong>
+
+                        <span class="formula"
+                              data-tex="\sum_{j\in N_i}Y_{ij}-\sum_{j\in N_i}Y_{ji}=1">
+                        </span>
+
+                    </div>
+
+                    <!-- ACTIVACIÓN DEL FLUJO -->
+
+                    <div class="articulo-restriccion">
+
+                        <strong>Activación del flujo</strong>
+
+                        <span class="formula"
+                              data-tex="Y_{ij}\leq mX_{ij}">
+                        </span>
+
+                        <span class="formula"
+                              data-tex="X_{ij}\leq \alpha Y_{ij}">
+                        </span>
+
+                    </div>
+
+                    <!-- PARCELAS Y ORIENTACIÓN -->
+
+                    <div class="articulo-restriccion">
+
+                        <strong>Parcelas y orientación</strong>
+
+                        <span class="formula"
+                              data-tex="X_{ij}\leq U_k">
+                        </span>
+
+                        <span class="formula"
+                              data-tex="X_{ij}+X_{ji}\leq 1">
+                        </span>
+
+                    </div>
+
                 </div>
 
-            </div>
+                <!-- NOTACIÓN -->
 
-            <div class="aportacion fragment">
+                <div class="articulo-variables">
+                    X: selección de corredores ·
+                    Y: flujo artificial ·
+                    U: selección de parcelas ·
+                    T: nodo sumidero
+                </div>
 
-                <span class="aportacion-numero">04</span>
+                <!-- APLICACIÓN EMPÍRICA -->
 
-                <div>
-                    <h4>Evaluación de las soluciones</h4>
-                    <p>
-                        Análisis de sensibilidad, robustez
-                        y cruces críticos.
-                    </p>
+                <div class="articulo-caso">
+
+                    <div class="articulo-caso-titulo">
+                        APLICACIÓN EMPÍRICA · NUEVA ESCOCIA, CANADÁ
+                    </div>
+
+                    <div class="articulo-caso-datos">
+
+                        <div>
+                            <strong>12</strong>
+                            <span>Hábitats</span>
+                        </div>
+
+                        <div>
+                            <strong>16</strong>
+                            <span>Corredores candidatos</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -387,47 +431,52 @@
 
     </div>
 
+    <!-- NOTAS DEL ORADOR -->
+
     <aside class="notes">
 
-        <p>[1:00]</p>
+        <p>[0:55]</p>
 
         <p>
-            El punto de partida es el artículo publicado
-            por Wang y colaboradores en 2023, que
-            propone una metodología en dos etapas.
+            El punto de partida del trabajo es el artículo
+            publicado por Wang y colaboradores en 2023,
+            que propone una metodología de optimización
+            en dos etapas: primero se determinan los
+            corredores candidatos entre parejas de hábitats
+            y posteriormente se selecciona la combinación
+            óptima de corredores para construir la red.
         </p>
 
         <p>
-            Primero se identifican los corredores
-            entre parejas de hábitats mediante
-            un modelo previo de optimización.
-            Después se selecciona la combinación
-            de corredores de menor coste.
+            La segunda etapa se formula mediante programación
+            lineal entera mixta, minimizando el coste de las
+            parcelas seleccionadas e incorporando restricciones
+            de grado mínimo, balance de flujo y activación
+            de corredores y parcelas.
         </p>
 
         <p>
-            La función objetivo original minimiza
-            el coste de las parcelas seleccionadas,
-            utilizando restricciones de flujo y de
-            grado mínimo para garantizar la
-            conectividad global.
+            La formulación permite garantizar la conectividad
+            global de la red sin impedir la formación de ciclos,
+            y contabiliza una única vez las parcelas compartidas
+            por varios corredores.
         </p>
 
         <p>
-            A partir de este planteamiento, adapto
-            la metodología al territorio del lince
-            ibérico mediante Dijkstra, reformulo
-            los costes mediante tramos y cruces,
-            incorporo la maximización del beneficio
-            bajo presupuesto y analizo la
-            sensibilidad y robustez de las soluciones.
+            Los autores aplican este modelo a un caso real
+            en Canadá, formado por doce hábitats y dieciséis
+            corredores candidatos.
+        </p>
+
+        <p>
+            A partir de este planteamiento matemático,
+            construyo mi propia aplicación sobre el
+            territorio del lince ibérico.
         </p>
 
     </aside>
 
 </section>
-
-
 
 
 
@@ -615,7 +664,7 @@
      05. GENERACIÓN DE CORREDORES CANDIDATOS
      ========================================= -->
 
-<section id="corredores">
+    <section id="corredores">
 
     <div class="numero-seccion">
         04 / CONSTRUCCIÓN DE LA RED
@@ -642,32 +691,28 @@
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#729477">
-                        </span>
+                              style="background:#729477"></span>
                         <span>Bosque</span>
                         <strong>1</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#C9C18F">
-                        </span>
+                              style="background:#C9C18F"></span>
                         <span>Cultivos</span>
                         <strong>7</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#C18D79">
-                        </span>
+                              style="background:#C18D79"></span>
                         <span>Urbano</span>
                         <strong>25</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#829EAD">
-                        </span>
+                              style="background:#829EAD"></span>
                         <span>Agua</span>
                         <strong>40</strong>
                     </div>
@@ -681,76 +726,228 @@
 
             </div>
 
-            <div class="corredor-flecha">
-                ↓
-            </div>
+            <div class="corredor-flecha">↓</div>
 
-            <!-- DIJKSTRA -->
+            <!-- ALGORITMO DE DIJKSTRA -->
 
-            <div class="corredor-dijkstra">
+            <div class="corredor-dijkstra dijkstra-ampliado">
 
-                
-<svg viewBox="0 0 100 100"
-     class="dijkstra-icono"
-     aria-hidden="true">
+                <!-- DIBUJO DEL CAMINO -->
 
-    <rect x="5" y="5" width="90" height="90"
-          rx="8" fill="#EDF1EB"/>
+                <svg viewBox="0 0 100 100"
+                     width="90"
+                     height="90"
+                     class="dijkstra-icono"
+                     aria-hidden="true">
 
-    <g stroke="#FFFFFF" stroke-width="1.5">
-        <path d="M23 5 V95 M41 5 V95
-                 M59 5 V95 M77 5 V95"/>
-        <path d="M5 23 H95 M5 41 H95
-                 M5 59 H95 M5 77 H95"/>
-    </g>
+                    <rect x="5" y="5"
+                          width="90" height="90"
+                          rx="8" fill="#EDF1EB"/>
 
-    <g fill="#C9A18C">
-        <rect x="42" y="6" width="16" height="16"/>
-        <rect x="42" y="24" width="16" height="16"/>
-        <rect x="60" y="24" width="16" height="16"/>
-        <rect x="60" y="42" width="16" height="16"/>
-        <rect x="6" y="60" width="16" height="16"/>
-    </g>
+                    <g stroke="#FFFFFF" stroke-width="1.5">
 
-    <path d="M14 14 L32 32 L32 50
-             L50 68 L68 68 L86 86"
-          fill="none"
-          stroke="#8A72B8"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
+                        <path d="M23 5 V95 M41 5 V95
+                                 M59 5 V95 M77 5 V95"/>
 
-    <circle cx="14" cy="14" r="5"
-            fill="#193D30"
-            stroke="white" stroke-width="2"/>
+                        <path d="M5 23 H95 M5 41 H95
+                                 M5 59 H95 M5 77 H95"/>
 
-    <circle cx="86" cy="86" r="5"
-            fill="#193D30"
-            stroke="white" stroke-width="2"/>
+                    </g>
 
-</svg>
+                    <g fill="#C9A18C">
 
+                        <rect x="42" y="6"
+                              width="16" height="16"/>
 
-                <div>
+                        <rect x="42" y="24"
+                              width="16" height="16"/>
+
+                        <rect x="60" y="24"
+                              width="16" height="16"/>
+
+                        <rect x="60" y="42"
+                              width="16" height="16"/>
+
+                        <rect x="6" y="60"
+                              width="16" height="16"/>
+
+                    </g>
+
+                    <path d="M14 14 L32 32 L32 50
+                             L50 68 L68 68 L86 86"
+                          fill="none"
+                          stroke="#8A72B8"
+                          stroke-width="4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <circle cx="14" cy="14" r="5"
+                            fill="#193D30"
+                            stroke="white"
+                            stroke-width="2"/>
+
+                    <circle cx="86" cy="86" r="5"
+                            fill="#193D30"
+                            stroke="white"
+                            stroke-width="2"/>
+
+                </svg>
+
+                <div class="dijkstra-contenido">
 
                     <h4>Algoritmo de Dijkstra</h4>
 
-                    <p>
+                    <div class="dijkstra-peso-layout">
+
+                        <!-- FÓRMULA -->
+
+                        <div class="dijkstra-peso">
+
+                            <div class="dijkstra-etiqueta">
+                                PESO ENTRE CELDAS VECINAS
+                            </div>
+
+                            <div class="dijkstra-formula">
+
+                                <span class="formula"
+                                      data-tex="w_{ij}=d_{ij}\frac{r_i+r_j}{2}">
+                                </span>
+
+                            </div>
+
+                            <div class="dijkstra-parametros">
+
+                                <span>
+                                    <strong>d</strong>: distancia
+                                </span>
+
+                                <span>
+                                    <strong>r</strong>: resistencia
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- DIBUJO DE LAS NUEVE CELDAS -->
+
+                        <div class="dijkstra-vecindad">
+
+                            <svg viewBox="0 0 120 120"
+                                 width="76"
+                                 height="76"
+                                 style="width:76px;height:76px;display:block;"
+                                 role="img"
+                                 aria-label="Vecindad de ocho celdas">
+
+                                <rect x="2" y="2"
+                                      width="116" height="116"
+                                      rx="5"
+                                      fill="#EDF1EB"
+                                      stroke="#CBD6CB"/>
+
+                                <rect x="41" y="41"
+                                      width="38" height="38"
+                                      fill="#CDDCCB"/>
+
+                                <g stroke="#CBD6CB"
+                                   stroke-width="1">
+
+                                    <path d="M41 2 V118 M79 2 V118"/>
+                                    <path d="M2 41 H118 M2 79 H118"/>
+
+                                </g>
+
+                                <!-- OCHO CONEXIONES -->
+
+                                <g stroke="#8A72B8"
+                                   stroke-width="2"
+                                   stroke-linecap="round">
+
+                                    <line x1="60" y1="60"
+                                          x2="21" y2="21"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="60" y2="21"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="99" y2="21"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="21" y2="60"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="99" y2="60"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="21" y2="99"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="60" y2="99"/>
+
+                                    <line x1="60" y1="60"
+                                          x2="99" y2="99"/>
+
+                                </g>
+
+                                <g fill="#8A72B8">
+
+                                    <circle cx="21" cy="21" r="4"/>
+                                    <circle cx="60" cy="21" r="4"/>
+                                    <circle cx="99" cy="21" r="4"/>
+                                    <circle cx="21" cy="60" r="4"/>
+                                    <circle cx="21" cy="99" r="4"/>
+                                    <circle cx="60" cy="99" r="4"/>
+                                    <circle cx="99" cy="99" r="4"/>
+
+                                </g>
+
+                                <!-- CELDA i -->
+
+                                <circle cx="60" cy="60"
+                                        r="11"
+                                        fill="#193D30"/>
+
+                                <text x="60" y="65"
+                                      text-anchor="middle"
+                                      font-family="Georgia, serif"
+                                      font-size="16"
+                                      font-style="italic"
+                                      fill="white">i</text>
+
+                                <!-- CELDA j -->
+
+                                <circle cx="99" cy="60"
+                                        r="9"
+                                        fill="#8A72B8"/>
+
+                                <text x="99" y="64"
+                                      text-anchor="middle"
+                                      font-family="Georgia, serif"
+                                      font-size="14"
+                                      font-style="italic"
+                                      fill="white">j</text>
+
+                            </svg>
+
+                            <span>8 celdas vecinas</span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="dijkstra-descripcion">
                         Caminos de mínima resistencia
                         acumulada entre hábitats.
                     </p>
-
-                    <small>Esquema ilustrativo</small>
 
                 </div>
 
             </div>
 
-            <div class="corredor-flecha">
-                ↓
-            </div>
+            <div class="corredor-flecha">↓</div>
 
-            <!-- RESULTADOS DEL PREPROCESAMIENTO -->
+            <!-- RESULTADOS -->
 
             <div class="corredor-resultados">
 
@@ -797,7 +994,7 @@
 
         </div>
 
-        <!-- MAPA GEOGRÁFICO ORIGINAL -->
+        <!-- MAPA GEOGRÁFICO -->
 
         <div class="lienzo-mapa">
 
@@ -818,17 +1015,15 @@
                  viewBox="0 0 814 780">
             </svg>
 
-            
             <svg id="svg-movimiento"
-                viewBox="0 0 814 780">
+                 viewBox="0 0 814 780">
             </svg>
 
             <svg id="svg-trafico"
-                viewBox="0 0 814 780"
-                class="fragment"
-                data-fragment-index="2">
+                 viewBox="0 0 814 780"
+                 class="fragment"
+                 data-fragment-index="2">
             </svg>
-
 
             <img src="assets/mapa_cruces.png"
                  alt="Cruces con carretera convencional"
@@ -849,7 +1044,7 @@
 
     </div>
 
-    <!-- MENSAJE PRINCIPAL -->
+    <!-- MENSAJE INFERIOR -->
 
     <div class="corredor-mensaje">
 
@@ -863,81 +1058,70 @@
 
     <aside class="notes">
 
-        <p>[1:20]</p>
+        <p>[1:15]</p>
 
         <p>
-            Una vez definidos los ocho hábitats,
-            necesitamos determinar por dónde
-            sería posible conectarlos.
+            Para determinar las posibles conexiones entre
+            los hábitats, construyo una superficie de
+            resistencia discretizando el territorio en
+            una malla de 250 metros y asignando diferentes
+            valores según el uso del suelo.
         </p>
 
         <p>
-            Para ello construí una superficie
-            de resistencia, discretizando el
-            territorio en una malla de 250 metros
-            y asignando diferentes valores de
-            resistencia a los usos del suelo.
+            Cada celda puede conectarse con sus ocho
+            vecinas, tanto en dirección horizontal y
+            vertical como diagonal, siempre que el
+            desplazamiento esté permitido.
         </p>
 
         <p>
-            Por ejemplo, el bosque tiene una
-            resistencia de 1, mientras que los
-            cultivos tienen 7, las zonas urbanas
-            25 y el agua 40.
+            El peso de cada conexión combina la distancia
+            del desplazamiento y la resistencia media
+            de ambas celdas.
         </p>
 
         <p>
-            Sobre esta superficie apliqué el
-            algoritmo de Dijkstra para calcular
-            caminos de mínima resistencia
-            acumulada entre los hábitats.
+            Sobre este grafo aplico el algoritmo de Dijkstra,
+            que va seleccionando las celdas de menor coste
+            acumulado y actualizando los costes de sus
+            vecinas hasta encontrar el camino óptimo
+            entre dos hábitats.
         </p>
 
         <p>
-            No buscamos necesariamente el camino
-            de menor distancia, sino aquel que
-            minimiza la resistencia del recorrido.
+            Por tanto, no busco necesariamente el camino
+            más corto en distancia, sino el de menor
+            resistencia acumulada.
         </p>
 
         <p>
-            De las 28 parejas posibles de nodos,
-            finalmente se obtuvieron 26 corredores
-            candidatos. Se descartaron las conexiones
-            N01-N06 y N01-N08.
+            De las 28 parejas posibles obtengo
+            26 corredores candidatos.
         </p>
 
         <p>
             [Primer clic: carreteras convencionales]
-        </p>
-
-        <p>
-            Se identificaron 71 puntos de cruce
-            distintos con carreteras convencionales.
+            Identifico 71 puntos de cruce distintos
+            con carreteras convencionales.
         </p>
 
         <p>
             [Segundo clic: autovías]
+            También identifico tres cruces con autovías,
+            que utilizaré posteriormente para definir
+            los costes del modelo matemático.
         </p>
 
         <p>
-            También se identificaron tres cruces
-            con autovías. Estos cruces serán
-            importantes en la definición de los
-            costes del modelo matemático.
-        </p>
-
-        <p>
-            En este punto todavía no hemos decidido
-            qué corredores seleccionar. Únicamente
-            hemos construido la red de alternativas
-            sobre la que vamos a optimizar.
+            En este punto todavía no selecciono la red
+            óptima, sino que construyo el conjunto de
+            alternativas sobre el que voy a optimizar.
         </p>
 
     </aside>
 
 </section>
-
-
     
 <!-- =========================================
      06. REPRESENTACIÓN MATEMÁTICA DE LA RED
@@ -2592,18 +2776,17 @@
      12. RESULTADOS. PRESUPUESTO Y BENEFICIO
      ========================================= -->
 
-    
-<section id="escenarios">
+    <section id="escenarios">
 
     <div class="numero-seccion">
         11 / RESULTADOS · MODELO III
     </div>
 
-    <h2>Compromiso entre coste y beneficio ecológico</h2>
+    <h2>Influencia del presupuesto y la conectividad</h2>
 
     <p class="cb-subtitulo">
-        ¿Qué beneficio máximo podemos alcanzar
-        con los recursos disponibles?
+        ¿Cómo condicionan el presupuesto y el grado mínimo
+        el valor óptimo de la función objetivo?
     </p>
 
     <!-- GRÁFICA PRESUPUESTO - BENEFICIO -->
@@ -2635,17 +2818,18 @@
         <svg id="svg-compromiso"
              viewBox="0 0 1100 290"
              role="img"
-             aria-label="Beneficio ecológico óptimo en función del presupuesto">
+             aria-label="Evolución del beneficio óptimo según el presupuesto y el grado mínimo">
         </svg>
 
         <div class="cb-nota">
-            Escenarios presupuestarios evaluados.
+            Resoluciones independientes para cada combinación
+            de presupuesto y grado mínimo.
             Las líneas sirven como guía visual entre soluciones discretas.
         </div>
 
     </div>
 
-    <!-- RESULTADOS PRINCIPALES -->
+    <!-- RESULTADOS DEL ANÁLISIS PARAMÉTRICO -->
 
     <div class="cb-resultados">
 
@@ -2672,54 +2856,55 @@
             </div>
 
             <p>
-                Coste mínimo necesario para satisfacer
-                las restricciones de conectividad.
+                Aumentar el grado mínimo eleva el presupuesto
+                necesario para obtener una solución factible.
             </p>
 
         </article>
 
-        <!-- RENDIMIENTO -->
+        <!-- INFLUENCIA DE LA CONECTIVIDAD -->
 
-        <article class="cb-tarjeta cb-rendimiento">
+<article class="cb-tarjeta cb-rendimiento">
 
-            <div class="cb-etiqueta">
-                BENEFICIO ALCANZADO
-            </div>
+    <div class="cb-etiqueta">
+        INFLUENCIA DE LA CONECTIVIDAD
+    </div>
 
-            <div class="cb-cifra">
-                95,2 %
-            </div>
+    <div class="cb-cifra">
+        B = 700
+    </div>
 
-            <div class="cb-descripcion">
-                Presupuesto de 800 unidades
-            </div>
+    <div class="cb-descripcion">
+        Igual beneficio óptimo para L = 3 y L = 4
+    </div>
 
-            <p>
-                Se alcanza prácticamente todo
-                el beneficio de referencia.
-            </p>
+    <p>
+        Desde este presupuesto, aumentar el grado mínimo
+        no reduce el beneficio óptimo en los escenarios evaluados.
+    </p>
 
-        </article>
+</article>
 
-        <!-- SATURACIÓN -->
+        <!-- SATURACIÓN DE LA FUNCIÓN OBJETIVO -->
 
         <article class="cb-tarjeta cb-saturacion">
 
             <div class="cb-etiqueta">
-                SATURACIÓN DEL BENEFICIO
+                SATURACIÓN DEL OBJETIVO
             </div>
 
             <div class="cb-cifra">
-                100 %
+                900 → 950
             </div>
 
             <div class="cb-descripcion">
-                Presupuesto de 900 unidades
+                Sin mejora del valor objetivo
             </div>
 
             <p>
-                Aumentar el presupuesto hasta 950
-                no mejora el valor objetivo.
+                Aumentar el presupuesto amplía el conjunto
+                factible, pero no garantiza una mejora
+                del beneficio óptimo.
             </p>
 
         </article>
@@ -2729,58 +2914,53 @@
     <!-- CONCLUSIÓN -->
 
     <div class="cb-conclusion">
-        El modelo permite determinar los recursos necesarios
-        para alcanzar un determinado objetivo ecológico.
+        El presupuesto y el grado mínimo condicionan
+        la factibilidad y el valor óptimo del problema.
     </div>
+
+    <!-- NOTAS DEL ORADOR -->
 
     <aside class="notes">
 
+        <p>[1:00]</p>
+
         <p>
-            Una vez comparadas las soluciones óptimas de los
-            tres modelos, analizo cómo evoluciona el beneficio
-            ecológico en función del presupuesto disponible.
+            Una vez comparados los tres modelos, realizo
+            un análisis paramétrico del Modelo III para estudiar
+            cómo afectan el presupuesto disponible y el grado
+            mínimo al comportamiento de la solución óptima.
         </p>
 
         <p>
-            Los costes mínimos obtenidos mediante el modelo II
-            determinan los umbrales de factibilidad del modelo III.
-            Por debajo de 387,82 y 650,22 unidades, respectivamente,
-            no es posible satisfacer las restricciones para
-            L igual a tres y L igual a cuatro.
+            Los costes mínimos obtenidos mediante el Modelo II
+            determinan los umbrales de factibilidad del Modelo III,
+            situados aproximadamente en 387,82 unidades para
+            L igual a tres y 650,22 para L igual a cuatro.
         </p>
 
         <p>
-            A medida que aumenta el presupuesto, se amplía
-            el conjunto de soluciones factibles y el beneficio
-            óptimo no puede disminuir.
+            Cuando los recursos son limitados, imponer una
+            mayor exigencia de conectividad restringe las
+            soluciones disponibles y puede reducir el beneficio
+            ecológico alcanzable. Sin embargo, para los presupuestos
+            estudiados a partir de 700 unidades, ambos grados
+            mínimos proporcionan el mismo valor óptimo, aunque
+            las redes seleccionadas pueden ser diferentes.
         </p>
 
         <p>
-            Para los presupuestos evaluados a partir de 700 unidades,
-            ambos grados mínimos alcanzan el mismo beneficio,
-            aunque pueden seleccionar redes distintas y presentar
-            diferentes costes físicos.
+            También se observa que aumentar el presupuesto
+            no siempre mejora el beneficio, debido al carácter
+            discreto de las variables de selección.
+            Por ejemplo, pasar de 900 a 950 unidades no produce
+            ninguna mejora en la función objetivo.
         </p>
 
         <p>
-            Con un presupuesto de 800 unidades alcanzamos
-            el 95,2 por ciento del beneficio de referencia.
-            Con 900 unidades alcanzamos el máximo del indicador,
-            por lo que aumentar el presupuesto a 950 no aporta
-            una mejora adicional.
-        </p>
-
-        <p>
-            Mediante la optimización lexicográfica se minimiza
-            posteriormente el coste físico, manteniendo el
-            beneficio óptimo obtenido.
-        </p>
-
-        <p>
-            Una vez identificadas las soluciones que proporcionan
-            un mayor beneficio ecológico, cabe preguntarse si
-            estas configuraciones son también resistentes ante
-            la pérdida de algún elemento físico de la red.
+            Una vez estudiado cómo responden las soluciones
+            óptimas a estos parámetros, analizo si también
+            son resistentes ante la pérdida de algún elemento
+            físico de la red.
         </p>
 
     </aside>
@@ -2793,8 +2973,7 @@
      13. RESULTADOS. ROBUSTEZ ANTE FALLOS
      ========================================= -->
 
-
-<section id="fragilidad">
+     <section id="fragilidad">
 
     <div class="numero-seccion">
         12 / RESULTADOS · EVALUACIÓN DEL MODELO III
@@ -2807,27 +2986,48 @@
         ante posibles fallos físicos?
     </p>
 
-    <!-- SELECTORES -->
+    <!-- ESCENARIO ANALIZADO -->
 
     <div class="rb4-controles">
 
         <div class="rb4-modelo">
-            MODELO III · L = 4
+            MODELO III · L = 4 · B = 900
         </div>
 
-        <div class="rb4-selector">
-
-            <label for="rb4-presupuesto">
-                Presupuesto disponible
-            </label>
-
-            <select id="rb4-presupuesto">
-                <option value="750">750 ud.</option>
-                <option value="800">800 ud.</option>
-                <option value="900" selected>900 ud.</option>
-            </select>
-
+        <div class="rb4-escenario-fijo">
+            PEOR FALLO ECOLÓGICO
         </div>
+
+    </div>
+
+    <!-- ELEMENTOS AUXILIARES PARA JAVASCRIPT -->
+
+    <div class="rb4-auxiliar" hidden>
+
+        <select id="rb4-presupuesto">
+            <option value="900" selected>900 ud.</option>
+        </select>
+
+        <button type="button"
+                class="rb4-boton"
+                data-rb4-fallo="inicial">
+            Red inicial
+        </button>
+
+        <button type="button"
+                class="rb4-boton activo"
+                data-rb4-fallo="peor">
+            Peor fallo ecológico
+        </button>
+
+        <button type="button"
+                class="rb4-boton"
+                data-rb4-fallo="desconexion">
+            Fallo de conectividad
+        </button>
+
+        <span id="rb4-beneficio"></span>
+        <span id="rb4-criticos"></span>
 
     </div>
 
@@ -2847,7 +3047,9 @@
 
                 <span>Coste físico</span>
 
-                <strong id="rb4-coste"></strong>
+                <strong id="rb4-coste">
+                    893,45
+                </strong>
 
                 <small>Unidades de coste</small>
 
@@ -2855,21 +3057,25 @@
 
             <div class="rb4-indicador">
 
-                <span>Beneficio relativo</span>
+                <span>Corredores seleccionados</span>
 
-                <strong id="rb4-beneficio"></strong>
+                <strong id="rb4-corredores">
+                    24 / 26
+                </strong>
 
-                <small>Respecto al máximo de referencia</small>
+                <small>De los 26 corredores candidatos</small>
 
             </div>
 
             <div class="rb4-indicador">
 
-                <span>Corredores seleccionados</span>
+                <span>Grado mínimo inicial</span>
 
-                <strong id="rb4-corredores"></strong>
+                <strong>L = 4</strong>
 
-                <small>De los 26 corredores candidatos</small>
+                <small>
+                    Al menos cuatro conexiones por hábitat
+                </small>
 
             </div>
 
@@ -2880,7 +3086,7 @@
         <article class="rb4-central">
 
             <div class="rb4-titulo-mapa">
-                Configuración territorial
+                Configuración tras el fallo
             </div>
 
             <div class="lienzo-mapa rb4-mapa">
@@ -2891,28 +3097,6 @@
                 <svg id="rb4-svg"
                      viewBox="0 0 814 780">
                 </svg>
-
-            </div>
-
-            <div class="rb4-botones">
-
-                <button type="button"
-                        class="rb4-boton activo"
-                        data-rb4-fallo="inicial">
-                    Red inicial
-                </button>
-
-                <button type="button"
-                        class="rb4-boton"
-                        data-rb4-fallo="peor">
-                    Peor fallo ecológico
-                </button>
-
-                <button type="button"
-                        class="rb4-boton"
-                        data-rb4-fallo="desconexion">
-                    Fallo de conectividad
-                </button>
 
             </div>
 
@@ -2927,6 +3111,14 @@
                     <i class="rb4-color-fallo"></i>
                     Corredores inutilizados
                 </span>
+
+            </div>
+
+            <div class="rb4-segmento-fallo">
+
+                <span class="rb4-circulo-fallo"></span>
+
+                Segmento físico S000217
 
             </div>
 
@@ -2948,33 +3140,42 @@
 
                 <strong id="rb4-perdida"
                         class="rb4-rojo">
+                    −43,7 %
                 </strong>
 
-                <small>Del beneficio inicial</small>
+                <small>
+                    Del beneficio inicial
+                </small>
 
             </div>
 
             <div class="rb4-indicador">
 
                 <span id="rb4-afectados-titulo">
-                    Máximo de corredores inutilizados
+                    Corredores inutilizados
                 </span>
 
-                <strong id="rb4-afectados"></strong>
+                <strong id="rb4-afectados">
+                    10 / 24
+                </strong>
 
-                <small>Por el fallo de un segmento</small>
+                <small>
+                    Por el fallo de un segmento
+                </small>
 
             </div>
 
             <div class="rb4-indicador">
 
-                <span>Segmentos críticos</span>
+                <span>Grado mínimo restante</span>
 
-                <strong id="rb4-criticos"
-                        class="rb4-rojo">
+                <strong class="rb4-rojo">
+                    4 → 2
                 </strong>
 
-                <small>Su fallo desconecta la red</small>
+                <small>
+                    Se incumple la restricción inicial
+                </small>
 
             </div>
 
@@ -2988,16 +3189,19 @@
 
         <div class="rb4-etiqueta"
              id="rb4-barra-titulo">
-            BENEFICIO ECOLÓGICO INICIAL
+            BENEFICIO CONSERVADO Y PERDIDO TRAS EL FALLO
         </div>
 
         <div class="rb4-barra">
 
-            <div id="rb4-conservado">
-                100 %
+            <div id="rb4-conservado"
+                 style="width: 56.3%;">
+                56,3 %
             </div>
 
-            <div id="rb4-perdido">
+            <div id="rb4-perdido"
+                 style="width: 43.7%;">
+                43,7 %
             </div>
 
         </div>
@@ -3009,75 +3213,58 @@
     <div class="rb4-estado"
          aria-live="polite">
 
-        <strong id="rb4-estado-titulo"></strong>
+        <strong id="rb4-estado-titulo">
+            Conectividad conservada
+        </strong>
 
-        <span id="rb4-estado-texto"></span>
+        <span id="rb4-estado-texto">
+            Los ocho hábitats permanecen conectados,
+            aunque disminuye el grado mínimo de la red.
+        </span>
 
     </div>
 
+    <!-- CONCLUSIÓN -->
+
     <div class="rb-mensaje">
 
-        Maximizar el beneficio ecológico no garantiza
+        La conectividad matemática no garantiza
         la robustez física de la red.
 
     </div>
 
-    <!-- AVANCES DE LA SIMULACIÓN CON EL MANDO -->
-
-<div id="rb4-paso-ecologico"
-     class="fragment rb4-avance"
-     data-fragment-index="0"
-     aria-hidden="true">
-</div>
-
-<div id="rb4-paso-conectividad"
-     class="fragment rb4-avance"
-     data-fragment-index="1"
-     aria-hidden="true">
-</div>
+    <!-- NOTAS DEL ORADOR -->
 
     <aside class="notes">
 
+        <p>[0:40]</p>
+
         <p>
-            Una vez estudiado el compromiso entre el presupuesto
-            y el beneficio ecológico, analizo la robustez de las
-            soluciones obtenidas con el modelo III.
+            Una vez obtenida la solución de máximo beneficio,
+            analizo su robustez simulando individualmente
+            el fallo de cada segmento físico e inutilizando
+            todos los corredores que dependen de él.
         </p>
 
         <p>
-            Para ello simulo individualmente la pérdida de cada
-            segmento físico, inutilizando todos los corredores
-            que dependen de él.
+            Para un presupuesto de 900 unidades y un grado
+            mínimo de cuatro, el peor fallo inutiliza diez
+            de los veinticuatro corredores seleccionados
+            y reduce el beneficio ecológico en un 43,7
+            por ciento.
         </p>
 
         <p>
-            Comparo diferentes presupuestos manteniendo el
-            grado mínimo igual a cuatro.
+            Sin embargo, la red permanece conectada,
+            aunque el grado mínimo disminuye de cuatro a dos.
         </p>
 
         <p>
-            Distingo entre el fallo que provoca la mayor
-            pérdida de beneficio ecológico y aquel que
-            provoca la desconexión de la red.
-        </p>
-
-        <p>
-            Para un presupuesto de 900 unidades, el peor fallo
-            ecológico inutiliza diez corredores, con una pérdida
-            del 43,7 por ciento del beneficio inicial, aunque
-            los ocho hábitats permanecen conectados.
-        </p>
-
-        <p>
-            Sin embargo, existe otro segmento cuya pérdida
-            inutiliza cuatro corredores y provoca el aislamiento
-            de N08.
-        </p>
-
-        <p>
-            Esto demuestra que la maximización del beneficio
-            ecológico no garantiza la robustez física y que
-            ambos tipos de vulnerabilidad deben distinguirse.
+            Este resultado pone de manifiesto que disponer
+            de múltiples conexiones desde el punto de vista
+            matemático no garantiza que estas sean físicamente
+            independientes, debido a la existencia de
+            tramos compartidos.
         </p>
 
     </aside>
