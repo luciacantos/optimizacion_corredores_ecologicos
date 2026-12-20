@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "puntos_nodos_lince",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P21", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Montes de Toledo", "CENTRO_Y": 4364167.0911825122, "ID_NODO": "N01", "AREA_KM2": 1120.7261606413249 }, "geometry": { "type": "Point", "coordinates": [ -3.915493740397546, 39.452182341893142 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P22, P23, P24", "NUM_AREAS": 3, "ZONA_ESTUDIO": "Territorio intermedio", "CENTRO_Y": 4318279.2158322548, "ID_NODO": "N02", "AREA_KM2": 189.32387219199651 }, "geometry": { "type": "Point", "coordinates": [ -4.488830052567547, 39.007767569761427 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P25", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4286930.347142865, "ID_NODO": "N03", "AREA_KM2": 10.0851231580532 }, "geometry": { "type": "Point", "coordinates": [ -4.950930874159672, 38.711689653224418 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P07, P10, P26, P27", "NUM_AREAS": 4, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4267671.5177741013, "ID_NODO": "N04", "AREA_KM2": 257.97076526886951 }, "geometry": { "type": "Point", "coordinates": [ -2.714795903505218, 38.553468914271576 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P16", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4226540.0831903163, "ID_NODO": "N05", "AREA_KM2": 826.87810353539237 }, "geometry": { "type": "Point", "coordinates": [ -3.972738823289798, 38.164935268241223 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P17", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4226031.6252686968, "ID_NODO": "N06", "AREA_KM2": 785.13680591456978 }, "geometry": { "type": "Point", "coordinates": [ -3.503159604297192, 38.193611613811683 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P15", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4207708.2875773171, "ID_NODO": "N07", "AREA_KM2": 979.12117762718924 }, "geometry": { "type": "Point", "coordinates": [ -4.575010279044827, 37.988625117467457 ] } },
+{ "type": "Feature", "properties": { "AREAS_ORIGEN": "P20", "NUM_AREAS": 1, "ZONA_ESTUDIO": "Sierra Morena", "CENTRO_Y": 4203383.1841413584, "ID_NODO": "N08", "AREA_KM2": 91.07077941162008 }, "geometry": { "type": "Point", "coordinates": [ -3.680307221820403, 37.983083436432118 ] } }
+]
+}

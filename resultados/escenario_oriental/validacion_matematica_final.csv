@@ -1,0 +1,57 @@
+﻿BLOQUE,COMPROBACION,RESULTADO,DETALLE
+DATOS,Numero de nodos,CORRECTO,8 nodos
+DATOS,Numero de corredores,CORRECTO,28 corredores
+DATOS,Numero de segmentos,CORRECTO,2565 segmentos
+DATOS,Ubicaciones de autovia,CORRECTO,8 ubicaciones
+DATOS,Extremos de todas las aristas,CORRECTO,
+DATOS,Longitudes positivas,CORRECTO,
+DATOS,Beneficios validos,CORRECTO,
+INCIDENCIAS,Correspondencia corredor-segmento,CORRECTO,
+INCIDENCIAS,Cruces de cada corredor,CORRECTO,
+INCIDENCIAS,Dos ubicaciones exclusivas de la alternativa oriental,CORRECTO,
+E1-C,Identificadores,CORRECTO,
+E1-C,Conectividad,CORRECTO,
+E1-C,Grado minimo,CORRECTO,
+E1-C,Presupuesto,CORRECTO,
+E1-C,Coste reconstruido,CORRECTO,
+E1-C,Beneficio reconstruido,CORRECTO,
+E1-C,Cruces convencionales,CORRECTO,
+E1-C,Cruces de autovia,CORRECTO,
+E2-C,Identificadores,CORRECTO,
+E2-C,Conectividad,CORRECTO,
+E2-C,Grado minimo,CORRECTO,
+E2-C,Presupuesto,CORRECTO,
+E2-C,Coste reconstruido,CORRECTO,
+E2-C,Beneficio reconstruido,CORRECTO,
+E2-C,Cruces convencionales,CORRECTO,
+E2-C,Cruces de autovia,CORRECTO,
+E3-C,Identificadores,CORRECTO,
+E3-C,Conectividad,CORRECTO,
+E3-C,Grado minimo,CORRECTO,
+E3-C,Presupuesto,CORRECTO,
+E3-C,Coste reconstruido,CORRECTO,
+E3-C,Beneficio reconstruido,CORRECTO,
+E3-C,Cruces convencionales,CORRECTO,
+E3-C,Cruces de autovia,CORRECTO,
+E4-C,Identificadores,CORRECTO,
+E4-C,Conectividad,CORRECTO,
+E4-C,Grado minimo,CORRECTO,
+E4-C,Presupuesto,CORRECTO,
+E4-C,Coste reconstruido,CORRECTO,
+E4-C,Beneficio reconstruido,CORRECTO,
+E4-C,Cruces convencionales,CORRECTO,
+E4-C,Cruces de autovia,CORRECTO,
+E1-C / BASE,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E1-C / SIN_CRUCES_ORIENTAL,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E1-C / SIN_CRUCES_MAS_COMPARTIDOS,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E2-C / BASE,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E2-C / SIN_CRUCES_ORIENTAL,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E2-C / SIN_CRUCES_MAS_COMPARTIDOS,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E3-C / BASE,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E3-C / SIN_CRUCES_ORIENTAL,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E3-C / SIN_CRUCES_MAS_COMPARTIDOS,Resultado de barreras,CORRECTO,Insuficiencia estructural verificada
+E4-C / BASE,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E4-C / SIN_CRUCES_ORIENTAL,Resultado de barreras,CORRECTO,Solucion factible y coherente
+E4-C / SIN_CRUCES_MAS_COMPARTIDOS,Resultado de barreras,CORRECTO,Insuficiencia estructural verificada
+BARRERAS,Red sin autovias inviable para L=3,CORRECTO,Grado minimo disponible: 1
+BARRERAS,Red sin autovias inviable para L=4,CORRECTO,Grado minimo disponible: 1

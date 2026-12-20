@@ -1,0 +1,206 @@
+{
+  "1380": {
+    "coste": 1373.6689206547203,
+    "beneficio": 1661.461121298256,
+    "corredores": [
+      "CE01",
+      "CE03",
+      "CE05",
+      "CE08",
+      "CE09",
+      "CE10",
+      "CE11",
+      "CE12",
+      "CE14",
+      "CE16",
+      "CE18",
+      "CE19",
+      "CE21",
+      "CE22",
+      "CE23",
+      "CE24",
+      "CE25",
+      "CE26",
+      "CE28"
+    ],
+    "numero_criticos": 323,
+    "max_corredores_perdidos": 6,
+    "peor": {
+      "segmento": "S000342",
+      "perdidos": [
+        "CE09",
+        "CE14",
+        "CE19",
+        "CE24",
+        "CE25",
+        "CE28"
+      ],
+      "numero_perdidos": 6,
+      "porc": 29.564038423649784,
+      "conectado": true,
+      "grado": 1,
+      "aislados": "",
+      "coordenadas": {
+        "longitud": -4.347491077614888,
+        "latitud": 38.64354796337996
+      }
+    },
+    "desconexion": {
+      "segmento": "S000246",
+      "perdidos": [
+        "CE09",
+        "CE12",
+        "CE14",
+        "CE19",
+        "CE25"
+      ],
+      "numero_perdidos": 5,
+      "porc": 26.421892340326746,
+      "conectado": false,
+      "grado": 0,
+      "aislados": "N02",
+      "coordenadas": {
+        "longitud": -4.387570293524476,
+        "latitud": 38.85934731655434
+      }
+    }
+  },
+  "1500": {
+    "coste": 1499.8275605729555,
+    "beneficio": 1837.98402416132,
+    "corredores": [
+      "CE01",
+      "CE03",
+      "CE05",
+      "CE07",
+      "CE08",
+      "CE09",
+      "CE11",
+      "CE12",
+      "CE13",
+      "CE14",
+      "CE15",
+      "CE16",
+      "CE18",
+      "CE19",
+      "CE21",
+      "CE22",
+      "CE23",
+      "CE24",
+      "CE25",
+      "CE26",
+      "CE28"
+    ],
+    "numero_criticos": 226,
+    "max_corredores_perdidos": 6,
+    "peor": {
+      "segmento": "S000342",
+      "perdidos": [
+        "CE09",
+        "CE14",
+        "CE19",
+        "CE24",
+        "CE25",
+        "CE28"
+      ],
+      "numero_perdidos": 6,
+      "porc": 26.724661250456375,
+      "conectado": true,
+      "grado": 2,
+      "aislados": "",
+      "coordenadas": {
+        "longitud": -4.347491077614888,
+        "latitud": 38.64354796337996
+      }
+    },
+    "desconexion": {
+      "segmento": "S001293",
+      "perdidos": [
+        "CE15",
+        "CE18",
+        "CE22",
+        "CE24",
+        "CE28"
+      ],
+      "numero_perdidos": 5,
+      "porc": 22.056608362828587,
+      "conectado": false,
+      "grado": 0,
+      "aislados": "N01",
+      "coordenadas": {
+        "longitud": -4.259608570729056,
+        "latitud": 39.36089351944742
+      }
+    }
+  },
+  "1680": {
+    "coste": 1679.7613267570314,
+    "beneficio": 1976.4280209194378,
+    "corredores": [
+      "CE01",
+      "CE03",
+      "CE05",
+      "CE06",
+      "CE07",
+      "CE08",
+      "CE09",
+      "CE11",
+      "CE12",
+      "CE13",
+      "CE14",
+      "CE15",
+      "CE16",
+      "CE17",
+      "CE18",
+      "CE19",
+      "CE21",
+      "CE22",
+      "CE23",
+      "CE24",
+      "CE25",
+      "CE26",
+      "CE28"
+    ],
+    "numero_criticos": 68,
+    "max_corredores_perdidos": 6,
+    "peor": {
+      "segmento": "S000342",
+      "perdidos": [
+        "CE09",
+        "CE14",
+        "CE19",
+        "CE24",
+        "CE25",
+        "CE28"
+      ],
+      "numero_perdidos": 6,
+      "porc": 24.852663446155464,
+      "conectado": true,
+      "grado": 2,
+      "aislados": "",
+      "coordenadas": {
+        "longitud": -4.347491077614888,
+        "latitud": 38.64354796337996
+      }
+    },
+    "desconexion": {
+      "segmento": "S000004",
+      "perdidos": [
+        "CE03",
+        "CE23",
+        "CE25",
+        "CE26",
+        "CE28"
+      ],
+      "numero_perdidos": 5,
+      "porc": 16.116042528431933,
+      "conectado": false,
+      "grado": 0,
+      "aislados": "N08",
+      "coordenadas": {
+        "longitud": -3.7624272822534786,
+        "latitud": 38.18920888394005
+      }
+    }
+  }
+}

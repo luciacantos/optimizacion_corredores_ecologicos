@@ -1,0 +1,49 @@
+﻿L,FORMULACION,ID_UBICACION,ACTIVA_RED_BASE,FRECUENCIA_SELECCION_PORC,CORREDORES_AFECTADOS,NUM_CORREDORES_AFECTADOS,CONECTADO_TRAS_FALLO,GRADO_MINIMO_RESTANTE,PERDIDA_BENEFICIO_PORC
+3,independiente,U01,True,100.0,CE11,1,True,2,12.001360085974957
+3,independiente,U02,False,0.0,,0,True,3,0.0
+3,independiente,U03,False,0.0,,0,True,3,0.0
+3,independiente,U04,True,100.0,CE20,1,True,2,0.0
+3,independiente,U05,False,0.0,,0,True,3,0.0
+3,independiente,U06,False,0.0,,0,True,3,0.0
+3,independiente,U07,True,100.0,CE27,1,True,2,2.933898445455847
+3,independiente,U08,True,100.0,CE27,1,True,2,2.933898445455847
+3,compartido,U01,True,100.0,"CE11, CE23",2,True,1,15.558024578349857
+3,compartido,U02,False,0.0,,0,True,3,0.0
+3,compartido,U03,False,0.0,,0,True,3,0.0
+3,compartido,U04,False,0.0,,0,True,3,0.0
+3,compartido,U05,True,100.0,CE23,1,True,2,5.029971069330009
+3,compartido,U06,True,100.0,CE23,1,True,2,5.029971069330009
+3,compartido,U07,False,0.0,,0,True,3,0.0
+3,compartido,U08,False,0.0,,0,True,3,0.0
+4,independiente,U01,True,100.0,"CE11, CE23",2,True,2,12.677274610200817
+4,independiente,U02,False,0.0,,0,True,4,0.0
+4,independiente,U03,False,0.0,,0,True,4,0.0
+4,independiente,U04,True,100.0,CE20,1,True,3,0.0
+4,independiente,U05,True,100.0,CE23,1,True,3,4.098613175865369
+4,independiente,U06,True,100.0,CE23,1,True,3,4.098613175865369
+4,independiente,U07,True,100.0,CE27,1,True,3,2.097172425957099
+4,independiente,U08,True,100.0,CE27,1,True,3,2.097172425957099
+4,compartido,U01,True,100.0,"CE11, CE23",2,True,2,11.728580155054878
+4,compartido,U02,True,42.857142857142854,CE17,1,True,3,7.890394308053647
+4,compartido,U03,False,57.142857142857146,,0,True,4,0.0
+4,compartido,U04,False,28.571428571428573,,0,True,4,0.0
+4,compartido,U05,True,100.0,"CE23, CE25, CE28",3,True,1,12.849399228577669
+4,compartido,U06,True,100.0,"CE23, CE25, CE28",3,True,1,12.849399228577669
+4,compartido,U07,False,0.0,,0,True,4,0.0
+4,compartido,U08,False,0.0,,0,True,4,0.0
+5,independiente,U01,True,100.0,"CE11, CE23",2,True,3,10.45192383206001
+5,independiente,U02,False,0.0,,0,True,5,0.0
+5,independiente,U03,True,100.0,CE19,1,True,4,6.939985220747513
+5,independiente,U04,True,100.0,CE20,1,True,4,0.0
+5,independiente,U05,True,100.0,"CE23, CE26",2,True,3,7.43068978445476
+5,independiente,U06,True,100.0,"CE23, CE26",2,True,3,7.43068978445476
+5,independiente,U07,True,100.0,CE27,1,True,4,1.7290377571503033
+5,independiente,U08,True,100.0,CE27,1,True,4,1.7290377571503033
+5,compartido,U01,True,100.0,"CE11, CE23",2,True,3,9.534396797210263
+5,compartido,U02,False,0.0,,0,True,5,0.0
+5,compartido,U03,True,100.0,"CE19, CE21",2,True,3,12.712323460508296
+5,compartido,U04,True,100.0,CE20,1,True,4,0.0
+5,compartido,U05,True,100.0,"CE23, CE25, CE26, CE28",4,True,3,14.141407869802379
+5,compartido,U06,True,100.0,"CE23, CE25, CE26, CE28",4,True,3,14.141407869802379
+5,compartido,U07,False,0.0,,0,True,5,0.0
+5,compartido,U08,False,0.0,,0,True,5,0.0

@@ -1,0 +1,23 @@
+﻿COMPROBACION,RESULTADO,DETALLE
+Parejas de nodos sin duplicados,CORRECTO,
+Identificadores de nodos unicos,CORRECTO,
+Identificadores de corredores unicos,CORRECTO,
+Grafo candidato conectado,CORRECTO,
+Numero de aristas del grafo candidato,CORRECTO,
+Grado minimo del grafo candidato,CORRECTO,
+Numero de ubicaciones convencionales,CORRECTO,
+Identificadores de cruces convencionales validos,CORRECTO,
+Identificadores de autovias validos,CORRECTO,
+Todas las ubicaciones convencionales asociadas,CORRECTO,
+Todas las ubicaciones de autovia asociadas,CORRECTO,
+L=3: estado optimo,CORRECTO,Optimal
+L=3: identificadores validos,CORRECTO,
+L=3: conectividad,CORRECTO,
+L=3: grado minimo,CORRECTO,3
+L=3: reconstruccion del coste,CORRECTO,761.6135277547909
+L=4: estado optimo,CORRECTO,Optimal
+L=4: identificadores validos,CORRECTO,
+L=4: conectividad,CORRECTO,
+L=4: grado minimo,CORRECTO,4
+L=4: reconstruccion del coste,CORRECTO,1195.9907281147985
+Coste minimo no decreciente respecto a L,CORRECTO,

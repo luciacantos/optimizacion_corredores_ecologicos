@@ -1,0 +1,147 @@
+﻿COMPROBACION,RESULTADO
+L=3 | B=761.6136: Optimalidad,CORRECTO
+L=3 | B=761.6136: Beneficio conservado,CORRECTO
+L=3 | B=761.6136: Coste no creciente,CORRECTO
+L=3 | B=761.6136: Presupuesto respetado,CORRECTO
+L=3 | B=761.6136: Conectividad,CORRECTO
+L=3 | B=761.6136: Grado minimo,CORRECTO
+L=3 | B=880.0000: Optimalidad,CORRECTO
+L=3 | B=880.0000: Beneficio conservado,CORRECTO
+L=3 | B=880.0000: Coste no creciente,CORRECTO
+L=3 | B=880.0000: Presupuesto respetado,CORRECTO
+L=3 | B=880.0000: Conectividad,CORRECTO
+L=3 | B=880.0000: Grado minimo,CORRECTO
+L=3 | B=900.0000: Optimalidad,CORRECTO
+L=3 | B=900.0000: Beneficio conservado,CORRECTO
+L=3 | B=900.0000: Coste no creciente,CORRECTO
+L=3 | B=900.0000: Presupuesto respetado,CORRECTO
+L=3 | B=900.0000: Conectividad,CORRECTO
+L=3 | B=900.0000: Grado minimo,CORRECTO
+L=3 | B=1050.0000: Optimalidad,CORRECTO
+L=3 | B=1050.0000: Beneficio conservado,CORRECTO
+L=3 | B=1050.0000: Coste no creciente,CORRECTO
+L=3 | B=1050.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1050.0000: Conectividad,CORRECTO
+L=3 | B=1050.0000: Grado minimo,CORRECTO
+L=3 | B=1070.0000: Optimalidad,CORRECTO
+L=3 | B=1070.0000: Beneficio conservado,CORRECTO
+L=3 | B=1070.0000: Coste no creciente,CORRECTO
+L=3 | B=1070.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1070.0000: Conectividad,CORRECTO
+L=3 | B=1070.0000: Grado minimo,CORRECTO
+L=3 | B=1200.0000: Optimalidad,CORRECTO
+L=3 | B=1200.0000: Beneficio conservado,CORRECTO
+L=3 | B=1200.0000: Coste no creciente,CORRECTO
+L=3 | B=1200.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1200.0000: Conectividad,CORRECTO
+L=3 | B=1200.0000: Grado minimo,CORRECTO
+L=3 | B=1350.0000: Optimalidad,CORRECTO
+L=3 | B=1350.0000: Beneficio conservado,CORRECTO
+L=3 | B=1350.0000: Coste no creciente,CORRECTO
+L=3 | B=1350.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1350.0000: Conectividad,CORRECTO
+L=3 | B=1350.0000: Grado minimo,CORRECTO
+L=3 | B=1380.0000: Optimalidad,CORRECTO
+L=3 | B=1380.0000: Beneficio conservado,CORRECTO
+L=3 | B=1380.0000: Coste no creciente,CORRECTO
+L=3 | B=1380.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1380.0000: Conectividad,CORRECTO
+L=3 | B=1380.0000: Grado minimo,CORRECTO
+L=3 | B=1500.0000: Optimalidad,CORRECTO
+L=3 | B=1500.0000: Beneficio conservado,CORRECTO
+L=3 | B=1500.0000: Coste no creciente,CORRECTO
+L=3 | B=1500.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1500.0000: Conectividad,CORRECTO
+L=3 | B=1500.0000: Grado minimo,CORRECTO
+L=3 | B=1650.0000: Optimalidad,CORRECTO
+L=3 | B=1650.0000: Beneficio conservado,CORRECTO
+L=3 | B=1650.0000: Coste no creciente,CORRECTO
+L=3 | B=1650.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1650.0000: Conectividad,CORRECTO
+L=3 | B=1650.0000: Grado minimo,CORRECTO
+L=3 | B=1680.0000: Optimalidad,CORRECTO
+L=3 | B=1680.0000: Beneficio conservado,CORRECTO
+L=3 | B=1680.0000: Coste no creciente,CORRECTO
+L=3 | B=1680.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1680.0000: Conectividad,CORRECTO
+L=3 | B=1680.0000: Grado minimo,CORRECTO
+L=3 | B=1800.0000: Optimalidad,CORRECTO
+L=3 | B=1800.0000: Beneficio conservado,CORRECTO
+L=3 | B=1800.0000: Coste no creciente,CORRECTO
+L=3 | B=1800.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1800.0000: Conectividad,CORRECTO
+L=3 | B=1800.0000: Grado minimo,CORRECTO
+L=3 | B=1950.0000: Optimalidad,CORRECTO
+L=3 | B=1950.0000: Beneficio conservado,CORRECTO
+L=3 | B=1950.0000: Coste no creciente,CORRECTO
+L=3 | B=1950.0000: Presupuesto respetado,CORRECTO
+L=3 | B=1950.0000: Conectividad,CORRECTO
+L=3 | B=1950.0000: Grado minimo,CORRECTO
+L=3 | B=2057.2845: Optimalidad,CORRECTO
+L=3 | B=2057.2845: Beneficio conservado,CORRECTO
+L=3 | B=2057.2845: Coste no creciente,CORRECTO
+L=3 | B=2057.2845: Presupuesto respetado,CORRECTO
+L=3 | B=2057.2845: Conectividad,CORRECTO
+L=3 | B=2057.2845: Grado minimo,CORRECTO
+L=4 | B=1195.9908: Optimalidad,CORRECTO
+L=4 | B=1195.9908: Beneficio conservado,CORRECTO
+L=4 | B=1195.9908: Coste no creciente,CORRECTO
+L=4 | B=1195.9908: Presupuesto respetado,CORRECTO
+L=4 | B=1195.9908: Conectividad,CORRECTO
+L=4 | B=1195.9908: Grado minimo,CORRECTO
+L=4 | B=1200.0000: Optimalidad,CORRECTO
+L=4 | B=1200.0000: Beneficio conservado,CORRECTO
+L=4 | B=1200.0000: Coste no creciente,CORRECTO
+L=4 | B=1200.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1200.0000: Conectividad,CORRECTO
+L=4 | B=1200.0000: Grado minimo,CORRECTO
+L=4 | B=1350.0000: Optimalidad,CORRECTO
+L=4 | B=1350.0000: Beneficio conservado,CORRECTO
+L=4 | B=1350.0000: Coste no creciente,CORRECTO
+L=4 | B=1350.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1350.0000: Conectividad,CORRECTO
+L=4 | B=1350.0000: Grado minimo,CORRECTO
+L=4 | B=1380.0000: Optimalidad,CORRECTO
+L=4 | B=1380.0000: Beneficio conservado,CORRECTO
+L=4 | B=1380.0000: Coste no creciente,CORRECTO
+L=4 | B=1380.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1380.0000: Conectividad,CORRECTO
+L=4 | B=1380.0000: Grado minimo,CORRECTO
+L=4 | B=1500.0000: Optimalidad,CORRECTO
+L=4 | B=1500.0000: Beneficio conservado,CORRECTO
+L=4 | B=1500.0000: Coste no creciente,CORRECTO
+L=4 | B=1500.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1500.0000: Conectividad,CORRECTO
+L=4 | B=1500.0000: Grado minimo,CORRECTO
+L=4 | B=1650.0000: Optimalidad,CORRECTO
+L=4 | B=1650.0000: Beneficio conservado,CORRECTO
+L=4 | B=1650.0000: Coste no creciente,CORRECTO
+L=4 | B=1650.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1650.0000: Conectividad,CORRECTO
+L=4 | B=1650.0000: Grado minimo,CORRECTO
+L=4 | B=1680.0000: Optimalidad,CORRECTO
+L=4 | B=1680.0000: Beneficio conservado,CORRECTO
+L=4 | B=1680.0000: Coste no creciente,CORRECTO
+L=4 | B=1680.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1680.0000: Conectividad,CORRECTO
+L=4 | B=1680.0000: Grado minimo,CORRECTO
+L=4 | B=1800.0000: Optimalidad,CORRECTO
+L=4 | B=1800.0000: Beneficio conservado,CORRECTO
+L=4 | B=1800.0000: Coste no creciente,CORRECTO
+L=4 | B=1800.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1800.0000: Conectividad,CORRECTO
+L=4 | B=1800.0000: Grado minimo,CORRECTO
+L=4 | B=1950.0000: Optimalidad,CORRECTO
+L=4 | B=1950.0000: Beneficio conservado,CORRECTO
+L=4 | B=1950.0000: Coste no creciente,CORRECTO
+L=4 | B=1950.0000: Presupuesto respetado,CORRECTO
+L=4 | B=1950.0000: Conectividad,CORRECTO
+L=4 | B=1950.0000: Grado minimo,CORRECTO
+L=4 | B=2057.2845: Optimalidad,CORRECTO
+L=4 | B=2057.2845: Beneficio conservado,CORRECTO
+L=4 | B=2057.2845: Coste no creciente,CORRECTO
+L=4 | B=2057.2845: Presupuesto respetado,CORRECTO
+L=4 | B=2057.2845: Conectividad,CORRECTO
+L=4 | B=2057.2845: Grado minimo,CORRECTO
+L=3: monotonia del coste eficiente,CORRECTO
+L=4: monotonia del coste eficiente,CORRECTO

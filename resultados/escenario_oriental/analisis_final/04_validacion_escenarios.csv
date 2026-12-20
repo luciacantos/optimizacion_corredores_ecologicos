@@ -1,0 +1,75 @@
+﻿COMPROBACION,RESULTADO,DETALLE
+L=1 | independiente: optimalidad,CORRECTO,
+L=1 | independiente: conectividad,CORRECTO,
+L=1 | independiente: grado minimo,CORRECTO,1
+L=1 | independiente: limite inferior de aristas,CORRECTO,7 >= 7
+L=1 | compartido: optimalidad,CORRECTO,
+L=1 | compartido: conectividad,CORRECTO,
+L=1 | compartido: grado minimo,CORRECTO,1
+L=1 | compartido: limite inferior de aristas,CORRECTO,7 >= 7
+L=2 | independiente: optimalidad,CORRECTO,
+L=2 | independiente: conectividad,CORRECTO,
+L=2 | independiente: grado minimo,CORRECTO,2
+L=2 | independiente: limite inferior de aristas,CORRECTO,8 >= 8
+L=2 | compartido: optimalidad,CORRECTO,
+L=2 | compartido: conectividad,CORRECTO,
+L=2 | compartido: grado minimo,CORRECTO,2
+L=2 | compartido: limite inferior de aristas,CORRECTO,9 >= 8
+L=3 | independiente: optimalidad,CORRECTO,
+L=3 | independiente: conectividad,CORRECTO,
+L=3 | independiente: grado minimo,CORRECTO,3
+L=3 | independiente: limite inferior de aristas,CORRECTO,13 >= 12
+L=3 | compartido: optimalidad,CORRECTO,
+L=3 | compartido: conectividad,CORRECTO,
+L=3 | compartido: grado minimo,CORRECTO,3
+L=3 | compartido: limite inferior de aristas,CORRECTO,13 >= 12
+L=4 | independiente: optimalidad,CORRECTO,
+L=4 | independiente: conectividad,CORRECTO,
+L=4 | independiente: grado minimo,CORRECTO,4
+L=4 | independiente: limite inferior de aristas,CORRECTO,17 >= 16
+L=4 | compartido: optimalidad,CORRECTO,
+L=4 | compartido: conectividad,CORRECTO,
+L=4 | compartido: grado minimo,CORRECTO,4
+L=4 | compartido: limite inferior de aristas,CORRECTO,16 >= 16
+L=5 | independiente: optimalidad,CORRECTO,
+L=5 | independiente: conectividad,CORRECTO,
+L=5 | independiente: grado minimo,CORRECTO,5
+L=5 | independiente: limite inferior de aristas,CORRECTO,20 >= 20
+L=5 | compartido: optimalidad,CORRECTO,
+L=5 | compartido: conectividad,CORRECTO,
+L=5 | compartido: grado minimo,CORRECTO,5
+L=5 | compartido: limite inferior de aristas,CORRECTO,21 >= 20
+L=6 | independiente: optimalidad,CORRECTO,
+L=6 | independiente: conectividad,CORRECTO,
+L=6 | independiente: grado minimo,CORRECTO,6
+L=6 | independiente: limite inferior de aristas,CORRECTO,24 >= 24
+L=6 | compartido: optimalidad,CORRECTO,
+L=6 | compartido: conectividad,CORRECTO,
+L=6 | compartido: grado minimo,CORRECTO,6
+L=6 | compartido: limite inferior de aristas,CORRECTO,25 >= 24
+L=7 | independiente: optimalidad,CORRECTO,
+L=7 | independiente: conectividad,CORRECTO,
+L=7 | independiente: grado minimo,CORRECTO,7
+L=7 | independiente: limite inferior de aristas,CORRECTO,28 >= 28
+L=7 | compartido: optimalidad,CORRECTO,
+L=7 | compartido: conectividad,CORRECTO,
+L=7 | compartido: grado minimo,CORRECTO,7
+L=7 | compartido: limite inferior de aristas,CORRECTO,28 >= 28
+independiente: monotonia del coste,CORRECTO,"[276.2792, 509.7295, 941.8224, 1566.4783, 2301.568, 3064.0406, 3868.5948]"
+compartido: monotonia del coste,CORRECTO,"[276.2792, 474.0549, 761.6135, 1195.9907, 1437.759, 1715.1547, 2057.2845]"
+L=1: optimalidad coste independiente,CORRECTO,
+L=1: optimalidad coste compartido,CORRECTO,
+L=2: optimalidad coste independiente,CORRECTO,
+L=2: optimalidad coste compartido,CORRECTO,
+L=3: optimalidad coste independiente,CORRECTO,
+L=3: optimalidad coste compartido,CORRECTO,
+L=4: optimalidad coste independiente,CORRECTO,
+L=4: optimalidad coste compartido,CORRECTO,
+L=5: optimalidad coste independiente,CORRECTO,
+L=5: optimalidad coste compartido,CORRECTO,
+L=6: optimalidad coste independiente,CORRECTO,
+L=6: optimalidad coste compartido,CORRECTO,
+L=7: optimalidad coste independiente,CORRECTO,
+L=7: optimalidad coste compartido,CORRECTO,
+L=3: coincidencia con cuaderno 04,CORRECTO,
+L=4: coincidencia con cuaderno 04,CORRECTO,
