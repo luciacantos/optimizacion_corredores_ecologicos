@@ -9305,3 +9305,160 @@ body {
 .reveal #corredores #svg-autovias.visible circle {
     transform: none !important;
 }
+
+/* =========================================
+   AJUSTES FINALES - ROBUSTEZ
+   ========================================= */
+
+/* Evitar el recentrado vertical de la diapositiva */
+.reveal .slides section#fragilidad {
+    top: 0 !important;
+}
+
+/* Mantener fija la distribución del mapa */
+#fragilidad .rb4-central {
+    position: relative;
+    justify-content: flex-start !important;
+    min-height: 390px;
+    box-sizing: border-box;
+    padding-top: 16px;
+    padding-bottom: 42px;
+}
+
+#fragilidad .rb4-titulo-mapa {
+    height: 30px;
+    flex-shrink: 0;
+    margin-bottom: 5px;
+}
+
+.reveal #fragilidad .rb4-mapa {
+    width: 265px !important;
+    max-width: 265px !important;
+    height: auto !important;
+    aspect-ratio: 814 / 780;
+    flex-shrink: 0;
+    margin: 0 auto !important;
+}
+
+#fragilidad .rb4-leyenda {
+    min-height: 18px;
+    margin-top: 8px;
+}
+
+/* Color de la red en el escenario de reserva */
+#fragilidad:has(#rb4-paso-reserva.visible)
+.rb4-color-red {
+    background: #A2B1A0 !important;
+}
+
+/* Botón de cambio de escenario */
+#fragilidad .rb4-boton-reserva {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #233D30;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 15px;
+
+    font: 600 12px Arial, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#fragilidad .rb4-boton-reserva:hover {
+    background: #527B60;
+}
+
+/* =========================================
+   AJUSTES FINALES - MAPA DE CORREDORES
+   ========================================= */
+
+/* Suavizar únicamente el mapa de fondo */
+#corredores .lienzo-mapa
+img[src*="mapa_habitats"] {
+
+    filter: saturate(0.65) brightness(1.06);
+    opacity: 0.80;
+
+}
+
+/* Mantener visibles los corredores */
+#corredores #svg-corredores path {
+
+    filter: drop-shadow(0 0 1px white);
+
+}
+
+/* Etiquetas de autovías */
+#corredores .texto-via {
+
+    font: 700 17px Arial, sans-serif;
+    fill: #963C43;
+    stroke: white;
+    stroke-width: 4px;
+    paint-order: stroke fill;
+    text-anchor: middle;
+
+}
+
+/* Zoom de los cruces de la zona sur */
+
+.reveal #corredores .lienzo-mapa.zoom-sur > img,
+.reveal #corredores .lienzo-mapa.zoom-sur > svg {
+
+    transform-origin: 50% 100% !important;
+
+    transform:
+        translateY(-16%) scale(1.8) !important;
+
+    transition: transform 1.4s ease-in-out;
+
+}
+
+#corredores .boton-zoom-autovias {
+
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+
+    background: white;
+    color: #233D30;
+    border: 1px solid #D8DED3;
+    border-radius: 6px;
+    padding: 8px 12px;
+
+    font: 600 12px Arial, sans-serif;
+    cursor: pointer;
+
+}
+
+/* CORRECCIÓN DEL ZOOM EN LA ZONA SUR */
+
+.reveal #corredores
+.lienzo-mapa.zoom-sur:has(#svg-autovias.visible) > img,
+
+.reveal #corredores
+.lienzo-mapa.zoom-sur:has(#svg-autovias.visible) > svg {
+
+    transform-origin: 50% 100% !important;
+
+    transform:
+        translateY(-16%) scale(1.8) !important;
+
+    transition: transform 1.4s ease-in-out !important;
+
+}
+
+/* Garantizar que el botón sea pulsable */
+
+#corredores .boton-zoom-autovias {
+    pointer-events: auto !important;
+    z-index: 100;
+    cursor: pointer;
+}

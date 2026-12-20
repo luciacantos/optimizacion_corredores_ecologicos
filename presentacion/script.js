@@ -1289,36 +1289,72 @@ function dibujarCorredores() {
 
     // CRUCES CON AUTOVÍAS
 
-    pintar(
+    // CRUCES CON AUTOVÍAS
+
+pintar(
+
     "svg-autovias",
 
-    datos.autovias.map(([x, y]) => `
+    datos.autovias.map(([x, y], i) =>
 
-        <circle cx="${x}" cy="${y}"
-                r="12" fill="none"
-                stroke="#AC4048" stroke-width="3">
+        `<circle cx="${x}"
+                 cy="${y}"
+                 r="13"
+                 fill="none"
+                 stroke="#AC4048"
+                 stroke-width="2.5">
 
             <animate attributeName="r"
-                     values="8;19;8"
+                     values="13;23"
                      dur="1.8s"
+                     begin="${i * 0.25}s"
                      repeatCount="indefinite"/>
 
             <animate attributeName="opacity"
-                     values="1;0.15;1"
+                     values="0.9;0"
                      dur="1.8s"
+                     begin="${i * 0.25}s"
                      repeatCount="indefinite"/>
 
-        </circle>
+         </circle>
 
-        <circle cx="${x}" cy="${y}"
-                r="7" fill="#AC4048"
-                stroke="#FFFFFF" stroke-width="2"/>
+         <circle cx="${x}"
+                 cy="${y}"
+                 r="9"
+                 fill="#AC4048"
+                 stroke="white"
+                 stroke-width="2.5"/>`
 
-    `).join("")
+    ).join("")
+
 );
 
-    pintar("svg-trafico", "");
 
+// NOMBRES DE LAS AUTOVÍAS
+
+pintar(
+
+    "svg-trafico",
+
+    datos.autovias.map(([x, y], i) => {
+
+        const nombre =
+            datos.autovias_nombres?.[i] || "";
+
+        const desplazamiento =
+            i % 2 === 0 ? 33 : -33;
+
+        return nombre
+            ? `<text x="${x + desplazamiento}"
+                     y="${y - 17}"
+                     class="texto-via">
+                    ${nombre}
+               </text>`
+            : "";
+
+    }).join("")
+
+);
     // CONTADORES ACTUALIZADOS
 
     document.getElementById("diapo5-num-conv").textContent =
@@ -4065,3 +4101,131 @@ Reveal.on("ready", () => {
     requestAnimationFrame(mostrarReservaOriental);
 
 });
+
+/* =========================================
+   BOTÓN DE CAMBIO DE ESCENARIO DE ROBUSTEZ
+   ========================================= */
+
+function iniciarBotonReserva() {
+
+    const central = document.querySelector(
+        "#fragilidad .rb4-central"
+    );
+
+    const fragmento = document.getElementById(
+        "rb4-paso-reserva"
+    );
+
+    if (!central || !fragmento) return;
+
+    if (central.querySelector(".rb4-boton-reserva")) return;
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "rb4-boton-reserva";
+
+    central.appendChild(boton);
+
+    function actualizarBoton() {
+
+        const reservaVisible =
+            fragmento.classList.contains("visible");
+
+        boton.textContent = reservaVisible
+            ? "← Volver al análisis del fallo"
+            : "Evaluar corredor de reserva →";
+
+    }
+
+    boton.addEventListener("click", function () {
+
+        if (fragmento.classList.contains("visible")) {
+
+            Reveal.prevFragment();
+
+        } else {
+
+            Reveal.nextFragment();
+
+        }
+
+    });
+
+    Reveal.on("fragmentshown", actualizarBoton);
+    Reveal.on("fragmenthidden", actualizarBoton);
+    Reveal.on("slidechanged", actualizarBoton);
+
+    actualizarBoton();
+
+}
+
+Reveal.on("ready", iniciarBotonReserva);
+
+if (Reveal.isReady()) {
+    iniciarBotonReserva();
+}
+
+/* Zoom interactivo de los cruces con autovías */
+
+function iniciarZoomAutovias() {
+
+    const mapa = document.querySelector(
+        "#corredores .lienzo-mapa"
+    );
+
+    const cruces = document.getElementById(
+        "svg-autovias"
+    );
+
+    if (!mapa || !cruces) return;
+
+    if (mapa.querySelector(".boton-zoom-autovias")) return;
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "boton-zoom-autovias";
+    boton.textContent = "+ Ampliar zona sur";
+
+    mapa.appendChild(boton);
+
+    boton.addEventListener("click", function () {
+
+        const ampliado =
+            mapa.classList.toggle("zoom-sur");
+
+        boton.textContent = ampliado
+            ? "− Ver mapa completo"
+            : "+ Ampliar zona sur";
+
+    });
+
+    function actualizarZoom() {
+
+        boton.hidden =
+            !cruces.classList.contains("visible");
+
+        if (boton.hidden) {
+
+            mapa.classList.remove("zoom-sur");
+
+            boton.textContent = "+ Ampliar zona sur";
+
+        }
+
+    }
+
+    Reveal.on("fragmentshown", actualizarZoom);
+    Reveal.on("fragmenthidden", actualizarZoom);
+    Reveal.on("slidechanged", actualizarZoom);
+
+    actualizarZoom();
+
+}
+
+Reveal.on("ready", iniciarZoomAutovias);
+
+if (Reveal.isReady()) {
+    iniciarZoomAutovias();
+}
