@@ -9219,25 +9219,89 @@ body {
         opacity 0.5s ease;
 }
 
-/* Zoom al aparecer los cruces con autovías */
+/* CONTRASTE DE LOS CORREDORES */
+
+#corredores #svg-corredores path {
+
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.9));
+
+}
+
+/* INDICADOR DE AUTOVÍAS */
+
+#corredores .cruce-autovia {
+
+    background: #F5E9E9;
+
+}
+
+#corredores .cruce-autovia strong {
+
+    color: #C63840;
+
+}
+
+#corredores .muestra-autovia {
+
+    color: #C63840;
+    background-color: #C63840;
+
+}
+
+#corredores .muestra-autovia::before {
+
+    border-color: #C63840;
+
+}
+
+#corredores .muestra-autovia::after {
+
+    background-color: #C63840;
+
+}
+
+/* =========================================
+   DIAPOSITIVA 5 - ALINEACIÓN CARTOGRÁFICA
+   ========================================= */
+
+.reveal #corredores .lienzo-mapa {
+    position: relative;
+    overflow: hidden;
+}
+
+.reveal #corredores .lienzo-mapa > img,
+.reveal #corredores .lienzo-mapa > svg {
+
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: none !important;
+}
+
+/* Mantener el mapa completo al mostrar las autovías */
 
 .reveal #corredores .lienzo-mapa:has(#svg-autovias.visible) > img,
 .reveal #corredores .lienzo-mapa:has(#svg-autovias.visible) > svg {
-
-    transform:
-        translate(50%, 50%)
-        scale(3)
-        translate(-51%, -82%);
+    transform: none !important;
 }
 
-/* Reducir los marcadores para distinguir los cruces */
-
-.reveal #corredores #svg-autovias circle {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 1s ease;
-}
+/* Mantener los marcadores en su tamaño original */
 
 .reveal #corredores #svg-autovias.visible circle {
-    transform: scale(0.35);
+    transform: none !important;
 }

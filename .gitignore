@@ -1,23 +1,8 @@
-
 # Entorno virtual de Python
-.venv/
+/.venv/
 
-# Datos originales y procesados
-datos/originales/
-datos/procesados/
+# Cartografía original y datos procesados (unos 8 GB)
+/datos/
 
-# Archivos temporales de Python
-__pycache__/
-*.pyc
-
-# Archivos temporales de Jupyter
+# Copias automáticas de Jupyter
 .ipynb_checkpoints/
-
-# Archivos temporales del sistema
-.DS_Store
-Thumbs.db
-
-# Resultados geográficos pesados
-resultados/mapas/*.html
-resultados/mapas/*.gpkg
-resultados/tablas/*.gpkg

@@ -683,36 +683,36 @@
                 <h4>Superficie de resistencia</h4>
 
                 <p>
-                    Discretización del territorio
-                    en una malla de 250 × 250 m.
+                    Discretización del territorio en una
+                    malla de 250 × 250 m.
                 </p>
 
                 <div class="resistencia-leyenda">
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#729477"></span>
+                              style="background:#4B765B"></span>
                         <span>Bosque</span>
                         <strong>1</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#C9C18F"></span>
+                              style="background:#E6BE7B"></span>
                         <span>Cultivos</span>
                         <strong>7</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#C18D79"></span>
+                              style="background:#BE8181"></span>
                         <span>Urbano</span>
                         <strong>25</strong>
                     </div>
 
                     <div class="resistencia-item">
                         <span class="resistencia-color"
-                              style="background:#829EAD"></span>
+                              style="background:#85A9CC"></span>
                         <span>Agua</span>
                         <strong>40</strong>
                     </div>
@@ -732,7 +732,7 @@
 
             <div class="corredor-dijkstra dijkstra-ampliado">
 
-                <!-- DIBUJO DEL CAMINO -->
+                <!-- REPRESENTACIÓN DEL CAMINO -->
 
                 <svg viewBox="0 0 100 100"
                      width="90"
@@ -742,15 +742,20 @@
 
                     <rect x="5" y="5"
                           width="90" height="90"
-                          rx="8" fill="#EDF1EB"/>
+                          rx="8"
+                          fill="#EDF1EB"/>
 
                     <g stroke="#FFFFFF" stroke-width="1.5">
 
-                        <path d="M23 5 V95 M41 5 V95
-                                 M59 5 V95 M77 5 V95"/>
+                        <path d="M23 5 V95
+                                 M41 5 V95
+                                 M59 5 V95
+                                 M77 5 V95"/>
 
-                        <path d="M5 23 H95 M5 41 H95
-                                 M5 59 H95 M5 77 H95"/>
+                        <path d="M5 23 H95
+                                 M5 41 H95
+                                 M5 59 H95
+                                 M5 77 H95"/>
 
                     </g>
 
@@ -776,17 +781,19 @@
                     <path d="M14 14 L32 32 L32 50
                              L50 68 L68 68 L86 86"
                           fill="none"
-                          stroke="#8A72B8"
+                          stroke="#64449A"
                           stroke-width="4"
                           stroke-linecap="round"
                           stroke-linejoin="round"/>
 
-                    <circle cx="14" cy="14" r="5"
+                    <circle cx="14" cy="14"
+                            r="5"
                             fill="#193D30"
                             stroke="white"
                             stroke-width="2"/>
 
-                    <circle cx="86" cy="86" r="5"
+                    <circle cx="86" cy="86"
+                            r="5"
                             fill="#193D30"
                             stroke="white"
                             stroke-width="2"/>
@@ -799,7 +806,7 @@
 
                     <div class="dijkstra-peso-layout">
 
-                        <!-- FÓRMULA -->
+                        <!-- FUNCIÓN DE PESO -->
 
                         <div class="dijkstra-peso">
 
@@ -829,36 +836,41 @@
 
                         </div>
 
-                        <!-- DIBUJO DE LAS NUEVE CELDAS -->
+                        <!-- VECINDAD DE OCHO CELDAS -->
 
                         <div class="dijkstra-vecindad">
 
                             <svg viewBox="0 0 120 120"
                                  width="76"
                                  height="76"
-                                 style="width:76px;height:76px;display:block;"
+                                 style="width:76px;
+                                        height:76px;
+                                        display:block;"
                                  role="img"
                                  aria-label="Vecindad de ocho celdas">
 
                                 <rect x="2" y="2"
-                                      width="116" height="116"
+                                      width="116"
+                                      height="116"
                                       rx="5"
                                       fill="#EDF1EB"
                                       stroke="#CBD6CB"/>
 
                                 <rect x="41" y="41"
-                                      width="38" height="38"
+                                      width="38"
+                                      height="38"
                                       fill="#CDDCCB"/>
 
                                 <g stroke="#CBD6CB"
-                                   stroke-width="1">
+                                   stroke-width="1.3">
 
-                                    <path d="M41 2 V118 M79 2 V118"/>
-                                    <path d="M2 41 H118 M2 79 H118"/>
+                                    <path d="M41 2 V118
+                                             M79 2 V118"/>
+
+                                    <path d="M2 41 H118
+                                             M2 79 H118"/>
 
                                 </g>
-
-                                <!-- OCHO CONEXIONES -->
 
                                 <g stroke="#8A72B8"
                                    stroke-width="2"
@@ -902,8 +914,6 @@
 
                                 </g>
 
-                                <!-- CELDA i -->
-
                                 <circle cx="60" cy="60"
                                         r="11"
                                         fill="#193D30"/>
@@ -914,8 +924,6 @@
                                       font-size="16"
                                       font-style="italic"
                                       fill="white">i</text>
-
-                                <!-- CELDA j -->
 
                                 <circle cx="99" cy="60"
                                         r="9"
@@ -953,21 +961,28 @@
 
                 <div class="corredor-resultado-principal">
 
-                    <span>26</span>
+                    <span>27</span>
 
                     <div>
-                        <strong>Corredores candidatos</strong>
-                        <small>De 28 parejas posibles</small>
+
+                        <strong>Trayectorias ecológicas</strong>
+
+                        <small>
+                            26 originales + 1 de reserva
+                        </small>
+
                     </div>
 
                 </div>
 
                 <div class="corredor-cruces">
 
+                    <!-- PRIMER CLIC -->
+
                     <div class="cruce-indicador fragment"
                          data-fragment-index="1">
 
-                        <strong>71</strong>
+                        <strong id="diapo5-num-conv">—</strong>
 
                         <span>
                             Cruces con carreteras
@@ -976,10 +991,16 @@
 
                     </div>
 
-                    <div class="cruce-indicador cruce-autovia fragment"
-                         data-fragment-index="2">
+                    <!-- SEGUNDO CLIC -->
 
-                        <strong>3</strong>
+                    <div class="cruce-indicador cruce-autovia fragment"
+                         data-fragment-index="2"
+                         style="background:#F2E8E8;">
+
+                        <strong id="diapo5-num-auto"
+                                style="color:#AC4048;">
+                            —
+                        </strong>
 
                         <span>
                             Cruces con autovías
@@ -998,26 +1019,38 @@
 
         <div class="lienzo-mapa">
 
-            <img src="assets/mapa_habitats.png"
-                 alt="Los ocho hábitats">
+            <!-- SUPERFICIE COLOREADA Y NODOS ORIGINALES -->
 
-            <img src="assets/mapa_convencionales.png"
+            <img src="assets/escenario_refuerzo/mapa_habitats.png"
+                 alt="Superficie de resistencia y hábitats originales">
+
+            <!-- CARRETERAS CONVENCIONALES -->
+
+            <img src="assets/escenario_refuerzo/mapa_convencionales.png"
                  alt="Carreteras convencionales"
                  class="fragment"
                  data-fragment-index="1">
 
-            <img src="assets/mapa_autovias.png"
+            <!-- AUTOVÍAS EN ROJO -->
+
+            <img src="assets/escenario_refuerzo/mapa_autovias.png"
                  alt="Autovías"
                  class="fragment"
                  data-fragment-index="2">
+
+            <!-- 27 CORREDORES CANDIDATOS -->
 
             <svg id="svg-corredores"
                  viewBox="0 0 814 780">
             </svg>
 
+            <!-- PUNTOS EN MOVIMIENTO -->
+
             <svg id="svg-movimiento"
                  viewBox="0 0 814 780">
             </svg>
+
+            <!-- ETIQUETAS VIARIAS -->
 
             <svg id="svg-trafico"
                  viewBox="0 0 814 780"
@@ -1025,16 +1058,22 @@
                  data-fragment-index="2">
             </svg>
 
-            <img src="assets/mapa_cruces.png"
-                 alt="Cruces con carretera convencional"
+            <!-- CRUCES CON CARRETERAS -->
+
+            <img src="assets/escenario_refuerzo/mapa_cruces.png"
+                 alt="Cruces con carreteras convencionales"
                  class="fragment"
                  data-fragment-index="1">
+
+            <!-- CRUCES CON AUTOVÍAS -->
 
             <svg id="svg-autovias"
                  viewBox="0 0 814 780"
                  class="fragment"
                  data-fragment-index="2">
             </svg>
+
+            <!-- ETIQUETAS DE LOS HÁBITATS -->
 
             <svg id="svg-habitats"
                  viewBox="0 0 814 780">
@@ -1069,6 +1108,11 @@
         </p>
 
         <p>
+            Aquí se muestran cuatro ejemplos de los valores
+            de resistencia utilizados.
+        </p>
+
+        <p>
             Cada celda puede conectarse con sus ocho
             vecinas, tanto en dirección horizontal y
             vertical como diagonal, siempre que el
@@ -1082,47 +1126,66 @@
         </p>
 
         <p>
-            Sobre este grafo aplico el algoritmo de Dijkstra,
-            que va seleccionando las celdas de menor coste
-            acumulado y actualizando los costes de sus
-            vecinas hasta encontrar el camino óptimo
-            entre dos hábitats.
-        </p>
-
-        <p>
-            Por tanto, no busco necesariamente el camino
-            más corto en distancia, sino el de menor
-            resistencia acumulada.
+            Sobre este grafo aplico el algoritmo de Dijkstra
+            para determinar caminos de mínima resistencia
+            acumulada entre los hábitats.
         </p>
 
         <p>
             De las 28 parejas posibles obtengo
-            26 corredores candidatos.
+            26 conexiones en la instancia original.
+            Adicionalmente, incorporo una segunda trayectoria
+            física entre N01 y N04 para estudiar
+            la robustez de la red.
+        </p>
+
+        <p>
+            Por tanto, dispongo de 27 trayectorias candidatas,
+            aunque la comparación de los tres modelos
+            se realiza sobre la instancia base de 26.
         </p>
 
         <p>
             [Primer clic: carreteras convencionales]
-            Identifico 71 puntos de cruce distintos
+            Identifico las ubicaciones de cruce
             con carreteras convencionales.
         </p>
 
         <p>
             [Segundo clic: autovías]
-            También identifico tres cruces con autovías,
-            que utilizaré posteriormente para definir
-            los costes del modelo matemático.
+            También identifico los cruces con autovías,
+            que permiten incorporar las barreras viarias
+            al análisis de costes.
         </p>
 
         <p>
             En este punto todavía no selecciono la red
-            óptima, sino que construyo el conjunto de
-            alternativas sobre el que voy a optimizar.
+            óptima, sino que construyo el conjunto
+            de posibles conexiones territoriales.
         </p>
 
     </aside>
 
+    <!-- ACTUALIZACIÓN AUTOMÁTICA DE CONTADORES -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (typeof DATOS5_BASE === "undefined") {
+                console.error("No se han cargado los datos de la diapositiva 5.");
+                return;
+            }
+
+            document.getElementById("diapo5-num-conv").textContent =
+                DATOS5_BASE.num_convencionales;
+
+            document.getElementById("diapo5-num-auto").textContent =
+                DATOS5_BASE.num_autovias;
+
+        });
+    </script>
+
 </section>
-    
 <!-- =========================================
      06. REPRESENTACIÓN MATEMÁTICA DE LA RED
      ========================================= -->
@@ -1514,7 +1577,7 @@
         <div class="m1-pregunta">
 
             ¿Es suficiente el grado mínimo para
-            garantizar la conectividad global?
+            garantizar siempre la conectividad global?
 
         </div>
 
@@ -1584,8 +1647,8 @@
     <h2>Conectividad global de la red</h2>
 
     <p class="cg-subtitulo">
-        El grado mínimo no garantiza por sí solo
-        la conectividad global.
+        En general, el grado mínimo no garantiza
+        por sí solo la conectividad global.
     </p>
 
     <div class="cg-layout">
@@ -2111,8 +2174,8 @@
                 </div>
 
                 <p>
-                    Seleccionar un corredor obliga a activar
-                    todos sus tramos y cruces.
+                    Se activan exactamente los tramos y cruces
+                    utilizados por los corredores seleccionados.
                 </p>
 
                 <div class="m2-aclaracion">
@@ -2845,12 +2908,12 @@
 
                 <div>
                     <span>L = 3</span>
-                    <strong>387,82</strong>
+                    <strong>≈ 387,82</strong>
                 </div>
 
                 <div>
                     <span>L = 4</span>
-                    <strong>650,22</strong>
+                    <strong>≈ 650,22</strong>
                 </div>
 
             </div>
@@ -3112,6 +3175,15 @@
                     Corredores inutilizados
                 </span>
 
+                <span id="rb4-paso-reserva"
+                    class="fragment"
+                    data-fragment-index="0">
+
+                    <i style="background:#C58C45;"></i>
+                    CE27: corredor de reserva
+
+                </span>
+
             </div>
 
             <div class="rb4-segmento-fallo">
@@ -3272,12 +3344,14 @@
 </section>
 
 
-<!-- =========================================
-     14. CONCLUSIONES
-     ========================================= -->
+
 
     <!-- =========================================
      14. CONCLUSIONES
+     ========================================= -->
+
+     <!-- =========================================
+     13. CONCLUSIONES
      ========================================= -->
 
 <section id="conclusiones"
@@ -3369,183 +3443,184 @@
 
     <div class="cf2-resultados">
 
-    <!-- FORMULACIÓN MATEMÁTICA -->
 
-    <div class="cf2-fila">
+        <!-- FORMULACIÓN MATEMÁTICA -->
 
-        <svg class="cf2-icono"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+        <div class="cf2-fila">
 
-            <rect x="9" y="2"
-                  width="6" height="6" rx="1"/>
+            <svg class="cf2-icono"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
 
-            <rect x="2" y="16"
-                  width="6" height="6" rx="1"/>
+                <rect x="9" y="2"
+                      width="6" height="6" rx="1"/>
 
-            <rect x="16" y="16"
-                  width="6" height="6" rx="1"/>
+                <rect x="2" y="16"
+                      width="6" height="6" rx="1"/>
 
-            <path d="M12 8 V12
-                     M5 16 V12 H19 V16"/>
+                <rect x="16" y="16"
+                      width="6" height="6" rx="1"/>
 
-        </svg>
+                <path d="M12 8 V12
+                         M5 16 V12 H19 V16"/>
 
-        <div class="cf2-texto">
+            </svg>
 
-            <strong>
-                La formulación condiciona la solución óptima
-            </strong>
+            <div class="cf2-texto">
 
-            <p>
-                La representación de los costes compartidos
-                puede modificar la selección de corredores
-                y el aprovechamiento de los recursos.
-            </p>
+                <strong>
+                    La formulación condiciona la solución óptima
+                </strong>
+
+                <p>
+                    La incorporación de costes compartidos modifica
+                    la valoración económica de la red y puede
+                    cambiar la selección de corredores.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRESUPUESTO Y CONECTIVIDAD -->
+
+        <div class="cf2-fila">
+
+            <svg class="cf2-icono"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 21 V15
+                         M9 21 V12
+                         M15 21 V15
+                         M21 21 V8"/>
+
+                <path d="M2 12 L8 6 L14 11 L22 3"/>
+
+                <path d="M17 3 H22 V8"/>
+
+            </svg>
+
+            <div class="cf2-texto">
+
+                <strong>
+                    El presupuesto y la conectividad condicionan el beneficio
+                </strong>
+
+                <p>
+                    El presupuesto disponible y el grado mínimo
+                    determinan la factibilidad y el beneficio óptimo
+                    alcanzable, hasta la saturación del objetivo.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ROBUSTEZ -->
+
+        <div class="cf2-fila">
+
+            <svg class="cf2-icono cf2-icono-alerta"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M12 2 L21 6 V12
+                         C21 17 17 21 12 23
+                         C7 21 3 17 3 12 V6 Z"/>
+
+                <path d="M12 7 V13"/>
+
+                <circle cx="12" cy="17"
+                        r="0.8"
+                        fill="currentColor"
+                        stroke="none"/>
+
+            </svg>
+
+            <div class="cf2-texto">
+
+                <strong>
+                    Conectividad y robustez son propiedades diferentes
+                </strong>
+
+                <p>
+                    Un grado mínimo elevado no garantiza
+                    la independencia física de los corredores
+                    ni la conservación del beneficio ante un fallo.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- REDUNDANCIA ESPACIAL -->
+
+        <div class="cf2-fila">
+
+            <svg class="cf2-icono cf2-icono-alerta"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <circle cx="6" cy="19" r="3"/>
+
+                <circle cx="18" cy="5" r="3"/>
+
+                <path d="M6 3 V16"/>
+
+                <path d="M9 19
+                         C16 19 18 13 18 8"/>
+
+            </svg>
+
+            <div class="cf2-texto">
+
+                <strong>
+                    La redundancia espacial mejora la respuesta ante determinados fallos
+                </strong>
+
+                <p>
+                    El corredor oriental aporta una trayectoria
+                    alternativa, aunque no elimina la vulnerabilidad
+                    más crítica y requiere evaluar recursos adicionales.
+                </p>
+
+            </div>
 
         </div>
 
     </div>
 
-
-    <!-- SENSIBILIDAD -->
-
-    <div class="cf2-fila">
-
-        <svg class="cf2-icono"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-
-            <path d="M3 21 V15
-                     M9 21 V12
-                     M15 21 V15
-                     M21 21 V8"/>
-
-            <path d="M2 12 L8 6 L14 11 L22 3"/>
-
-            <path d="M17 3 H22 V8"/>
-
-        </svg>
-
-        <div class="cf2-texto">
-
-            <strong>
-                Estabilidad frente a la incertidumbre económica
-            </strong>
-
-            <p>
-                La red base del modelo II mantiene
-                su optimalidad en los 18 escenarios
-                de variación de costes estudiados.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <!-- ROBUSTEZ -->
-
-    <div class="cf2-fila">
-
-        <svg class="cf2-icono cf2-icono-alerta"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-
-            <path d="M12 2 L21 6 V12
-                     C21 17 17 21 12 23
-                     C7 21 3 17 3 12 V6 Z"/>
-
-            <path d="M12 7 V13"/>
-
-            <circle cx="12" cy="17"
-                    r="0.8"
-                    fill="currentColor"
-                    stroke="none"/>
-
-        </svg>
-
-        <div class="cf2-texto">
-
-            <strong>
-                Conectividad y robustez son propiedades diferentes
-            </strong>
-
-            <p>
-                Un grado mínimo elevado no garantiza
-                la independencia física de los corredores
-                ni la conservación del beneficio ante un fallo.
-            </p>
-
-        </div>
-
-    </div>
-
-
-    <!-- FACTIBILIDAD TERRITORIAL -->
-
-    <div class="cf2-fila">
-
-        <svg class="cf2-icono cf2-icono-alerta"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-
-            <circle cx="6" cy="19" r="3"/>
-
-            <circle cx="18" cy="5" r="3"/>
-
-            <path d="M6 3 V16"/>
-
-            <path d="M9 19
-                     C16 19 18 13 18 8"/>
-
-        </svg>
-
-        <div class="cf2-texto">
-
-            <strong>
-                El territorio condiciona la factibilidad
-            </strong>
-
-            <p>
-                La indisponibilidad de determinados cruces
-                reduce el grado máximo de N08 de seis a tres,
-                haciendo infactible L = 4 con cualquier presupuesto.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
 
     <!-- MENSAJE FINAL -->
 
     <div class="cf2-cierre">
 
-        La optimización permite seleccionar y evaluar
-        redes ecológicas en función de los objetivos
-        y las restricciones del territorio.
+        Una red matemáticamente óptima no es necesariamente
+        una red físicamente robusta.
 
     </div>
 
@@ -3569,37 +3644,54 @@
             A partir de este planteamiento, he adaptado
             la formulación al territorio estudiado y he ampliado
             el problema para maximizar el beneficio ecológico
-            bajo restricciones presupuestarias.
+            bajo restricciones presupuestarias, teniendo en cuenta
+            los costes físicos compartidos.
         </p>
 
         <p>
             Los resultados muestran que la forma de representar
-            los costes condiciona la selección óptima de corredores
-            y que las soluciones pueden ser estables frente
-            a variaciones económicas sin ser necesariamente
-            robustas frente a fallos físicos.
+            los costes condiciona la solución óptima y puede
+            modificar la selección de corredores.
         </p>
 
         <p>
-            En el análisis de sensibilidad del modelo II,
-            la red base conserva su optimalidad en los 18
-            escenarios estudiados, aunque en cuatro de ellos
-            existen soluciones alternativas igualmente óptimas.
+            En el modelo III, hemos comprobado cómo el presupuesto
+            disponible y el grado mínimo exigido condicionan
+            tanto la factibilidad del problema como el beneficio
+            ecológico que podemos alcanzar. Además, llega un punto
+            en el que aumentar el presupuesto deja de mejorar
+            el valor de la función objetivo.
         </p>
 
         <p>
-            Además, el análisis de factibilidad permite identificar
-            restricciones territoriales que impiden alcanzar
-            determinados grados de conectividad,
-            independientemente del presupuesto disponible.
+            Sin embargo, obtener una solución óptima y garantizar
+            su conectividad matemática no implica necesariamente
+            que la red sea robusta frente a fallos físicos,
+            especialmente cuando varios corredores comparten
+            una misma trayectoria.
+        </p>
+
+        <p>
+            Por este motivo, como estudio complementario,
+            he evaluado la incorporación de un corredor
+            alternativo por el este. Los resultados muestran
+            que esta propuesta mejora la respuesta ante
+            determinados fallos, aunque no elimina la
+            vulnerabilidad más crítica de la red y requiere
+            evaluar los recursos adicionales necesarios.
         </p>
 
         <p>
             Por tanto, la principal aportación del trabajo
             es haber desarrollado una metodología que permite
-            obtener una red óptima dentro del conjunto candidato,
-            evaluar su comportamiento y comprender
-            las limitaciones de la solución obtenida.
+            seleccionar una red óptima dentro del conjunto
+            de corredores candidatos, evaluar su comportamiento
+            y estudiar sus limitaciones físicas y presupuestarias.
+        </p>
+
+        <p>
+            En definitiva, una red matemáticamente óptima
+            no es necesariamente una red físicamente robusta.
         </p>
 
         <p>
@@ -3609,6 +3701,7 @@
     </aside>
 
 </section>
+
 
 
 <!-- =========================================
@@ -3624,6 +3717,8 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 
 <script src="datos/datos_presentacion.js"></script>
+
+<script src="datos/escenario_refuerzo/datos_diapo5.js"></script>
 
 <script src="script.js"></script>
 

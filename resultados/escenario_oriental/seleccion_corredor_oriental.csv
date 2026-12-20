@@ -1,0 +1,9 @@
+MODELO,L,ESCENARIO,SELECCIONA_ORIENTAL
+I,3,Mínimo coste,True
+II,3,Mínimo coste,False
+I,4,Mínimo coste,True
+II,4,Mínimo coste,False
+III,3,E1-C,False
+III,3,E2-C,False
+III,4,E3-C,False
+III,4,E4-C,False

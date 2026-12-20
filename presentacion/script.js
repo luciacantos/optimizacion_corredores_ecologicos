@@ -462,7 +462,7 @@ async function inicializarMapaNodos() {
             ),
 
             cargarGeoJSON(
-                "datos/nodos_lince_presentacion.geojson"
+                "datos/nodos_lince.geojson"
             ),
 
             cargarGeoJSON(
@@ -514,17 +514,11 @@ async function inicializarMapaNodos() {
             style: {
 
                 color: "#193D30",
-
                 weight: 1.8,
-
                 opacity: 1,
-
                 fillColor: "#527B60",
-
                 fillOpacity: 0.48,
-
                 smoothFactor: 0
-
             },
 
             onEachFeature: function (feature, layer) {
@@ -1241,98 +1235,104 @@ function pintar(id, contenido) {
 /* =========================================
    04. CORREDORES Y CARRETERAS
    ========================================= */
-
 function dibujarCorredores() {
 
-    // Se dibujan solos, del más corto al más largo
+    const datos = DATOS5_BASE;
 
-    const ids = Object.keys(DATOS.corredores).sort(
-        (a, b) => DATOS.corredores[a].km - DATOS.corredores[b].km
+    const ids = Object.keys(datos.corredores).sort(
+        (a, b) =>
+            datos.corredores[a].km -
+            datos.corredores[b].km
     );
 
-    pintar("svg-corredores", ids.map((id, i) => trazo(
+    // CORREDORES CANDIDATOS
 
-        camino(DATOS.corredores[id].trazado),
-        COLOR.lavanda,
-        5,
-        `pathLength="1" class="trazo-animado" ` +
-        `style="animation-delay:${(i * 0.14).toFixed(2)}s"`
+    pintar(
+        "svg-corredores",
 
-    )).join(""));
+        ids.map((id, i) =>
 
+            datos.corredores[id].trazados.map(ruta =>
 
-    // Puntos que circulan por algunos corredores candidatos
+                trazo(
+                    camino(ruta),
+                    "#64449A",
+                    4.5,
+                    `pathLength="1"
+                     class="trazo-animado"
+                     style="animation-delay:${(i * 0.12).toFixed(2)}s"`
+                )
 
-let trafico = "";
+            ).join("")
 
-ids
-    .filter((_, i) => i % 4 === 0)   // usa solo algunos para no saturar
-    .forEach((id, i) => {
+        ).join("")
+    );
 
-        const ruta = DATOS.corredores[id].trazado;
+    // Sin puntos en movimiento
 
-        const idaVuelta = ruta.concat(
-            ruta.slice(0, -1).reverse()
-        );
+    pintar("svg-movimiento", "");
 
-        const segundos = Math.max(
-            10, Math.round(longitud(ruta) / 18)
-        );
+    // ETIQUETAS DE LOS HÁBITATS
 
-        trafico += puntoMovil(
-            idaVuelta,
-            segundos,
-            (i * 1.8).toFixed(1),
-            3.5,
-            "#FFFFFF",
-            COLOR.bosque
-        );
+    pintar(
+        "svg-habitats",
 
-    });
+        Object.entries(datos.nodos).map(
+            ([id, [x, y]]) =>
 
-    // Nombre de cada autovía, para no confundirlas con corredores
+                `<text x="${x}"
+                       y="${y}"
+                       class="texto-mapa">${id}</text>`
 
-    const nombres = [
-        ["A-4", 515, 440],
-        ["A-43", 425, 290],
-        ["A-41", 335, 375],
-        ["A-44", 407, 742],
-        ["A-32", 590, 655]
-    ].map(([nombre, x, y]) =>
+        ).join("")
+    );
 
-        `<rect x="${x - 27}" y="${y - 14}" width="54" height="28" ` +
-        `rx="5" fill="${COLOR.autovia}"/>` +
-        `<text x="${x}" y="${y + 7}" fill="#FFFFFF" ` +
-        `class="texto-via">${nombre}</text>`
+    // CRUCES CON AUTOVÍAS
 
-    ).join("");
+    pintar(
+    "svg-autovias",
 
-    pintar("svg-movimiento", trafico);
-    pintar("svg-trafico", nombres);
+    datos.autovias.map(([x, y]) => `
 
+        <circle cx="${x}" cy="${y}"
+                r="12" fill="none"
+                stroke="#AC4048" stroke-width="3">
 
-    // Nombres de los hábitats
+            <animate attributeName="r"
+                     values="8;19;8"
+                     dur="1.8s"
+                     repeatCount="indefinite"/>
 
-    pintar("svg-habitats", etiquetasMapa());
+            <animate attributeName="opacity"
+                     values="1;0.15;1"
+                     dur="1.8s"
+                     repeatCount="indefinite"/>
 
+        </circle>
 
-    // Cruces con autovía
+        <circle cx="${x}" cy="${y}"
+                r="7" fill="#AC4048"
+                stroke="#FFFFFF" stroke-width="2"/>
 
-    pintar("svg-autovias", DATOS.autovias.map(([x, y]) =>
+    `).join("")
+);
 
-        `<circle cx="${x}" cy="${y}" r="16" fill="none" ` +
-        `stroke="${COLOR.autovia}" stroke-width="4">` +
-        `<animate attributeName="r" values="14;36;14" ` +
-        `dur="2.4s" repeatCount="indefinite"/></circle>` +
-        `<circle cx="${x}" cy="${y}" r="12" ` +
-        `fill="${COLOR.autovia}" stroke="${COLOR.crema}" ` +
-        `stroke-width="3"/>`
+    pintar("svg-trafico", "");
 
-    ).join(""));
+    // CONTADORES ACTUALIZADOS
+
+    document.getElementById("diapo5-num-conv").textContent =
+        datos.num_convencionales;
+
+    document.getElementById("diapo5-num-auto").textContent =
+        datos.num_autovias;
+
+    console.log("Corredores dibujados:", ids.length);
 
 }
 
 
+   
 /* =========================================
    05 y 06. GRAFO Y GRADO MÍNIMO
    ========================================= */
@@ -3634,3 +3634,434 @@ if (Reveal.isReady()) {
     }
 
 }
+
+/* =========================================
+   CORREDOR ORIENTAL DE RESERVA
+   ========================================= */
+
+/* =========================================
+   CORREDOR ORIENTAL DE RESERVA
+   ========================================= */
+
+const rb4TextosOriginales = new Map();
+
+function rb4CambiarTexto(elemento, texto) {
+
+    if (!elemento) return;
+
+    if (!rb4TextosOriginales.has(elemento)) {
+        rb4TextosOriginales.set(
+            elemento,
+            elemento.textContent
+        );
+    }
+
+    elemento.textContent = texto;
+}
+
+
+function rb4RestaurarTextos() {
+
+    rb4TextosOriginales.forEach(
+        (texto, elemento) => {
+            elemento.textContent = texto;
+        }
+    );
+
+    rb4TextosOriginales.clear();
+}
+
+
+/* ESTILOS DEL ESCENARIO DE RESERVA */
+
+const estilosReserva = document.createElement("style");
+
+estilosReserva.textContent = `
+
+    #fragilidad #rb4-info-reserva {
+        display: none;
+    }
+
+    #fragilidad.rb4-reserva-activa #rb4-info-reserva {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 10px 0;
+    }
+
+    #fragilidad.rb4-reserva-activa .rb4-panel-barra {
+        display: none !important;
+    }
+
+    #fragilidad.rb4-reserva-activa .rb4-segmento-fallo {
+        display: none !important;
+    }
+
+    #fragilidad.rb4-reserva-activa
+    .rb4-leyenda > span:nth-child(2) {
+        display: none !important;
+    }
+
+    #fragilidad.rb4-reserva-activa .rb4-vulnerabilidad {
+        background: #EDF1E9 !important;
+        border-color: #A7BCA8 !important;
+    }
+
+    #fragilidad.rb4-reserva-activa
+    .rb4-vulnerabilidad .rb4-etiqueta,
+    #fragilidad.rb4-reserva-activa
+    .rb4-vulnerabilidad strong {
+        color: #527B60 !important;
+    }
+
+    #fragilidad.rb4-reserva-activa #rb4-perdida {
+        font-size: 0.95em !important;
+        white-space: nowrap;
+    }
+
+    #fragilidad.rb4-reserva-activa .rb4-escenario-fijo {
+        color: #A47C3F !important;
+    }
+
+    #rb4-info-reserva .reserva-indicador {
+
+        background: #EEF1EB;
+        border: 1px solid #D8DED3;
+        border-radius: 8px;
+        padding: 10px 14px;
+        text-align: center;
+
+    }
+
+    #rb4-info-reserva .reserva-indicador span {
+
+        display: block;
+        color: #64736B;
+        font-size: 0.42em;
+        margin-bottom: 4px;
+
+    }
+
+    #rb4-info-reserva .reserva-indicador strong {
+
+        display: block;
+        font-family: Georgia, serif;
+        font-weight: normal;
+        color: #193D30;
+        font-size: 0.95em;
+
+    }
+
+`;
+
+document.head.appendChild(estilosReserva);
+
+
+/* CAMBIO DE ESCENARIO MEDIANTE CLIC */
+
+function mostrarReservaOriental() {
+
+    const slide = document.getElementById("fragilidad");
+
+    if (!slide) return;
+
+    if (Reveal.getCurrentSlide()?.id !== "fragilidad") {
+
+        slide.classList.remove("rb4-reserva-activa");
+        rb4RestaurarTextos();
+        return;
+
+    }
+
+    const paso = document.getElementById("rb4-paso-reserva");
+
+    if (!paso) return;
+
+    const q = selector => slide.querySelector(selector);
+
+    // Recuperar siempre el escenario original
+    rb4RestaurarTextos();
+
+    slide.classList.remove("rb4-reserva-activa");
+
+    rb4Modo = "peor";
+    rb4Actualizar();
+
+    // Si todavía no se ha dado el clic, mostrar el fallo
+    if (!paso.classList.contains("visible")) {
+        return;
+    }
+
+    if (typeof DATOS5_BASE === "undefined") return;
+
+    const reserva = DATOS5_BASE.corredores.CE27;
+    const referencia = DATOS5_BASE.corredores.CE18;
+    const original = DATOS.corredores.CE18;
+
+    if (!reserva || !referencia || !original) return;
+
+
+    /* =====================================
+       ALINEACIÓN CARTOGRÁFICA
+       ===================================== */
+
+    const a = referencia.trazados[0];
+    const b = original.trazado;
+
+    const inicioA = a[0];
+    const finalA = a[a.length - 1];
+
+    const inicioB = b[0];
+    const finalB = b[b.length - 1];
+
+    const escalaX =
+        (finalB[0] - inicioB[0]) /
+        (finalA[0] - inicioA[0]);
+
+    const escalaY =
+        (finalB[1] - inicioB[1]) /
+        (finalA[1] - inicioA[1]);
+
+    function transformar([x, y]) {
+
+        return [
+            inicioB[0] + (x - inicioA[0]) * escalaX,
+            inicioB[1] + (y - inicioA[1]) * escalaY
+        ];
+
+    }
+
+
+    /* =====================================
+       MOSTRAR RED ORIGINAL SIN FALLO
+       ===================================== */
+
+    const datos = RB4_DATOS["900"];
+
+    let dibujo = recorridos(
+
+        datos.corredores,
+        "#A7BCA8",
+        5
+
+    );
+
+
+    /* =====================================
+       DIBUJAR CE27 EN DORADO
+       ===================================== */
+
+    dibujo += reserva.trazados.map(ruta => {
+
+        const puntos = ruta.map(transformar);
+
+        return `
+
+            <path
+                d="${camino(puntos)}"
+                fill="none"
+                stroke="#C58C45"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                pathLength="1"
+                stroke-dasharray="1"
+                stroke-dashoffset="1">
+
+                <animate
+                    attributeName="stroke-dashoffset"
+                    from="1"
+                    to="0"
+                    dur="2s"
+                    fill="freeze"
+                />
+
+            </path>
+
+        `;
+
+    }).join("");
+
+    pintar("rb4-svg", dibujo);
+
+
+    /* =====================================
+       ACTUALIZAR TÍTULOS
+       ===================================== */
+
+    slide.classList.add("rb4-reserva-activa");
+
+    rb4CambiarTexto(
+        q(".rb4-escenario-fijo"),
+        "ESTUDIO COMPLEMENTARIO · CE27"
+    );
+
+    rb4CambiarTexto(
+        q(".rb4-titulo-mapa"),
+        "Red inicial con corredor de reserva"
+    );
+
+    rb4CambiarTexto(
+        q(".rb4-vulnerabilidad .rb4-etiqueta"),
+        "RESULTADOS DEL REFUERZO"
+    );
+
+    // Presupuesto restante de la red original
+
+const indicadoresIniciales = q(".rb4-inicial")
+    .querySelectorAll(".rb4-indicador");
+
+rb4CambiarTexto(
+    indicadoresIniciales[2].querySelector("span"),
+    "Presupuesto restante"
+);
+
+rb4CambiarTexto(
+    indicadoresIniciales[2].querySelector("strong"),
+    "6,55"
+);
+
+rb4CambiarTexto(
+    indicadoresIniciales[2].querySelector("small"),
+    "De las 900 unidades disponibles"
+);
+
+
+    /* =====================================
+       RESULTADOS DEL FALLO S000026
+       ===================================== */
+
+    const indicadores = q(".rb4-vulnerabilidad")
+        .querySelectorAll(".rb4-indicador");
+
+
+    // Pérdida de beneficio
+
+    rb4CambiarTexto(
+        indicadores[0].querySelector("span"),
+        "Pérdida de beneficio ecológico"
+    );
+
+    rb4CambiarTexto(
+        indicadores[0].querySelector("strong"),
+        "21,37 → 20,17 %"
+    );
+
+    rb4CambiarTexto(
+        indicadores[0].querySelector("small"),
+        "Sin reserva → con reserva"
+    );
+
+
+    // Grado mínimo restante
+
+rb4CambiarTexto(
+    indicadores[1].querySelector("span"),
+    "Grado mínimo tras el fallo"
+);
+
+rb4CambiarTexto(
+    indicadores[1].querySelector("strong"),
+    "1 → 2"
+);
+
+rb4CambiarTexto(
+    indicadores[1].querySelector("small"),
+    "Conexiones mínimas por hábitat"
+);
+
+
+// Pérdida máxima de beneficio
+
+rb4CambiarTexto(
+    indicadores[2].querySelector("span"),
+    "Pérdida en el peor fallo"
+);
+
+rb4CambiarTexto(
+    indicadores[2].querySelector("strong"),
+    "43,70 %"
+);
+
+rb4CambiarTexto(
+    indicadores[2].querySelector("small"),
+    "Sin mejora con el corredor de reserva"
+);
+
+
+    /* =====================================
+       INFORMACIÓN INFERIOR DE CE27
+       ===================================== */
+
+    if (!document.getElementById("rb4-info-reserva")) {
+
+        q(".rb4-panel-barra").insertAdjacentHTML(
+
+            "afterend",
+
+            `
+            <div id="rb4-info-reserva">
+
+                <div class="reserva-indicador">
+                    <span>Longitud de CE27</span>
+                    <strong>123,69 km</strong>
+                </div>
+
+                <div class="reserva-indicador">
+                    <span>Coste individual de CE27 (ud.)</span>
+                    <strong>205,69</strong>
+                </div>
+
+                <div class="reserva-indicador">
+                    <span>Terreno favorable de CE27</span>
+                    <strong>66,49 %</strong>
+                </div>
+
+            </div>
+            `
+
+        );
+
+    }
+
+
+    /* =====================================
+       INTERPRETACIÓN Y CONCLUSIÓN
+       ===================================== */
+
+    rb4CambiarTexto(
+        q("#rb4-estado-titulo"),
+        "Reserva N01–N04"
+    );
+
+    rb4CambiarTexto(
+        q("#rb4-estado-texto"),
+        "Trayectoria oriental alternativa que reduce la dependencia de las conexiones occidentales, aunque no resuelve el peor fallo ecológico."
+    );
+
+    rb4CambiarTexto(
+        q(".rb-mensaje"),
+        "El corredor oriental aporta redundancia espacial, " +
+        "pero requiere evaluar recursos adicionales."
+    );
+
+}
+
+
+/* CONTROL MEDIANTE CLIC O MANDO */
+
+Reveal.on("fragmentshown", mostrarReservaOriental);
+
+Reveal.on("fragmenthidden", mostrarReservaOriental);
+
+Reveal.on("slidechanged", () => {
+
+    requestAnimationFrame(mostrarReservaOriental);
+
+});
+
+Reveal.on("ready", () => {
+
+    requestAnimationFrame(mostrarReservaOriental);
+
+});
