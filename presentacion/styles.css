@@ -9198,3 +9198,46 @@ body {
 #corredores .dijkstra-contenido .dijkstra-descripcion {
     margin-top: 4px;
 }
+
+/* =========================================
+   ZOOM AUTOMÁTICO EN LOS CRUCES CON AUTOVÍAS
+   ========================================= */
+
+.reveal #corredores .lienzo-mapa {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Transición suave de todas las capas */
+
+.reveal #corredores .lienzo-mapa > img,
+.reveal #corredores .lienzo-mapa > svg {
+    transform-origin: 0 0;
+
+    transition:
+        transform 1.4s ease-in-out,
+        opacity 0.5s ease;
+}
+
+/* Zoom al aparecer los cruces con autovías */
+
+.reveal #corredores .lienzo-mapa:has(#svg-autovias.visible) > img,
+.reveal #corredores .lienzo-mapa:has(#svg-autovias.visible) > svg {
+
+    transform:
+        translate(50%, 50%)
+        scale(3)
+        translate(-51%, -82%);
+}
+
+/* Reducir los marcadores para distinguir los cruces */
+
+.reveal #corredores #svg-autovias circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 1s ease;
+}
+
+.reveal #corredores #svg-autovias.visible circle {
+    transform: scale(0.35);
+}

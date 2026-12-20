@@ -462,7 +462,7 @@ async function inicializarMapaNodos() {
             ),
 
             cargarGeoJSON(
-                "datos/nodos_lince.geojson"
+                "datos/nodos_lince_presentacion.geojson"
             ),
 
             cargarGeoJSON(
