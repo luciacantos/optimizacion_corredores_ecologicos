@@ -1,54 +1,83 @@
 # Optimización de corredores ecológicos para el lince ibérico
 
-Trabajo final de la asignatura Optimización en Redes (Universidad Alfonso X el Sabio, 2026), de Lucía Cantos Burgos.
+Trabajo final de la asignatura Optimización en Redes (Grado en Ingeniería Matemática, Universidad Alfonso X el Sabio, 2026), de Lucía Cantos Burgos.
 
-El proyecto busca qué corredores conviene construir para conectar ocho zonas de hábitat del lince ibérico entre Montes de Toledo y Sierra Morena. Los corredores candidatos salen de cartografía oficial y la red se elige con programación lineal entera mixta (MILP). El punto de partida es el modelo de Wang, Qin, Li y Önal (2023), "Optimal configuration of a wildlife corridor system", publicado en Global Ecology and Conservation.
+El proyecto busca qué corredores conviene construir para conectar ocho zonas de hábitat del lince ibérico entre Montes de Toledo y Sierra Morena. Los corredores candidatos se calculan a partir de cartografía oficial y la red se elige con programación lineal entera mixta (MILP). El punto de partida es el modelo de Wang, Qin, Li y Önal (2023), "Optimal configuration of a wildlife corridor system", publicado en Global Ecology and Conservation.
 
-## Cómo funciona
+El trabajo tiene tres partes: los cuadernos de Python con todo el análisis, un informe escrito en PDF y una presentación web.
 
-1. Se agrupan 13 áreas críticas oficiales del lince en 8 nodos.
-2. Se divide el territorio en celdas de 250 m y a cada una se le da una resistencia según el uso del suelo: 1 si es bosque, 7 si es cultivo, 25 si es zona artificial y 40 si es agua, entre otros valores.
-3. Con el algoritmo de Dijkstra se calcula el corredor de menor resistencia entre cada pareja de nodos.
-4. Se cruzan los corredores con la red de carreteras y se les asigna un coste: 1 unidad por km, 3 por cruce con carretera convencional y 20 por cruce con autovía.
-5. Se resuelven tres modelos de optimización y se estudia qué pasa si cambian los costes, el presupuesto o si falla algún tramo.
+## Pasos del trabajo
 
-Los tres modelos obligan a que la red esté conectada y a que cada hábitat tenga al menos L corredores:
+1. Se exploran las capas de conectividad del MITECO para el lince y la cartografía de áreas críticas de REDIAM y de Castilla-La Mancha.
+2. De 27 áreas críticas se eligen 13 entre Montes de Toledo y Sierra Morena. Las que se tocan se unen y quedan 8 nodos, con 5.378 km² en total. El ámbito de estudio es la envolvente convexa de esas áreas con 10 km de margen (33.609 km²).
+3. Con el Mapa Forestal de España (MFE25) se hace una malla de celdas de 250 m y a cada celda se le da una resistencia según el uso del suelo: 1 el arbolado, 2 el arbolado ralo, 2,5 el disperso, 4 el desarbolado, 7 los cultivos, 25 las zonas artificiales y 40 el agua.
+4. Con el algoritmo de Dijkstra, moviéndose a las 8 celdas vecinas, se calcula el camino de menor resistencia entre cada pareja de nodos. De las 28 parejas salen 26 corredores, que se dividen en 1.520 segmentos para saber qué tramos comparten.
+5. Los corredores se cruzan con la red viaria del IGN. Agrupando los cruces que están a menos de 150 m quedan 71 ubicaciones de cruce con carreteras convencionales y 3 con autovías.
+6. Cada corredor tiene un coste de 1 unidad por km, 3 por cruce convencional y 20 por cruce con autovía, y un beneficio ecológico igual a su porcentaje de terreno favorable dividido entre su resistencia media.
+7. Se resuelven los tres modelos y se estudia cómo cambian las soluciones con el grado mínimo, el presupuesto, los costes, la prohibición de cruces de autovía y el fallo de tramos.
+8. Se calcula un corredor alternativo entre N01 y N04 por el este (CE27) y se comprueba si sirve como reserva cuando falla el corredor occidental (CE18).
+
+## Modelos
+
+Los tres modelos obligan a que la red esté conectada, con un flujo auxiliar desde un nodo raíz, y a que cada hábitat tenga al menos L corredores.
 
 | Modelo | Objetivo |
 |---|---|
 | I | Coste mínimo, contando cada corredor por separado |
-| II | Coste mínimo, contando una sola vez los tramos y cruces que comparten varios corredores |
-| III | Beneficio ecológico máximo con un presupuesto limitado |
+| II | Coste mínimo, contando una sola vez los segmentos y cruces que comparten varios corredores |
+| III | Beneficio ecológico máximo con un presupuesto, usando el coste del modelo II |
 
-El beneficio de un corredor es su porcentaje de terreno favorable dividido entre su resistencia media.
+Coste mínimo según el grado exigido:
 
-## Dos escenarios
-
-El escenario original tiene 26 corredores candidatos. En el escenario oriental se recortaron los nodos N02 y N04, se recalcularon las 28 parejas posibles y la conexión N01–N04 se llevó por el este, a través de una mancha de vegetación. Ese corredor es el CE27.
-
-| | Original | Oriental |
-|---|---|---|
-| Corredores candidatos | 26 | 28 |
-| Ubicaciones de cruce con autovía | 3 | 8 |
-| Ubicaciones de cruce con carretera convencional | 71 | 148 |
-| Coste mínimo con L = 3 (modelo II) | 387,82 | 761,61 |
-| Coste mínimo con L = 4 (modelo II) | 650,22 | 1.195,99 |
+| L | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Modelo I | 92,93 | 276,53 | 596,55 | 1.261,99 | 2.026,59 |
+| Modelo II | 92,93 | 229,65 | 387,82 | 650,22 | 729,67 |
 
 ## Resultados
 
-- Contar una sola vez los tramos compartidos cambia la red elegida. Con L = 4, la red del modelo II tiene un coste físico un 18,9 % menor que la del modelo I en el escenario original y un 5,5 % menor en el oriental.
-- El hábitat N08 es el más delicado. Si no se pueden usar los dos cruces de autovía que comparten más corredores, L = 4 es imposible con cualquier presupuesto en los dos escenarios.
-- Tener muchas conexiones no hace que la red resista los fallos. En el escenario original, con L = 4 y presupuesto 900, perder un solo tramo deja sin servicio 10 de los 24 corredores y quita el 43,7 % del beneficio.
-- El corredor oriental CE27 solo lo elige el modelo I. Obligar a usarlo en el modelo III reduce el beneficio entre un 8 % y un 23 %, según el presupuesto.
-- En el escenario oriental, con L = 4, se puede exigir que la red siga conectada tras el fallo de cualquier tramo perdiendo entre un 0,07 % y un 2,6 % del beneficio.
+Modelos I y II:
+
+- Con L = 3 los dos modelos eligen los mismos 13 corredores. Con L = 4 eligen redes distintas y la del modelo II tiene un coste físico un 18,9 % menor, porque aprovecha más tramos comunes.
+
+Modelo III y presupuesto:
+
+- No hay solución por debajo de 387,82 con L = 3 ni por debajo de 650,22 con L = 4.
+- Se han resuelto presupuestos de 400 a 950. Desde 700 el beneficio máximo es el mismo con L = 3 y con L = 4, y pasar de 900 a 950 no lo mejora.
+- A veces hay varias redes con el mismo beneficio. En una segunda etapa se elige la más barata de ellas (optimización lexicográfica).
+
+Cruces de autovía:
+
+- Prohibir los cruces P01 y P02 deja al hábitat N08 con solo 3 corredores posibles, así que L = 4 es imposible con cualquier presupuesto.
+- Prohibir P03 hace infactible el escenario con L = 3 y presupuesto 450. Con 550 hay solución, pero con un 4,53 % menos de beneficio.
+
+Sensibilidad a los costes:
+
+- Se han probado seis variaciones de los coeficientes de coste para L = 3, 4 y 5.
+- Con L = 3 y L = 5 la red elegida no cambia.
+- Con L = 4 aparecen redes distintas con el mismo coste.
+
+Fallos de tramos:
+
+- Se simula el fallo de cada segmento de la red y se quitan todos los corredores que pasan por él.
+- Con L = 4 y presupuesto 900, el peor fallo deja sin servicio 10 de los 24 corredores y quita el 43,7 % del beneficio.
+- En esa red hay un segmento que, si falla, deja aislado N08.
+
+Corredor de reserva CE27:
+
+- Mide 123,69 km, frente a 110,24 del CE18. Tiene más resistencia (2,73 frente a 1,18) y menos terreno favorable (66,49 % frente a 97,22 %). No comparte ningún tramo con el CE18.
+- Su coste individual es 205,69. A la red con presupuesto 900 solo le sobran 6,55 unidades, así que no cabe sin más presupuesto.
+- En los 361 fallos que dejan sin servicio el CE18, el CE27 mantiene la conexión N01–N04. En el peor de ellos, la pérdida de beneficio baja del 21,37 % al 20,17 % y el grado mínimo sube de 1 a 2.
+- El peor fallo de toda la red no afecta al CE18, así que el CE27 no lo mejora.
 
 ## Contenido del repositorio
 
 ```text
 notebooks/       Cuadernos con todo el análisis
+informes/        Informe del trabajo y artículo de Wang et al. (2023)
 presentacion/    Presentación web (reveal.js)
-resultados/      Tablas, figuras, mapas y redes del escenario original
-  escenario_oriental/   Lo mismo para el escenario oriental
+resultados/      Tablas, figuras, mapas y redes de los modelos
+  escenario_oriental/   Salidas de una prueba anterior con 28 corredores
 requirements.txt Dependencias de Python
 ```
 
@@ -56,13 +85,13 @@ Los cuadernos van numerados en el orden en que se ejecutan:
 
 | Cuaderno | Qué hace |
 |---|---|
-| `01_exploracion_miteco_rediam` | Explora la cartografía y prueba varias formas de pasar el territorio a un grafo |
-| `02_ampliacion_territorial_lince` | Define los 8 nodos, el mapa de resistencia y los corredores candidatos |
-| `03_analisis_carreteras` | Localiza los cruces con carreteras y calcula los costes |
-| `04_optimizacion_corredores` | Resuelve los tres modelos |
-| `05_analisis_sensibilidad` | Estudia el grado mínimo, el presupuesto, los costes y los fallos de tramos |
+| `01_exploracion_miteco_rediam` | Explora la cartografía del MITECO y de REDIAM y prueba varias formas de pasar el territorio a un grafo |
+| `02_ampliacion_territorial_lince` | Elige las áreas críticas y define los 8 nodos, el ámbito, la superficie de resistencia, los 26 corredores y el CE27 |
+| `03_analisis_carreteras` | Localiza los cruces con carreteras, calcula los costes, prueba tres juegos de coeficientes y exporta los mapas de la presentación |
+| `04_optimizacion_corredores` | Resuelve los tres modelos, limita los corredores de resistencia alta, revisa los posibles pasos de fauna en las autovías, prueba la prohibición de cruces y compara el CE27 con el CE18 |
+| `05_analisis_sensibilidad` | Estudia L de 1 a 5, el presupuesto, los puentes y nodos de articulación, la sensibilidad a los costes, los fallos de segmentos, los corredores y tramos prioritarios, la optimización lexicográfica y el CE27 como reserva |
 
-Los cuadernos 03, 04 y 05 tienen otra versión terminada en `_escenario_oriental`.
+El informe, en la carpeta `informes/`, tiene la revisión de la literatura, la formulación matemática de los tres modelos, los resultados y las conclusiones. El artículo de Wang et al. se distribuye con licencia CC BY-NC-ND 4.0.
 
 ## Instalación
 
@@ -91,7 +120,11 @@ La carpeta `datos/` no está en el repositorio porque ocupa unos 8 GB. Para ejec
 | `mfe_castillalamancha.zip` | Mapa Forestal de España, Castilla-La Mancha | MITECO |
 | `carreteras/<provincia>/red_viaria.gpkg` | Red viaria de `ciudad real`, `cordoba`, `jaen` y `toledo` | IGN |
 
-El cuaderno 02 solo exporta los datos del escenario oriental. Para volver a ejecutar los cuadernos 03, 04 y 05 del escenario original hacen falta además `nodos_lince.gpkg`, `corredores_lince.gpkg` y `ambito_lince.gpkg` en `datos/procesados/`. Las salidas de los dos escenarios están guardadas en los cuadernos y en `resultados/`, así que se pueden consultar sin ejecutar nada.
+Para ejecutar los cuadernos 03, 04 y 05 hacen falta además `nodos_lince.gpkg`, `corredores_lince.gpkg` y `ambito_lince.gpkg` en `datos/procesados/`. El cuaderno 02 no los genera.
+
+Las celdas del CE27 en los cuadernos 03 y 05 leen también dos archivos de `datos/procesados/escenario_oriental/`: `corredores_candidatos.gpkg` y `corredores_con_barreras.gpkg`. El segundo lo generaba un cuaderno que ya no está en el repositorio.
+
+Las salidas están guardadas en los cuadernos y en `resultados/`, así que se pueden consultar sin ejecutar nada.
 
 ## Ver la presentación
 
@@ -107,5 +140,5 @@ Después se abre <http://localhost:8000>. Con la tecla `S` aparecen las notas.
 
 - Los costes son unidades hipotéticas, no euros.
 - Las resistencias y el beneficio ecológico son aproximaciones hechas a partir del uso del suelo. No están validadas con datos de movimiento del lince.
-- Los cruces con carreteras salen de la cartografía. No se ha comprobado sobre el terreno si hay pasos de fauna.
+- Los cruces con carreteras salen de la cartografía. En las tres ubicaciones de autovía parece haber estructuras que podrían servir de paso, pero no consta que los linces las usen.
 - Las redes son óptimas entre los corredores candidatos calculados, no entre todos los trazados posibles.
